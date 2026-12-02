@@ -15,11 +15,11 @@ const links=[
  ["Partner with us","Register your organisation's interest.","/waitlist?interest=organisation"]
 ];
 const research=[
- {name:"Product research",tag:"Product",color:"#292c36",ink:"#fff",title:"AI product discovery",desc:"Understand how people explore new tools, where they get stuck and what they create.",methods:["Task completion","Usability feedback","Use-case discovery"],icon:ScanLine},
- {name:"Model evaluation",tag:"Evaluation",color:"#e3ef74",ink:"#25291b",title:"Human evaluation",desc:"Explore how human perspectives can help identify strengths, limitations and useful improvements in AI systems.",methods:["Response comparison","Quality feedback","Human judgement"],icon:Layers},
- {name:"Applied AI",tag:"Capabilities",color:"#2967e9",ink:"#fff",title:"Real-world challenges",desc:"Observe how different people approach the same problem with emerging technology.",methods:["Practical outcomes","Creative approaches","Workflow analysis"],icon:Box},
- {name:"Talent",tag:"People",color:"#171a21",ink:"#fff",title:"Demonstrated capability",desc:"Explore what work samples can reveal about human capability beyond traditional qualifications.",methods:["Work samples","Problem solving","Applied judgement"],icon:Network},
- {name:"Social impact",tag:"Access",color:"#12654c",ink:"#fff",title:"Technology and opportunity",desc:"Understand how access to AI can create meaningful opportunities across communities.",methods:["Participation","Accessibility","Community insights"],icon:Globe2}
+ {id:"product",name:"Product research",title:"How do people really use AI?",desc:"We want to see what people make with new tools, what they love and what gets in their way.",icon:ScanLine},
+ {id:"evaluation",name:"Human feedback",title:"What makes a good AI answer?",desc:"People see things differently. We're exploring how their feedback could make AI more useful and reliable.",icon:Layers},
+ {id:"capabilities",name:"Real-world challenges",title:"What could we build together?",desc:"Give people a real problem and see where their creativity, ideas and AI take them.",icon:Box},
+ {id:"people",name:"Talent",title:"What are people capable of?",desc:"We want to understand what someone's work can tell us about their skills, beyond a CV or a qualification.",icon:Network},
+ {id:"access",name:"Access & opportunity",title:"Who gets to be part of it?",desc:"We're exploring how more people, from all kinds of backgrounds, can access AI and the opportunities it brings.",icon:Globe2}
 ];
 const offerings=[
  {icon:ScanLine,title:"Human feedback & evaluation",desc:"Get closer to the people using your AI products. Explore structured feedback, product testing and real-world workflows."},
@@ -46,9 +46,26 @@ export default function FhiloLanding(){
      </div>
     </div>
    </section>
-   <section className="fl-wrap fl-research" id="research"><div className="fl-kicker">Research</div><h2>Understanding human capability in the AI era</h2><p className="fl-lead">Fhilo is exploring how people interact with emerging technology across industries, products and real-world problems.</p>
-    <div className="fl-research-list">{research.map(({name,tag,color,ink,title,desc,methods,icon:Icon})=><article id={"research-"+tag.toLowerCase()} key={name} className="fl-research-row"><div className="fl-research-tile" style={{background:color,color:ink}}><div><h3>{name}</h3><span>{tag}</span></div><Icon size={38} strokeWidth={1.25}/><span className="fl-tile-brand">fhilo.</span></div><div className="fl-research-copy"><h3>{title}</h3><p>{desc}</p><a href="/waitlist?interest=organisation">Discuss research</a></div><div className="fl-methods"><span className="fl-method-title">Areas of exploration</span>{methods.map((m,i)=><div className="fl-method" key={m}><span className="fl-method-number">0{i+1}</span><span>{m}</span></div>)}</div></article>)}</div>
-    <p className="fl-note">Research directions in development. No benchmark results or funded opportunities are being claimed.</p>
+   <section className="fl-wrap fl-research" id="research" aria-labelledby="fl-research-heading">
+    <div className="fl-research-intro">
+     <span className="fl-kicker">What we're curious about</span>
+     <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
+     <p>We're figuring it out by looking at how people use AI, what they create with it and where it can take them. Here are some of the questions we're exploring.</p>
+    </div>
+    <div className="fl-research-cards">
+     {research.map(({id,name,title,desc,icon:Icon})=><article key={id} id={"research-"+id} className="fl-research-card">
+      <div className="fl-research-card-label"><Icon size={19} strokeWidth={1.6} aria-hidden="true"/><span>{name}</span></div>
+      <h3>{title}</h3>
+      <p>{desc}</p>
+     </article>)}
+     <div className="fl-research-invite">
+      <span>Let's explore together</span>
+      <h3>Got a question of your own?</h3>
+      <p>Whether you use AI every day or you're building it, we'd love to hear what you're curious about.</p>
+      <a className="fl-action fl-outline" href="/waitlist?interest=organisation">Get in touch</a>
+     </div>
+    </div>
+    <p className="fl-note">Our research is taking shape. We'll share what we learn as we go.</p>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
     <div className="fl-services">{offerings.map(({icon:Icon,title,desc})=><article id={"service-"+title.split(" ")[0].toLowerCase()} key={title}><div className="fl-service-art"><span/><span/><Icon size={42} strokeWidth={1.25}/></div><h3>{title}</h3><p>{desc}</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></article>)}</div>
