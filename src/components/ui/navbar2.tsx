@@ -121,7 +121,7 @@ export default function Navbar2(){
    </AnimatePresence>
    <AnimatePresence initial={false}>
     {mobile&&<motion.div id="fn-mobile-panel" className="fn-mobile-panel" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={anim}>
-     <nav aria-label="Mobile navigation" className="fn-mobile-nav" data-lenis-prevent>
+     <nav aria-label="Mobile navigation" className="fn-mobile-nav">
       {nav.map(key=><div className="fn-mobile-item" key={key}><button className="fn-trigger" type="button" aria-expanded={active===key} aria-controls={active===key?"fn-mobile-"+key:undefined} onClick={e=>toggle(key,e.currentTarget)}>{key}<ChevronDown size={16} className={active===key?"fn-rotated":""}/></button>
        <AnimatePresence initial={false}>{active===key&&<motion.div id={"fn-mobile-"+key} initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={anim} className="fn-mobile-columns">{menus[key].columns.map(column=><Column key={column.eyebrow} column={column} close={close}/>)}</motion.div>}</AnimatePresence>
       </div>)}
