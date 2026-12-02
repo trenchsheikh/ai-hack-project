@@ -20,7 +20,7 @@
 .fn-column li>a>span{display:grid;gap:3px;min-width:0}
 .fn-column strong{font-size:16px;font-weight:550;line-height:1.35;letter-spacing:-.025em}
 .fn-column small{font-size:12px;line-height:1.45;color:#6a717d}
-.fn-column li>a>svg{margin-top:3px;color:#7a8493;flex:none}.fn-column li>a:hover>svg{color:var(--fl-blue)}
+
 .fn-feature{min-height:248px;border:1px solid #dce4f6;border-radius:8px;background:#f3f6ff;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,box-shadow .2s}
 .fn-feature:hover{border-color:#9eb3f5;box-shadow:0 5px 18px #1749e619}
 .fn-feature-art{height:94px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 100%,#b7caff,#e8eeff 60%,#f3f6ff);color:#1749e6}
@@ -32,3 +32,8 @@
 @media(max-width:1150px){.fn-shell{width:calc(100% - 64px)}.fn-top{grid-template-columns:auto 1fr auto;gap:10px}.fn-desktop-nav{justify-content:center;gap:0}.fn-trigger{padding:9px 9px}.fn-mega{gap:14px}}
 @media(max-width:960px){.fn-header{height:73px}.fn-shell{width:calc(100% - 40px)}.fn-top{min-height:58px;display:flex;justify-content:space-between;padding:7px 12px}.fn-desktop-nav,.fn-desktop-actions,.fn-desktop-panel{display:none}.fn-mobile-toggle{display:grid;place-items:center;border:0;background:transparent;color:#303949;border-radius:6px;padding:8px}.fn-mobile-toggle:hover{background:#eff3fb}.fn-mobile-panel{display:block}.fn-mobile-nav{border-top:1px solid #e8ebf1;padding:10px 12px 14px;max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain}.fn-mobile-item>.fn-trigger{width:100%;justify-content:space-between;font-size:16px;padding:12px}.fn-mobile-columns{padding:0 10px;border-left:1px solid #e3e9f6;margin:0 0 4px 12px}.fn-mobile-columns .fn-column{padding:10px 0}.fn-mobile-columns .fn-eyebrow{margin-bottom:3px}.fn-mobile-columns .fn-column li>a{padding:8px 5px}.fn-mobile-columns .fn-column strong{font-size:15px}.fn-mobile-nav .fn-actions{padding-top:14px;margin-top:8px;border-top:1px solid #e8ebf1;flex-wrap:wrap}.fn-mobile-nav .fn-actions>a{flex:1}.fl-page article[id],.fl-page section[id]{scroll-margin-top:88px}}
 @media(prefers-reduced-motion:reduce){.fn-header *{transition:none!important;scroll-behavior:auto!important}}
+
+/* Single, uncluttered primary header action. */
+.fn-actions .fl-action{min-width:115px;padding-inline:17px;justify-content:center}
+.fn-feature-copy>div{gap:8px;justify-content:flex-start}
+.fn-feature-copy>div svg{flex:none}

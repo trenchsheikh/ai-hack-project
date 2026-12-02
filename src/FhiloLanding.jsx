@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import {ArrowUpRight,ArrowRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
+import {ChevronRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
 import {GradientBackground} from "./components/ui/oceanic-shimmer";
@@ -25,14 +25,14 @@ const offerings=[
  {icon:Network,title:"Talent & community",desc:"Connect with emerging talent through practical experiences, industry opportunities and demonstrated work."}
 ];
 function Brand({compact=false}){return <a className="fl-brand" href="/" aria-label="Fhilo home"><BrandMark size={compact?36:29}/>{!compact&&<span>fhilo<span>.</span></span>}</a>}
-function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}<ArrowUpRight size={14}/></a>}
+function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 export default function FhiloLanding(){
  return <div className="fl-page">
   <Navbar2/>
   <main>
    <section className="fl-wrap fl-intro">
     <div className="fl-intro-copy"><h1>Connecting human potential to the future of AI.</h1></div>
-    <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ArrowUpRight size={16}/></a>)}</div>
+    <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={17} aria-hidden="true"/></a>)}</div>
    </section>
    <section className="fl-film" id="network" aria-label="The Fhilo network">
     <div className="fl-film-gradient" aria-hidden="true"><GradientBackground/></div>
@@ -44,14 +44,14 @@ export default function FhiloLanding(){
     </div>
    </section>
    <section className="fl-wrap fl-research" id="research"><div className="fl-kicker">Research</div><h2>Understanding human capability in the AI era</h2><p className="fl-lead">Fhilo is exploring how people interact with emerging technology across industries, products and real-world problems.</p>
-    <div className="fl-research-list">{research.map(({name,tag,color,ink,title,desc,methods,icon:Icon})=><article id={"research-"+tag.toLowerCase()} key={name} className="fl-research-row"><div className="fl-research-tile" style={{background:color,color:ink}}><div><h3>{name}</h3><span>{tag}</span></div><Icon size={38} strokeWidth={1.25}/><span className="fl-tile-brand">fhilo.</span></div><div className="fl-research-copy"><h3>{title}</h3><p>{desc}</p><a href="/waitlist?interest=organisation">Discuss research <ArrowUpRight size={13}/></a></div><div className="fl-methods"><span className="fl-method-title">Areas of exploration</span>{methods.map((m,i)=><div className="fl-method" key={m}><span className="fl-method-number">0{i+1}</span><span>{m}</span><ArrowRight size={13}/></div>)}</div></article>)}</div>
+    <div className="fl-research-list">{research.map(({name,tag,color,ink,title,desc,methods,icon:Icon})=><article id={"research-"+tag.toLowerCase()} key={name} className="fl-research-row"><div className="fl-research-tile" style={{background:color,color:ink}}><div><h3>{name}</h3><span>{tag}</span></div><Icon size={38} strokeWidth={1.25}/><span className="fl-tile-brand">fhilo.</span></div><div className="fl-research-copy"><h3>{title}</h3><p>{desc}</p><a href="/waitlist?interest=organisation">Discuss research</a></div><div className="fl-methods"><span className="fl-method-title">Areas of exploration</span>{methods.map((m,i)=><div className="fl-method" key={m}><span className="fl-method-number">0{i+1}</span><span>{m}</span></div>)}</div></article>)}</div>
     <p className="fl-note">Research directions in development. No benchmark results or funded opportunities are being claimed.</p>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
     <div className="fl-services">{offerings.map(({icon:Icon,title,desc})=><article id={"service-"+title.split(" ")[0].toLowerCase()} key={title}><div className="fl-service-art"><span/><span/><Icon size={42} strokeWidth={1.25}/></div><h3>{title}</h3><p>{desc}</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></article>)}</div>
    </div></section>
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>
-    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/waitlist"],[ShieldCheck,"For organisations","Explore ways to collaborate","/organisations"],[Globe2,"Explore the platform","See the current workspace","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p><ArrowUpRight size={17}/></a>)}</div>
+    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/waitlist"],[ShieldCheck,"For organisations","Explore ways to collaborate","/organisations"],[Globe2,"Explore the platform","See the current workspace","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
    <section className="fl-wrap fl-final"><div><span className="fl-kicker">Get involved</span><h2>Be part of what's next.</h2></div><div><Action href="/waitlist">Join early access</Action><Action href="/waitlist?interest=organisation" outline>Partner with us</Action></div></section>
   </main>

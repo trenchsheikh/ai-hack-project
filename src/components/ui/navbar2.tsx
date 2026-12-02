@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from "react";
 import {AnimatePresence,motion,useReducedMotion} from "framer-motion";
-import {ArrowUpRight,ChevronDown,Menu,X,ScanLine,Layers,Network,Globe2} from "lucide-react";
+import {ChevronRight,ChevronDown,Menu,X,ScanLine,Layers,Network,Globe2} from "lucide-react";
 import {BrandMark} from "../../FhiloBrand";
 import "./navbar2.css";
 
@@ -65,20 +65,19 @@ const transition={duration:.3,ease:[.22,1,.36,1] as [number,number,number,number
 
 function Actions({close}:{close:()=>void}){
  return <div className="fn-actions">
-  <a className="fl-action fl-outline" href="/app" onClick={close}>Explore platform <ArrowUpRight size={14}/></a>
-  <a className="fl-action" href="/waitlist?interest=organisation" onClick={close}>Get in touch <ArrowUpRight size={14}/></a>
+  <a className="fl-action" href="/waitlist?interest=organisation" onClick={close}>Get in touch</a>
  </div>;
 }
 function Column({column,close}:{column:MegaColumn;close:()=>void}){
  return <div className="fn-column"><span className="fn-eyebrow">{column.eyebrow}</span><ul>
-  {column.links.map(link=><li key={link.label}><a href={link.href} onClick={close}><span><strong>{link.label}</strong>{link.description&&<small>{link.description}</small>}</span><ArrowUpRight size={15}/></a></li>)}
+  {column.links.map(link=><li key={link.label}><a href={link.href} onClick={close}><span><strong>{link.label}</strong>{link.description&&<small>{link.description}</small>}</span></a></li>)}
  </ul></div>;
 }
 function Feature({feature,close}:{feature:MegaMenu["feature"];close:()=>void}){
  const Icon=feature.icon;
  return <a className="fn-feature" href={feature.href} onClick={close}>
   <div className="fn-feature-art" aria-hidden="true"><span/><span/><span/><Icon size={62} strokeWidth={1.15}/></div>
-  <div className="fn-feature-copy"><span>{feature.eyebrow}</span><strong>{feature.title}</strong><p>{feature.description}</p><div>{feature.cta}<ArrowUpRight size={15}/></div></div>
+  <div className="fn-feature-copy"><span>{feature.eyebrow}</span><strong>{feature.title}</strong><p>{feature.description}</p><div>{feature.cta}<ChevronRight size={15} aria-hidden="true"/></div></div>
  </a>;
 }
 export default function Navbar2(){
