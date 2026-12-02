@@ -13,8 +13,8 @@ export function GradientBackground({className}:{className?:string}){
    <div style={{
     position:"absolute",
     inset:0,
-    backgroundColor:"#123A6B",
-    backgroundImage:`url("data:image/svg+xml,${encodeURIComponent(noise)}"), radial-gradient(150% 48.4% at 41.58% 6%, rgba(234, 247, 251, 0.92) 0%, rgba(234, 247, 251, 0) 53%), radial-gradient(150% 48.4% at 42.42% 33%, rgba(127, 198, 230, 0.92) 0%, rgba(127, 198, 230, 0) 53%), radial-gradient(150% 48.4% at 51.19% 67%, rgba(46, 124, 192, 0.92) 0%, rgba(46, 124, 192, 0) 53%), radial-gradient(150% 48.4% at 53.67% 94%, rgba(18, 58, 107, 0.92) 0%, rgba(18, 58, 107, 0) 53%)`,
+    backgroundColor:"var(--fl-blue, #1749e6)",
+    backgroundImage:`url("data:image/svg+xml,${encodeURIComponent(noise)}"), radial-gradient(150% 48.4% at 41.58% 6%, rgba(234, 240, 255, 0.92) 0%, rgba(234, 240, 255, 0) 53%), radial-gradient(150% 48.4% at 42.42% 33%, rgba(125, 157, 250, 0.92) 0%, rgba(125, 157, 250, 0) 53%), radial-gradient(150% 48.4% at 51.19% 67%, rgba(38, 83, 230, 0.92) 0%, rgba(38, 83, 230, 0) 53%), radial-gradient(150% 48.4% at 53.67% 94%, rgba(23, 73, 230, 0.92) 0%, rgba(23, 73, 230, 0) 53%)`,
     backgroundSize:"120px 120px, auto, auto, auto, auto",
     backgroundBlendMode:"overlay, normal, normal, normal, normal"
    }}/>

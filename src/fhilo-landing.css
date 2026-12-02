@@ -62,15 +62,15 @@
 @media(prefers-reduced-motion:reduce){.fl-intro-links>a:hover{transform:none}}
 
 /* Oceanic Shimmer: dependency-free, textured gradient behind the network. */
-.fl-film{isolation:isolate;background:#123a6b}
+.fl-film{isolation:isolate;background:var(--fl-blue)}
 .fl-film-gradient{position:absolute;inset:0;pointer-events:none;z-index:-2}
-.fl-film-shade{z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 25%,rgba(10,38,78,.06) 42%,rgba(8,32,65,.36) 65%,rgba(8,32,65,.3) 100%)}
-.fl-film-top{color:#123a6b;font-weight:550}
+.fl-film-shade{z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 18%,rgba(16,42,139,.20) 45%,rgba(16,42,139,.12) 68%,transparent 100%)}
+
 .fl-film-bottom h2{color:#fff}
 .fl-film-kicker,.fl-film-bottom p{color:#f0f6ff}
-.fl-film-opps{background:rgba(12,42,83,.62);border-color:rgba(255,255,255,.36);border-radius:6px;box-shadow:0 8px 25px rgba(9,35,78,.13)}
+.fl-film-opps{background:rgba(13,39,139,.46);border-color:rgba(255,255,255,.36);border-radius:6px;box-shadow:0 8px 25px rgba(9,35,118,.15)}
 .fl-film-opps>span,.fl-film-opps small{color:#e6efff}
-@media(max-width:680px){.fl-film-shade{background:linear-gradient(180deg,transparent 8%,rgba(8,32,65,.38) 27%,rgba(8,32,65,.38) 100%)}}
+@media(max-width:680px){.fl-film-shade{background:linear-gradient(180deg,rgba(14,42,147,.75) 0%,rgba(14,42,147,.48) 33%,rgba(14,42,147,.18) 65%,transparent 100%)}}
 
 /* Quiet navigation: text-only actions, a subtle chevron only on the hero links. */
 .fl-research-copy a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -78,3 +78,6 @@
 .fl-intro-links>a:hover>svg{color:var(--fl-blue);transform:translateX(2px)}
 .fl-editorial-links>a:hover h3{color:var(--fl-blue)}
 @media(prefers-reduced-motion:reduce){.fl-intro-links>a:hover>svg{transform:none}}
+
+/* Preserve bottom alignment after removing the section eyebrow. */
+.fl-film-content{justify-content:flex-end}

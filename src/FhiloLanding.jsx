@@ -37,7 +37,7 @@ export default function FhiloLanding(){
    <section className="fl-film" id="network" aria-label="The Fhilo network">
     <div className="fl-film-gradient" aria-hidden="true"><GradientBackground/></div>
     <div className="fl-film-shade" aria-hidden="true"/>
-    <div className="fl-wrap fl-film-content"><div className="fl-film-top"><span>The network</span></div>
+    <div className="fl-wrap fl-film-content">
      <div className="fl-film-bottom"><div><span className="fl-film-kicker">Human potential, amplified.</span><h2>Discover.<br/>Build.<br/>Get discovered.</h2><p>Join a community exploring what people and AI can achieve together.</p></div>
       <aside className="fl-film-opps"><span>Explore the network</span>{[["Product testing","Shape emerging tools"],["Real-world challenges","Turn ideas into outcomes"],["Industry opportunities","Connect with organisations"]].map(([a,b])=><div key={a}><strong>{a}</strong><small>{b}</small></div>)}<Action href="/waitlist" outline>Join early access</Action></aside>
      </div>
