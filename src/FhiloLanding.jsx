@@ -1,7 +1,5 @@
 "use client";
 import React from "react";
-import Image from "next/image";
-import researchIllustration from "../public/research-illustration.webp";
 import {ChevronRight,Layers,ScanLine,Network,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
@@ -44,8 +42,9 @@ export default function FhiloLanding(){
     <div className="fl-film-gradient" aria-hidden="true"><GradientBackground/></div>
     <div className="fl-film-shade" aria-hidden="true"/>
     <div className="fl-wrap fl-film-content">
-     <div className="fl-film-trust" aria-label="In conversation with people across Google, BBC R&D and the University of Cambridge">
-      <p>In conversation with people across</p>
+     <div className="fl-film-trust" aria-label="Worked closely with teams across Google, BBC R&D and the University of Cambridge">
+      <p>Worked closely with teams across</p>
+      <svg className="fl-logo-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="fl-cambridge-knockout" colorInterpolationFilters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1" result="whiteMark"/><feComposite in="whiteMark" in2="SourceAlpha" operator="in"/></filter></defs></svg>
       <div className="fl-film-trust-logos">
        <TrustLogo name="Google" src="https://www.gstatic.com/images/branding/googlelogo/svg/googlelogo_clr_74x24px.svg" variant="google"/>
        <TrustLogo name="BBC R&D" src="https://bbc.github.io/rd-visual-id/images/rd-logos-preview.png?raw=true" variant="bbc"/>
@@ -66,7 +65,7 @@ export default function FhiloLanding(){
      <Action href="/waitlist?interest=organisation" outline>Explore with us</Action>
     </div>
     <div className="fl-research-visual">
-     <Image src={researchIllustration} alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity." unoptimized loading="eager" sizes="(max-width: 850px) 100vw, 55vw"/>
+     <img src="/research-illustration.svg" width="1200" height="675" loading="eager" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
     </div>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>

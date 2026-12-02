@@ -107,6 +107,7 @@
    The preview is 1000:344; screen blending removes its black backdrop. */
 .fl-trust-bbc[data-state=ready]{width:110px;height:20px;overflow:hidden;mix-blend-mode:screen}
 .fl-trust-bbc img{position:absolute;width:700px;height:auto;max-width:none;left:-386px;top:-193px}
-.fl-trust-cambridge img{width:120px;height:auto;filter:grayscale(1) invert(1) contrast(1.35);mix-blend-mode:screen}
+.fl-logo-filter{position:absolute;width:0;height:0;pointer-events:none}
+.fl-trust-cambridge img{width:120px;height:auto;filter:url(#fl-cambridge-knockout)}
 @media(max-width:900px){.fl-film-trust{align-self:flex-start;justify-content:flex-start;gap:10px}.fl-film-trust>p{flex-basis:100%}.fl-film-trust-logos{gap:16px}}
 @media(max-width:680px){.fl-film-content{gap:28px;justify-content:space-between}.fl-film-trust-logos{gap:14px}.fl-trust-google img{width:59px}.fl-trust-bbc[data-state=ready]{width:93px;height:17px}.fl-trust-bbc img{width:595px;left:-328px;top:-164px}.fl-trust-cambridge img{width:105px}.fl-film-trust>p{white-space:normal}}
