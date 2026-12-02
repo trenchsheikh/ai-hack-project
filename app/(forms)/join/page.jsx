@@ -1,0 +1,1 @@
+import {redirect} from "next/navigation";export const metadata={title:"Join fhilo",robots:{index:false,follow:false}};export default function Page(){redirect("/sign-up");}

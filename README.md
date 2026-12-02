@@ -1,115 +1,80 @@
-# Fhilo — Where Potential Grows
+# fhilo — platform foundation
 
-Fhilo is an opportunity-led AI learning and building platform. It helps people explore industries, learn practical skills, create work in Fhilo Studio and build a portfolio. Organisations can prepare industry challenge briefs and support opportunities when the required infrastructure and approvals are in place.
+A Next.js platform for AI literacy, fluency, research and real-world opportunities. The existing homepage remains the public landing page. This branch replaces the experimental browser-local workspace with a staged member experience. No live personal data, paid opportunities, enterprise access or research outcomes are fabricated.
 
-Mission: Unlock Potential. Create Opportunity.
+## Status and release gates
 
-## App routes
-- Public homepage: /
-- For organisations: /organisations
-- Learner home: /app
-- Opportunities: /app/explore and /app/opportunities/:id
-- Studio: /app/studio and /app/studio/:projectId
-- Projects: /app/projects
-- Learning: /app/learn
-- Profile and portfolio: /app/profile
-- Rewards: /app/rewards
-- Organisation preview: /organisations/dashboard and /organisations/new
+This is a preview branch (`build/platform-foundation`), not a production release. The code includes a Clerk integration, Supabase PostgreSQL schema and server-side API, multi-step forms, member platform, editorial publishing, seven policy drafts and a restricted MCP pilot. The connected account returned no Supabase projects, so the database schema has not been applied and no credentials have been installed. No external account, booking calendar or production records were created. The prior homepage stays live on main. Do not enable signups until the release checklist is satisfied.
 
-## What works
-- Responsive learner and organisation journeys with Fhilo branding.
-- Searchable, beginner-friendly practice challenges — none claim sponsor funding.
-- Studio opens directly into a chat-first Build workspace (no three-card mode selection screen). Existing Build conversations resume automatically; New chat starts a fresh local project. A valid deep-linked project ID missing from this browser opens a new local workspace at the same URL with a clear no-sync notice; it does not restore unavailable remote data.
-- Editable concept builder with portfolio-style preview.
-- Chat-first Studio Build with Plan / Build / Review prompts, optional image references and a centered welcome experience that becomes a split-screen chat/preview when work starts.
-- Assistant reply actions: retry the last request, mark helpful/not helpful, copy or share a response. Feedback is saved only with the local project.
-- HTML/CSS/JavaScript editing with sandboxed local preview; its CSP blocks external network access.
-- CSV investigation and basic statistics; preview capped at 100 rows.
-- Browser autosave, snapshots, version restore and JSON export.
-- Self-paced learning and practice-completion statuses.
-- Editable local profile, personalised opportunities, project portfolio.
-- Organisation challenge draft editor; no actual publication.
-- Sofia guided prompts. Live generative AI is disabled by default.
-- The /api/build endpoint can generate self-contained HTML via Vercel AI Gateway when explicitly enabled; it is disabled by default and does not fabricate code when unavailable. Build chat history remains in local browser project storage.
-- Automatic one-way import of old AI Lab browser projects and lesson progress.
+## Local setup
 
-## Explicit limitations before a real cohort launches
-There is no shared identity or database connected: the Supabase integration is not active and there is no accessible Fhilo Supabase project or Vercel environment configuration. Project work, profiles and drafts are stored ONLY in the current browser. They are not real cross-device accounts, team workspaces or persistent server submissions.
+Requires Node.js 22 and npm. Run `npm install`, `npm test`, `npm run typecheck` and `npm run build`. Copy `.env.example` to `.env.local` and set credentials in your local environment or Vercel Project Settings, never in Git or a client component. Generate and review an npm lockfile from a trusted network, commit it, and use `npm ci` in CI. This environment could not reach the npm registry to generate one; the preview build uses Vercel's package installation. Clerk is pinned to 7.9.10; the inherited dependency versions remain as before. Review all dependency advisories before launch.
 
-There is no live judging, confirmed prize pool, wallet custody, stablecoin transfer or funded sponsor partnership in this preview. Rewards show zero and wallet setup is disabled.
+## Architecture
 
-Sofia uses local guided prompts unless the live service is enabled. Studio Build provides the chat-first interface, manual code editing and an immediate sandboxed preview; AI code generation will report unavailable until the backend is deliberately enabled. The server-only /api/sofia endpoint requires a gateway credential and an explicit switch; keep it disabled until user authentication, abuse prevention, rate limits, spend ceilings and privacy controls are implemented.
+| Location | Responsibility |
+| --- | --- |
+| `app/page.jsx`, `src/FhiloLanding.jsx` | Existing public homepage |
+| `app/(public)/` | Shared site shell, research, insights, company, AI literacy, connect, policy pages |
+| `app/(forms)/`, `src/forms/` | Clerk sign-in/sign-up, multi-step profile and organisation forms |
+| `app/(platform)/app/`, `src/platform/` | Authenticated individual home, explore, applications and profile |
+| `app/api/`, `src/server/` | Request boundaries, verified Clerk sessions, Supabase REST access |
+| `src/lib/validation.js` | Shared allowlists and data validation |
+| `src/content/` | Editorial drafts and legal copy, shared publication templates |
+| `public/covers/` | Original royal-blue SVG editorial illustrations |
+| `src/mcp/`, `app/api/mcp/` | Read-only research MCP and restricted enterprise pilot |
+| `supabase/schema.sql` | Reviewable initial PostgreSQL schema, RLS, grants and enterprise search function |
+| `supabase/verify-rls.sql` | Transactional isolation checks for a dedicated non-production DB |
+| `tests/` | Node regression tests for validation, MCP dispatch and static security boundaries |
+| `docs/SECURITY.md` | Threat model, release requirements and operating procedures |
 
-## Run locally
-1. npm install
-2. npm run typecheck
-3. npm run build
-4. npm run dev
+One deployable Next.js application, with clear module and trust boundaries rather than multiple services prematurely. Route groups do not change public URLs. Server-only modules import `server-only`; private endpoints are not imported by client code. The previous catch-all route, browser-local prototype, and unauthenticated paid AI endpoints are removed from the working tree; they remain available in Git history. Existing landing branding, navbar/footer and approved hero image are retained.
 
-The project remains Next.js + React with shadcn-compatible paths. A Next.js migration isn't required.
+## Routes
 
-## Production activation plan
-1. Provision and connect a dedicated backend; configure browser-safe Supabase URL and publishable key only (never service-role credentials). Add authentication and organisation role enforcement.
-2. Persist profiles, projects, versions, submissions and challenge membership securely with row-level security and private storage. Migrate browser-only data with user consent.
-3. Develop the detailed analytics plan next: scoped event schemas, consent, minimum necessary data, retention limits, cohorts, validated learning measures and aggregated sponsor reporting.
-4. Configure authenticated Sofia, request limits, server-side secrets, monitoring and model-cost controls.
-5. Add sponsor verification, prize-funding controls, audited award records, legal rules and permitted payout providers before enabling stablecoin transfers.
-6. Test accessibility, privacy, safeguarding, backup and live cohort workflows before a real pilot.
+Public: /, /about, /ai-literacy-fluency, /insights, /insights/[slug], /research, /research/[slug], /connect, /privacy, /terms, /cookies, /acceptable-use, /research-ethics, /accessibility, /security.
 
-## Main source files
-- src/FhiloApp.jsx — routes, state and a Studio error boundary
-- src/StudioErrorBoundary.jsx — safe frontend fallback if Studio rendering fails
-- src/FhiloAppParts.jsx — learner experience
-- src/FhiloStudio.jsx — editor, preview, versioning, Sofia UI
-- src/FhiloOrg.jsx — organisation experience
-- src/FhiloLanding.jsx — public landing page
-- src/fhilo-data.js — starter content
-- src/fhilo.css — visual system
-- src/FhiloBrand.jsx and public/favicon.svg — brand
-- api/sofia.js — disabled-by-default model API hook
-- api/build.js — disabled-by-default AI code generation endpoint
-- src/components/ui/ai-prompt-box.tsx — Studio Build prompt composer
-- src/components/ui/ai-actions.tsx — live chat message rendering and reply actions
-- src/components/ui/actions.tsx, conversation.tsx, message.tsx — reusable UI primitives
+Forms: /join → /sign-up, /sign-in, /onboarding and /partner. Existing /waitlist and /organisations URLs redirect to the new funnels. Organisation enquiries are stored privately; a configured HTTPS booking URL appears after a successful enquiry. There is intentionally no enterprise dashboard.
 
-The previous NexaCore and Studio Admin template attribution files remain in the repository.
+Members: /app, /app/explore, /app/applications, /app/profile. Users must be signed in and complete a profile. Real published opportunities are loaded from Supabase; the empty state is intentional until genuine opportunities exist. No invented salaries, referrals or applicant activity.
 
-The supplied ai-actions design was adapted to the existing Next.js + React + TypeScript + Tailwind/shadcn-compatible project. It deliberately uses Fhilo avatars and native image handling instead of installing Next.js or showing static example messages.
+Preview only: /preview, /preview/onboarding, /preview/dashboard. The dashboard examples are clearly marked illustrative. These routes are unavailable on production and do not expose real records or allow submissions.
 
-## Studio frontend reliability
-- Studio owns its own `Button` component, avoiding a runtime `ReferenceError` from an undefined component that previously blanked project routes.
-- Visiting `/app/studio/:id` needs no live backend: existing locally saved projects load as before, and a valid unsaved UUID displays a new local Studio workspace without claiming to recover data from other browsers.
-- The frontend error boundary shows a recovery view rather than a white screen if future Studio rendering errors occur.
+## Clerk and Supabase setup
 
-## Compact Studio layout (no backend required)
-- Studio Build has no page-level header. It uses the full available viewport; New chat is a compact action inside the chat panel, and Version history and Export are inside the Versions tab.
-- Desktop Build fills the remaining viewport below the compact mode toolbar; conversation and code scroll within their own panes, so opening Studio does not require scrolling to reach the composer.
-- Smaller screens keep the chat first and allow scrolling to the preview without hiding the composer.
-- Create and Investigate mode workflows remain available; their longer forms can scroll normally.
+1. Create or choose a **dedicated fhilo** Supabase project in the correct organisation, using an appropriate region and approved billing. Keep development and production isolated. Do not reuse unrelated project credentials.
+2. Create a Clerk application, configure allowed origins and URLs, session settings, sign-in methods and sign-up controls. Configure the native Clerk third-party authentication integration in Supabase. The Clerk signed JWT must be accepted by Supabase and carry the authenticated role; use its string subject (`auth.jwt()->>'sub'`), not Supabase UUID assumptions.
+3. Review `supabase/schema.sql` in a non-production database. With Supabase CLI, create a migration using `supabase migration new platform_foundation`, copy the reviewed SQL into that generated file, apply via the usual reviewed migration workflow, run `supabase/verify-rls.sql`, and inspect Supabase advisors. Do not run the bootstrap against a database that already has these tables. The committed SQL is a schema proposal, not a record of an applied migration.
+4. Configure server-only SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY. Ordinary member operations use a Clerk session JWT and the publishable key, subject to RLS. The secret is only used in narrow server-side operations for organisation enquiries and the restricted enterprise MCP. No general administrative API exists.
+5. Configure Clerk credentials, Cloudflare Turnstile site and server keys, real contact details and a trusted booking URL. Set the correct NEXT_PUBLIC_SITE_URL. Configure Vercel WAF rate limits, provider security settings, and monitoring; complete the data protection checklist.
+6. Replace/review the policy drafts with verified legal entity, privacy contact, effective date, lawful bases, retention and transfer details. Implement operational deletion/export and data rights processes. Only then set FHILO_LEGAL_APPROVED and FHILO_ACCEPT_REGISTRATIONS to true in the intended environment. The server checks both gates and a configured contact address. Test sign-up, onboarding, profile privacy, application ownership, invalid requests and signed-out access using two independent accounts.
 
-- On mobile, a small floating navigation control retains sidebar access when the Studio Build header is absent.
+Clerk's NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and the Turnstile site key are designed to be visible to browsers. They are not privileged secrets. Every secret/service key stays server-side. Do not enable Clerk sign-ups outside the approved age and privacy flow; confirm age eligibility and provider sign-up settings before launch. No claim is made that a software system cannot be breached.
 
+## Content and graphics
 
-## Public landing and waitlist (November 2026)
-- Restored the November 3 cinematic Nexacore-based landing layout (moving background, blue wash, rounded floating white navigation, scrollytelling sections) in Fhilo branding, rather than replacing it with a new visual framework.
-- Updated the messaging to address new learners without experience or connections and organisations hoping to widen access. Primary calls to action go to the waitlist.
-- Elegant typography: DM Sans for interface/body, Instrument Serif for expressive headline accents.
-- The first visit to `/` in a browser routes to `/waitlist`. After that visit, `/` displays the full restored landing. `/waitlist` remains reachable directly; visitors can choose to explore the public site.
-- The waitlist design reuses the historic cinematic video background and dark blue overlay, with a gradient fallback if the video cannot load or reduced motion is preferred.
-- `POST /api/waitlist` validates the email and explicit consent and stores one JSON record per normalized email in a **private Vercel Blob** store. A SHA-256 digest is used for file paths; no public read endpoint exists. Records contain email, selected interest, consent, source and update timestamp. Repeated submissions update the same record.
-- The Blob store is connected to the Vercel project; `BLOB_READ_WRITE_TOKEN` stays exclusively on the server. The form reports storage failures rather than pretending to collect addresses.
-- Basic best-effort serverless throttling and a honeypot are provided, but consider Vercel WAF/Turnstile before higher-volume promotion. A formal privacy/retention policy and an operational email-management workflow should be finalised before large-scale marketing.
+Nine drafts by Sami Tahir, Founder / CEO: six insights and three research/field-note publications. Includes the London youth AI literacy hackathon, the November 2026 New York pilot and PAIRS as an unvalidated research agenda. Sources are linked in each article; qualitative observations are distinguished from controlled findings. No participant-identifiable records, images or unsupported learning gains are published. Review founder voice, dates, institution references, citations and permission to use partner names/logos before setting FHILO_CONTENT_APPROVED. Change the publication date to the actual release date. Drafts are visible in previews, not on production until approved.
 
-## Public landing visual palette (revised)
-- Restored the exact earlier November 4 cinematic landing structure: original floating navbar, hero video, purpose cards, comparison section, journey section, full-screen background treatments, call to action, and footer.
-- Only recoloured the public landing to Fhilo logo blue `#0A43ED` and warm cream `#FAF7F0`, with monochrome treatment of existing media and restrained blue/cream overlays.
-- Removed the small all-caps eyebrow above the main hero headline while retaining the headline, supporting text, and calls to action.
-- Waitlist page, email-capture endpoint, studio, and organisation screens are not affected.
+Templates follow a centred headline/date/category, author/share row, narrow reading column and reference list. Listing cards have unique, crisp technical-grid SVG covers created in the repository; they are not copies of the reference site's imagery. The author uses initials until a permitted portrait is provided. Add articles in src/content/articles.js, using unique slugs and a dedicated cover. Rendering uses React text escaping, not arbitrary user HTML. JSON-LD is generated from trusted checked-in article metadata.
 
-## Muted landing palette (November 2026)
-- Public `/` landing retains its restored animated design, existing copy, floating navigation and section layout, but replaces the saturated blue fields with muted slate blue `#45647D` against cream `#FAF7F0`.
-- The large purpose section uses a cream backdrop while preserving blue cards, reducing the overall amount of blue.
-- The Fhilo logo itself remains its original `#0A43ED`; the separate waitlist, Studio and organisations pages are not changed.
+## Discovery and crawling
 
-## Framework
-Next.js App Router serves the public landing page with server-rendered HTML. The existing browser-local workspace is client-rendered under the catch-all route. The original API endpoints are now Next.js Pages API routes. Run `npm install`, `npm run dev`, or `npm run build` and `npm run start`. Vercel uses the Next.js framework preset.
+/robots.txt, /sitemap.xml, /rss.xml and /llms.txt are generated from the canonical origin and approved content. Default no-index; set FHILO_PUBLIC_INDEXING only on the actual production domain after content review and crawler checks. Public search bots including OAI-SearchBot and Claude-SearchBot may index public pages when enabled; GPTBot, ClaudeBot and Google-Extended are blocked by the default training preference. robots.txt is not access control or a guarantee that a crawler will obey it. Private routes still require authentication and emit no-store/noindex headers. Do not submit preview URLs to search consoles. Register the production domain in Google Search Console and Bing Webmaster Tools; submit sitemap and verify indexing. llms.txt is optional, not a ranking guarantee.
+
+## MCP
+
+Public endpoint: POST /api/mcp. Stateless JSON-RPC, supports protocol versions 2025-11-25, 2025-06-18 and 2025-03-26; initialize, ping, tools/list, tools/call, notifications. No SSE stream or session persistence. Public tools: search_research, get_research, get_ai_fluency_framework. Only approved publications are returned.
+
+Restricted pilot: POST /api/mcp/enterprise. Disabled until FHILO_ENTERPRISE_MCP_ENABLED=true and FHILO_LEGAL_APPROVED=true; requires a high-entropy bearer token associated with an approved, enabled and unexpired enterprise record. Store SHA-256 token hashes only. Candidate search accepts exactly one predefined skill and returns at most ten opted-in adult profiles: candidate reference, self-reported skills and AI experience. No names, emails, private files, CVs, contact details, inferred sensitive traits, scores or automated hiring decisions. Database RPC atomically limits candidate searches to 20 per enterprise per hour and logs access. Human-reviewed introductions and consent must occur separately. Credentials must be issued and revoked by an authorised administrator; do not copy them into chat or logs. The enterprise pilot is not yet an OAuth 2.1 discovery endpoint or approved ChatGPT/Claude directory integration. Test it with MCP Inspector or a client supporting a custom Authorization header. OAuth, client compatibility, permission scopes, contractual controls and directory review remain launch tasks.
+
+Read-only test (development origin; no token needed):
+```bash
+curl -sS -X POST http://localhost:3000/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"local-test","version":"1.0"}}}'
+```
+
+## Verification and release
+
+`npm test` runs unit and static regression tests; these are not an independent penetration test or real database verification. `npm run build` runs the tests first. The preview branch is intentionally separate from main. Before merging: confirm a successful preview build, review desktop/mobile screenshots, run authenticated end-to-end tests with two distinct Clerk users and verify database policies, test candidate opt-in/revocation, audit Vercel and Supabase configuration, scan dependencies and run an independent security review. Apply migrations before releasing routes that use them. Preserve the previous deployment for rollback. Review the checklist in docs/SECURITY.md. 

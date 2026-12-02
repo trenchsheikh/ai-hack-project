@@ -1,0 +1,1 @@
+import FhiloLanding from "../src/FhiloLanding";export default function Page(){return <FhiloLanding/>;}
