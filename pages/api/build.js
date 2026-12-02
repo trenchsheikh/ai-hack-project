@@ -102,3 +102,5 @@ export default async function handler(req, res) {
     return res.status(502).json({ error: "The AI builder could not complete that request. Your existing work is safe." });
   }
 }
+
+export const config={api:{bodyParser:{sizeLimit:"4mb"}},maxDuration:60};

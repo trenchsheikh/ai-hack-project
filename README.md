@@ -46,7 +46,7 @@ Sofia uses local guided prompts unless the live service is enabled. Studio Build
 3. npm run build
 4. npm run dev
 
-The project remains Vite + React with shadcn-compatible paths. A Next.js migration isn't required.
+The project remains Next.js + React with shadcn-compatible paths. A Next.js migration isn't required.
 
 ## Production activation plan
 1. Provision and connect a dedicated backend; configure browser-safe Supabase URL and publishable key only (never service-role credentials). Add authentication and organisation role enforcement.
@@ -74,7 +74,7 @@ The project remains Vite + React with shadcn-compatible paths. A Next.js migrati
 
 The previous NexaCore and Studio Admin template attribution files remain in the repository.
 
-The supplied ai-actions design was adapted to the existing Vite + React + TypeScript + Tailwind/shadcn-compatible project. It deliberately uses Fhilo avatars and native image handling instead of installing Next.js or showing static example messages.
+The supplied ai-actions design was adapted to the existing Next.js + React + TypeScript + Tailwind/shadcn-compatible project. It deliberately uses Fhilo avatars and native image handling instead of installing Next.js or showing static example messages.
 
 ## Studio frontend reliability
 - Studio owns its own `Button` component, avoiding a runtime `ReferenceError` from an undefined component that previously blanked project routes.
@@ -110,3 +110,6 @@ The supplied ai-actions design was adapted to the existing Vite + React + TypeSc
 - Public `/` landing retains its restored animated design, existing copy, floating navigation and section layout, but replaces the saturated blue fields with muted slate blue `#45647D` against cream `#FAF7F0`.
 - The large purpose section uses a cream backdrop while preserving blue cards, reducing the overall amount of blue.
 - The Fhilo logo itself remains its original `#0A43ED`; the separate waitlist, Studio and organisations pages are not changed.
+
+## Framework
+Next.js App Router serves the public landing page with server-rendered HTML. The existing browser-local workspace is client-rendered under the catch-all route. The original API endpoints are now Next.js Pages API routes. Run `npm install`, `npm run dev`, or `npm run build` and `npm run start`. Vercel uses the Next.js framework preset.

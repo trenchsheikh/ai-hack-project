@@ -73,3 +73,5 @@ export default async function handler(req,res){
   return res.status(503).json({error:"We couldn't save your email right now. Please try again shortly."});
  }
 }
+
+export const config={api:{bodyParser:{sizeLimit:"8kb"}}};

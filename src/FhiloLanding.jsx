@@ -1,4 +1,5 @@
-import React,{useState,useRef} from "react";
+"use client";
+import React,{useState,useRef,useEffect} from "react";
 import {ArrowUpRight,ArrowRight,Menu,X,Pause,Play,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import "./fhilo-landing.css";
@@ -27,17 +28,18 @@ function Brand(){return <a className="fl-brand" href="/" aria-label="Fhilo home"
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}<ArrowUpRight size={14}/></a>}
 export default function FhiloLanding(){
  const [open,setOpen]=useState(false);
- const [playing,setPlaying]=useState(()=>typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+ const [playing,setPlaying]=useState(false);
  const video=useRef(null);
+ useEffect(()=>{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&video.current){video.current.play().catch(()=>setPlaying(false));}},[]);
  const toggleVideo=async()=>{if(!video.current)return;if(video.current.paused){try{await video.current.play();setPlaying(true);}catch{setPlaying(false)}}else{video.current.pause();setPlaying(false)}};
  return <div className="fl-page">
   <header className="fl-header">
    <div className="fl-wrap fl-header-inner"><Brand/>
     <nav aria-label="Main navigation" className="fl-nav">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
-    <div className="fl-header-actions"><a className="fl-login" href="/app">Explore platform</a><Action href="/waitlist?interest=organisation">Get in touch</Action></div>
+    <div className="fl-header-actions"><Action href="/app" outline>Explore platform</Action><Action href="/waitlist?interest=organisation">Get in touch</Action></div>
     <button className="fl-menu" type="button" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
    </div>
-   {open&&<nav className="fl-mobile-nav" aria-label="Mobile navigation">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}<a href="/app">Explore platform</a><a href="/waitlist?interest=organisation">Get in touch</a></nav>}
+   {open&&<nav className="fl-mobile-nav" aria-label="Mobile navigation">{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}<div className="fl-mobile-actions"><Action href="/app" outline>Explore platform</Action><Action href="/waitlist?interest=organisation">Get in touch</Action></div></nav>}
   </header>
   <main>
    <section className="fl-wrap fl-intro">

@@ -23,7 +23,7 @@ export interface AIConversationProps {
   onFeedback?: (messageIndex: number, value: "up" | "down") => void;
 }
 
-/** Shadcn-style message actions adapted to Fhilo's Vite/React architecture.
+/** Shadcn-style message actions adapted to Fhilo's Next.js/React architecture.
  * The controls operate on real conversation messages, not static demo data. */
 export function AIConversation({ messages, loading = false, emptyState, onRetry, onFeedback }: AIConversationProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null);

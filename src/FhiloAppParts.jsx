@@ -35,7 +35,7 @@ function useRoute(){
  const now=()=>window.location.pathname.replace(/\/+$/,"")||"/";
  const [path,setPath]=useState(now);
  useEffect(()=>{const pop=()=>setPath(now());window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
- const go=(p)=>{window.history.pushState({}, "",p);setPath(now());window.scrollTo(0,0);};
+ const go=(p)=>{window.history.pushState({}, "",p);setPath(now());window.scrollTo({top:0,left:0,behavior:"instant"});};
  return [path,go];
 }
 function A({to,go,children,className="",...props}){

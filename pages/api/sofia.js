@@ -26,3 +26,5 @@ export default async function handler(req,res){
   return res.status(200).json({reply:reply.slice(0,4000)});
  }catch{return res.status(502).json({error:"Sofia is unavailable right now. Guided mode is available."});}
 }
+
+export const config={api:{bodyParser:{sizeLimit:"1mb"}},maxDuration:30};

@@ -13,7 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -23,13 +23,25 @@
         "./src/*"
       ]
     },
-    "types": [
-      "vite/client"
+    "allowJs": true,
+    "checkJs": false,
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
     ]
   },
   "include": [
+    "next-env.d.ts",
+    "app/**/*",
+    "pages/**/*",
     "src/components/ui/**/*.tsx",
     "src/lib/utils.ts",
-    "src/vite-env.d.ts"
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
   ]
 }

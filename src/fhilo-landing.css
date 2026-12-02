@@ -7,3 +7,39 @@
 @media(max-width:920px){.fl-wrap{width:calc(100% - 64px)}.fl-header-inner{gap:22px}.fl-nav{gap:15px}.fl-intro{gap:38px;min-height:300px}.fl-research-row{gap:18px;grid-template-columns:1fr 1.1fr}.fl-methods{grid-column:2;padding-left:0;border:0;align-self:start}.fl-research-tile{grid-row:span 2}.fl-research-copy{padding-bottom:0}.fl-services{gap:23px}.fl-footer-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.fl-wrap{width:calc(100% - 40px)}.fl-header-inner{height:63px;gap:12px}.fl-nav,.fl-header-actions{display:none}.fl-menu{display:grid;place-items:center;margin-left:auto;border:0;background:transparent;color:var(--fl-ink);padding:8px}.fl-mobile-nav{display:grid;padding:5px 20px 18px;border-top:1px solid var(--fl-line)}.fl-mobile-nav a{padding:12px 0;border-bottom:1px solid var(--fl-line);font-size:14px}.fl-intro{grid-template-columns:1fr;gap:31px;padding-top:42px;padding-bottom:32px;min-height:0}.fl-intro-copy h1{font-size:43px}.fl-intro-links{gap:11px}.fl-intro-links p{font-size:12px}.fl-film{height:auto;min-height:530px}.fl-film-content{min-height:530px;padding-bottom:24px;gap:44px}.fl-film-bottom{grid-template-columns:1fr;gap:21px}.fl-film-bottom h2{font-size:42px}.fl-film-opps{max-width:100%;padding:13px}.fl-film-opps>div{padding:7px 0}.fl-research,.fl-company{padding-top:48px;padding-bottom:44px}.fl-kicker{margin-bottom:15px}.fl-lead{margin-bottom:22px}.fl-research-row{grid-template-columns:1fr;gap:12px;padding:12px 0 18px}.fl-research-tile{grid-row:auto;min-height:125px}.fl-research-copy{padding:2px 0}.fl-research-copy a{padding-top:9px}.fl-methods{grid-column:auto;padding-top:4px}.fl-method{padding:9px 0}.fl-enterprise{padding:44px 0}.fl-services,.fl-editorial,.fl-editorial-links{grid-template-columns:1fr}.fl-services{gap:25px}.fl-editorial-art{min-height:210px;padding:22px}.fl-editorial-copy{padding:24px}.fl-editorial-links>a{min-height:118px;border-right:0;border-bottom:1px solid var(--fl-line);padding:20px}.fl-editorial-links>a:last-child{border-bottom:0}.fl-final{display:grid;align-items:start;padding:30px 0 40px}.fl-footer-grid{grid-template-columns:repeat(2,1fr);gap:24px}.fl-footer-grid>div:first-child{grid-column:1/-1}.fl-footer{padding-top:30px}.fl-footer-bottom{gap:15px}}
 @media(prefers-reduced-motion:reduce){.fl-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Refined enterprise navigation and legibility */
+.fl-page{font-size:16px;line-height:1.6;letter-spacing:-.01em}
+.fl-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #e8ebf1}
+.fl-header-inner{height:82px;gap:40px}
+.fl-brand{font-size:29px;gap:9px}
+.fl-nav{gap:28px;font-size:15px;font-weight:500}
+.fl-nav a{color:#363d49;transition:color .18s}
+.fl-header-actions{gap:10px}
+.fl-action{min-height:40px;padding:10px 15px;font-size:14px;font-weight:550;border-radius:6px;letter-spacing:-.015em;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.fl-header-actions .fl-action,.fl-mobile-actions .fl-action{min-height:42px;padding:10px 15px;box-shadow:0 2px 3px #1220471a,0 5px 12px #1749e626,inset 0 1px 0 #ffffff30}
+.fl-header-actions .fl-outline,.fl-mobile-actions .fl-outline{color:#222c3d!important;border-color:#d4d9e3;background:#fff;box-shadow:0 2px 4px #1220470e,0 4px 10px #1220470a}
+.fl-header-actions .fl-outline:hover,.fl-mobile-actions .fl-outline:hover{color:var(--fl-blue)!important;border-color:#9eb3f5;background:#f8faff}
+.fl-action:hover{transform:translateY(-1px);box-shadow:0 5px 13px #1749e62a}
+.fl-action:active{transform:translateY(0)}
+.fl-intro-links h2{font-size:18px;font-weight:550}
+.fl-intro-links p{font-size:14px;line-height:1.45}
+.fl-intro-links{gap:17px}
+.fl-intro{grid-template-columns:1.4fr .85fr;gap:65px}
+.fl-kicker,.fl-film-top,.fl-film-kicker,.fl-method-title,.fl-note{font-size:13px}
+.fl-lead,.fl-research-copy p,.fl-services p,.fl-editorial-links p,.fl-editorial-copy p{font-size:15px;line-height:1.65}
+.fl-research-copy h3,.fl-services h3,.fl-editorial-links h3{font-size:20px}
+.fl-research-tile>div>span,.fl-research-copy a,.fl-method-number{font-size:13px}
+.fl-method{font-size:14px;gap:8px}
+.fl-film-bottom p{font-size:15px;max-width:380px}
+.fl-film-opps>span,.fl-film-opps small{font-size:13px}
+.fl-film-opps strong{font-size:15px}
+.fl-footer h3{font-size:14px}.fl-footer p,.fl-footer-grid>div>a:not(.fl-brand),.fl-footer-bottom{font-size:13px}
+.fl-page section[id]{scroll-margin-top:100px}
+@media(max-width:1100px){.fl-header-inner{gap:23px}.fl-nav{gap:19px}.fl-header-actions .fl-action{padding:9px 11px;font-size:13px}.fl-intro{gap:40px}}
+@media(max-width:900px){.fl-header-inner{height:72px}.fl-nav,.fl-header-actions{display:none}.fl-menu{display:grid;place-items:center;margin-left:auto;border:0;background:transparent;color:var(--fl-ink);padding:8px}.fl-mobile-nav{display:grid;padding:5px 20px 18px;border-top:1px solid var(--fl-line)}.fl-mobile-nav>a{padding:13px 0;border-bottom:1px solid var(--fl-line);font-size:15px}.fl-mobile-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:14px}}
+@media(max-width:680px){.fl-header-inner{height:66px}.fl-intro{grid-template-columns:1fr;gap:27px}.fl-intro-links{gap:12px}.fl-intro-links h2{font-size:17px}.fl-intro-links p{font-size:14px}.fl-page section[id]{scroll-margin-top:85px}.fl-mobile-actions .fl-action{flex:1}.fl-footer-grid{gap:20px}}
+@media(prefers-reduced-motion:reduce){.fl-page .fl-action:hover{transform:none}}
+
+/* Keep the sticky header attached to the viewport without creating a scroll container. */
+.fl-page{overflow-x:clip}
