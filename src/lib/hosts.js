@@ -5,7 +5,6 @@ const portalHost="sophia.fhilo.io";
 const under=(path,base)=>path===base||path.startsWith(base+"/");
 const memberPage=path=>["/app","/join","/sign-in","/sign-up","/onboarding"].some(base=>under(path,base));
 const memberApi=path=>["/api/profile","/api/applications"].some(base=>path===base);
-const discovery=new Set(["/robots.txt","/sitemap.xml","/llms.txt","/llms-full.txt","/rss.xml"]);
 function redirect(origin,path,search){return {kind:"redirect",url:origin+path+search};}
 export function hostRoute(host,path,search="",method="GET"){
  const h=host.toLowerCase().split(":")[0],safe=method==="GET"||method==="HEAD";
