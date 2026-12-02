@@ -30,3 +30,7 @@ export async function respondIntroduction(s,id,status){return request(query("net
 export async function networkAgentAction(hash,action,data={}){return request("rpc/member_network_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
 export async function enterpriseIntroduction(hash,id,purpose){return request("rpc/enterprise_request_introduction",{privileged:true,method:"POST",data:{p_hash:hash,p_candidate:id,p_purpose:purpose}});}
 export async function enterpriseTeamPool(hash,skills){return request("rpc/enterprise_team_pool",{privileged:true,method:"POST",data:{p_hash:hash,p_skills:skills}});}
+
+export async function opportunityAlerts(s){return request(query("network_alerts",{select:"id,created_at,read_at,opportunities(id,title,summary,category,location,compensation)",clerk_user_id:"eq."+s.id,order:"created_at.desc",limit:"50"}),{session:s});}
+export async function readOpportunityAlert(s,id){return request(query("network_alerts",{id:"eq."+id,clerk_user_id:"eq."+s.id,select:"id"}),{session:s,method:"PATCH",data:{read_at:new Date().toISOString()},prefer:"return=representation"});}
+export async function enterpriseBriefAction(hash,action,data={}){return request("rpc/enterprise_brief_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
