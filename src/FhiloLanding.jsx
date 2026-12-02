@@ -3,6 +3,7 @@ import React from "react";
 import {ChevronRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
+import WordmarkRevealFooter from "./components/ui/wordmark-reveal-footer";
 import ScrollReveal from "./components/ui/scroll-reveal";
 import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
@@ -25,7 +26,7 @@ const offerings=[
  {icon:Layers,title:"Applied research & challenges",desc:"Bring a real problem to a community of curious builders and explore how different people approach it."},
  {icon:Network,title:"Talent & community",desc:"Connect with emerging talent through practical experiences, industry opportunities and demonstrated work."}
 ];
-function Brand({compact=false}){return <a className="fl-brand" href="/" aria-label="Fhilo home"><BrandMark size={compact?36:29}/>{!compact&&<span>fhilo<span>.</span></span>}</a>}
+
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 export default function FhiloLanding(){
  return <div className="fl-page">
@@ -57,6 +58,17 @@ export default function FhiloLanding(){
    </section>
    <section className="fl-wrap fl-final"><div><span className="fl-kicker">Get involved</span><h2>Be part of what's next.</h2></div><div><Action href="/waitlist">Join early access</Action><Action href="/waitlist?interest=organisation" outline>Partner with us</Action></div></section>
   </main>
-  <footer className="fl-footer"><div className="fl-wrap"><div className="fl-footer-grid"><div><Brand/><p>Connecting human potential to the future of AI.</p></div><div><h3>Network</h3><a href="/waitlist">Early access</a><a href="/app/explore">Explore opportunities</a><a href="/app/profile">Your profile</a></div><div><h3>Research</h3><a href="#research">Product research</a><a href="#research">Human evaluation</a><a href="#research">Applied AI</a></div><div><h3>Enterprise</h3><a href="#enterprise">Our approach</a><a href="/organisations">Organisations</a><a href="/waitlist?interest=organisation">Get in touch</a></div><div><h3>Company</h3><a href="#company">Our mission</a><a href="/waitlist">Join Fhilo</a></div></div><div className="fl-footer-bottom"><span>© {new Date().getFullYear()} Fhilo</span><span>Built for human potential.</span></div></div></footer>
+  <WordmarkRevealFooter
+   wordmark="fhilo."
+   brand={{name:"Fhilo",mark:<BrandMark size={30}/>,blurb:"Connecting human potential to the future of AI."}}
+   columns={[
+    {title:"Network",links:[{label:"Early access",href:"/waitlist"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
+    {title:"Research",links:[{label:"Product research",href:"#research-product"},{label:"Human evaluation",href:"#research-evaluation"},{label:"Applied AI",href:"#research-capabilities"}]},
+    {title:"Enterprise",links:[{label:"Our approach",href:"#enterprise"},{label:"Organisations",href:"/organisations"},{label:"Get in touch",href:"/waitlist?interest=organisation"}]},
+    {title:"Company",links:[{label:"Our mission",href:"#company"},{label:"Join Fhilo",href:"/waitlist"}]}
+   ]}
+   tagline="Built for human potential."
+   reflection
+  />
  </div>
 }
