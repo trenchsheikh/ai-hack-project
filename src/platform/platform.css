@@ -103,3 +103,26 @@
 .discovery-model-detail{display:grid;grid-template-columns:minmax(110px,175px) 1fr;gap:10px 16px;border-top:1px solid #e6e7eb;padding-top:16px;font-size:13px}
 .discovery-model-detail dt{color:#676b74}.discovery-model-detail dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:640px){.discovery-model-detail{grid-template-columns:1fr;gap:5px}.discovery-model-detail dd{margin-bottom:8px}.discovery-card-actions .fl-action:last-child{margin-left:0}}
+
+/* Event discovery: compact editorial cards, no generic category tile. */
+.site-platform-main .event-card,.discovery-public .event-card{padding:20px;gap:10px;border-radius:12px;min-height:0;box-shadow:0 2px 8px rgba(19,29,53,.035);transition:border-color .18s,box-shadow .18s}
+.event-card:hover{box-shadow:0 5px 20px rgba(19,29,53,.07)}
+.event-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.event-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}
+.event-meta>span{font-size:11px;font-weight:500;line-height:1.5;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #e9e9ec;border-radius:6px;color:#444;background:#fafafa}
+.event-meta>span>span{font-size:14px;line-height:1.1}
+.event-card h2{font-size:18px!important;font-weight:600!important;letter-spacing:-.025em;line-height:1.35!important}
+.event-card .event-organiser{font-size:12px!important;color:#777;margin:0}
+.event-card .discovery-summary{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:13px!important;line-height:1.6!important}
+.event-facts{display:grid;gap:6px;font-size:12px;color:#444;margin:1px 0 5px}
+.event-facts p{font-size:12px!important;line-height:1.5!important;margin:0!important}
+.event-fact-label{color:#737780;margin-right:5px}
+.event-prize{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#f5f7ff;border:1px solid #e4e9ff;border-radius:7px;padding:9px 10px;color:#2445b4;font-size:12px}
+.event-prize strong{font-weight:600;color:inherit}
+.event-prize a{font-size:11px;text-decoration:underline}
+.event-eligibility{color:#737780}
+.event-card .discovery-card-actions{margin-top:auto!important;padding-top:12px!important}
+.event-card .event-website{background:#f6f7fa;color:#222;border:1px solid #e7e8ee}
+.event-card .event-website:hover{background:#ecefff}
+.discovery-stream-status{font-size:12px;color:#737780;text-align:center;padding:18px;min-height:36px}
+@media(max-width:640px){.site-platform-main .event-card,.discovery-public .event-card{padding:16px}.event-card h2{font-size:17px!important}}
