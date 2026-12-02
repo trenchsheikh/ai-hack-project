@@ -11,3 +11,11 @@ export async function saveEnquiry(data){return request("organisation_enquiries",
 export async function candidateSearch(tokenHash,skill){return request("rpc/enterprise_candidate_search",{privileged:true,method:"POST",data:{p_token_hash:tokenHash,p_skill:skill}});}
 
 export async function validEnterpriseToken(hash){const rows=await request(query("enterprise_access",{select:"id",token_hash:"eq."+hash,enabled:"eq.true",expires_at:"gt."+new Date().toISOString(),limit:"1"}),{privileged:true});return rows.length===1;}
+
+export async function accessKind(s){return request("rpc/member_access_kind",{session:s,method:"POST",data:{}});}
+export async function withdraw(s,id){return request(query("applications",{id:"eq."+id,clerk_user_id:"eq."+s.id,status:"in.(submitted,reviewing)",select:"id,status"}),{session:s,method:"PATCH",data:{status:"withdrawn"},prefer:"return=representation"});}
+export async function events(){const {base,key}=config(false);const r=await fetch(new URL("/rest/v1/"+query("events",{select:"id,title,summary,category,location,starts_at,ends_at,registration_url",status:"eq.published",ends_at:"gte."+new Date().toISOString(),order:"starts_at.asc",limit:"50"}),base),{headers:{apikey:key,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw new HttpError(503,"Events temporarily unavailable.");return r.json();}
+export async function agentKeys(s){return request(query("member_agent_keys",{clerk_user_id:"eq."+s.id,select:"id,label,can_edit,created_at,expires_at,revoked_at",order:"created_at.desc",limit:"50"}),{privileged:true});}
+export async function createAgentKey(s,label,hash,canEdit){return request("member_agent_keys",{privileged:true,method:"POST",data:{clerk_user_id:s.id,issuer:s.issuer,label,token_hash:hash,can_edit:canEdit},prefer:"return=minimal"});}
+export async function revokeAgentKey(s,id){return request(query("member_agent_keys",{clerk_user_id:"eq."+s.id,id:"eq."+id,revoked_at:"is.null",select:"id"}),{privileged:true,method:"PATCH",data:{revoked_at:new Date().toISOString()},prefer:"return=representation"});}
+export async function memberAgentAction(hash,action,data={}){return request("rpc/member_agent_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
