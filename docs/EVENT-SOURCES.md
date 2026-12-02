@@ -99,3 +99,15 @@ Reviewed 2026-12-02. This is an operational discovery inventory, not a claim tha
 ## Coverage quality
 
 Target 500+ distinct current events, not a quota that overrides verification. Use dated events, canonical URLs, region plus attendance mode, registration/submission deadline where published, eligibility, prize breakdown, and last-checked source. Maintain cross-source duplicate review and expiry. Source count and active event count must be reported separately.
+
+## Worldwide event ingestion update — 2 December 2026
+
+- AgentConfs: confirmed live JSON at https://agentconfs.com/data/events.json, 616 records observed. CC BY 4.0, attribution shown; archived facts include field-level source URLs. The existing agentconfs-editorial source ID is retained to preserve saved IDs, but its mode is now automatic. Upcoming verified dates only on public cards. All eligible records reconciled on each successful run; missing records queued for review rather than removed.
+- Hackalendar: live public /api/events?limit=200 schema confirmed (startAt/endAt, countryCode, registrationUrl); worldwide published events supported. Archive only factual metadata; do not copy source narrative or OSM venue-address data. API docs say data is free and link to original registration; check any changed terms before further expansion.
+- AISafety.com: live JSON and CC-BY-4.0 metadata confirmed. Preserve event facts and licensed descriptions with attribution.
+- Luma: official city/calendar iCal feeds and MCP public discovery exist, but a production-wide syndication/redistribution arrangement has not been established. Use public organiser pages for factual editorial review and direct registration links. Do not automate unsupported internal interfaces or ingest personal guest lists. No API keys or paid subscriptions added.
+- New creative/industry sources to monitor: [AI Field Notes](https://ai-fieldnotes.com/events/), [AI LIVE](https://theailiveshow.com/events), [AI Hack Club](https://aihackclub.com/), [UnscrollSpace](https://www.unscrollspace.com/events), [AI Community Days](https://www.aicommunitydays.ai/hackathon), [Hack Club Explorables](https://explorables.hackclub.com/), [BuildJams AI for good](https://jams.shippedby.app/ai-for-good-hackathons/). These are candidates for source permission/schema review, not claims of automatic integration.
+
+## Later member interest signals (not enabled)
+
+Event navigation remains direct and does not require a form. Future opt-in event-intent prompts should ask what the member wants to learn/build and which skills or tools interest them. Store self-reported responses in private member-owned records separate from public research evidence, with purpose notice, skip/delete controls and no inferred attendance from a click. Do not send emails or notifications without the member's preferences/permission. Research aggregates should be de-identified with minimum cohort sizes; avoid sensitive profile inference and special care for under-18s.
