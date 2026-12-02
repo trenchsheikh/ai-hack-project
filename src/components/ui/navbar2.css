@@ -9,8 +9,8 @@
 .fn-trigger svg{transition:transform .24s;color:#757f90;flex:none}.fn-trigger[aria-expanded=true] svg{color:var(--fl-blue)}.fn-rotated{transform:rotate(180deg)}
 .fn-desktop-actions{justify-self:end}.fn-actions{display:flex;align-items:center;gap:9px}
 .fn-actions .fl-action{min-height:38px;padding:8px 12px;font-size:13px;box-shadow:0 2px 3px #1220471a,0 5px 12px #1749e626,inset 0 1px 0 #ffffff30}
-.fn-actions .fl-outline{color:#222c3d!important;border-color:#d4d9e3;background:#fff;box-shadow:0 2px 4px #1220470e,0 4px 10px #1220470a}
-.fn-actions .fl-outline:hover{color:var(--fl-blue)!important;border-color:#9eb3f5;background:#f8faff}
+
+
 .fn-desktop-panel,.fn-mobile-panel,.fn-mobile-columns{overflow:hidden}
 .fn-mega{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.95fr);gap:24px;margin:0 15px;padding:24px 4px 20px;border-top:1px solid #e8ebf1}
 .fn-column{min-width:0}.fn-eyebrow{display:inline-flex;border:1px solid #e2e6ee;padding:4px 9px;border-radius:5px;color:#697483;font-size:11px;font-weight:550;line-height:1.5;margin-bottom:10px}

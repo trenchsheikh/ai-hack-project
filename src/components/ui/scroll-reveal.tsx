@@ -16,7 +16,7 @@ export default function ScrollReveal(){
    ".fl-enterprise .fl-kicker", ".fl-enterprise h2", ".fl-enterprise .fl-lead",
    ".fl-services > article",
    ".fl-company > .fl-kicker", ".fl-editorial > div", ".fl-editorial-links > a",
-   ".fl-final > div", ".fl-footer-grid > div"
+   ".fl-final > div"
   ];
   const targets=Array.from(root.querySelectorAll<HTMLElement>(selectors.join(",")));
   let observer:IntersectionObserver|null=null;
