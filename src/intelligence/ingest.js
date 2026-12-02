@@ -1,5 +1,7 @@
-import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby,normalizeConferences} from "./adapters";
+import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby,normalizeConferences,normalizeSafetyEvents,normalizeOSS} from "./adapters";
 const feeds=[
+ {id:"aisafety-events",url:"https://aisafety.com/api/v1/events",parse:normalizeSafetyEvents,complete:false},
+ {id:"oss-globe-events",url:"https://raw.githubusercontent.com/OSS-Globe/Events/main/data/events.json",parse:normalizeOSS,complete:false},
  ...[2026,2027].map(year=>({id:`confs-data-${year}`,url:`https://raw.githubusercontent.com/tech-conferences/conference-data/main/conferences/${year}/data.json`,parse:normalizeConferences,complete:false})),
  {id:"openrouter",url:"https://openrouter.ai/api/v1/models",parse:normalizeModels,complete:true},
  {id:"anthropic-jobs",url:"https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",parse:d=>normalizeJobs(d,"Anthropic"),complete:true},
