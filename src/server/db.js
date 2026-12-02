@@ -51,3 +51,5 @@ export async function claimIntelligence(id){return request("rpc/claim_intelligen
 export async function finishIntelligence(id,etag,delay,unchanged){return request("rpc/finish_intelligence_source",{privileged:true,method:"POST",data:{p_source:id,p_etag:etag,p_delay:Math.ceil(delay),p_unchanged:unchanged}});}
 
 export async function intelligenceSourceHealth(){return request("rpc/intelligence_source_health",{privileged:true,method:"POST",data:{}});}
+
+export async function reconcileEventCapture(source,rows,observed,complete=false){return request("rpc/reconcile_event_capture",{privileged:true,method:"POST",data:{p_source:source,p_rows:rows,p_observed:observed,p_scope_complete:complete}});}
