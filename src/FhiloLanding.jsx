@@ -1,11 +1,10 @@
 "use client";
 import React from "react";
-import {ChevronRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
+import {ChevronRight,Layers,ScanLine,Network,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
 import WordmarkRevealFooter from "./components/ui/wordmark-reveal-footer";
 import ScrollReveal from "./components/ui/scroll-reveal";
-import {GradientCard} from "./components/ui/gradient-card";
 import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
 
@@ -14,13 +13,6 @@ const links=[
  ["Evaluate AI","Explore human feedback and product evaluation.","#research"],
  ["Build with people","Design real-world challenges and research.","#enterprise"],
  ["Partner with us","Register your organisation's interest.","/waitlist?interest=organisation"]
-];
-const research=[
- {id:"product",name:"Product research",title:"How do people really use AI?",desc:"We want to see what people make with new tools, what they love and what gets in their way.",icon:ScanLine},
- {id:"evaluation",name:"Human feedback",title:"What makes a good AI answer?",desc:"People see things differently. We're exploring how their feedback could make AI more useful and reliable.",icon:Layers},
- {id:"capabilities",name:"Real-world challenges",title:"What could we build together?",desc:"Give people a real problem and see where their creativity, ideas and AI take them.",icon:Box},
- {id:"people",name:"Talent",title:"What are people capable of?",desc:"We want to understand what someone's work can tell us about their skills, beyond a CV or a qualification.",icon:Network},
- {id:"access",name:"Access & opportunity",title:"Who gets to be part of it?",desc:"We're exploring how more people, from all kinds of backgrounds, can access AI and the opportunities it brings.",icon:Globe2}
 ];
 const offerings=[
  {icon:ScanLine,title:"Human feedback & evaluation",desc:"Get closer to the people using your AI products. Explore structured feedback, product testing and real-world workflows."},
@@ -47,21 +39,17 @@ export default function FhiloLanding(){
      </div>
     </div>
    </section>
-   <section className="fl-wrap fl-research-gradient" id="research" aria-labelledby="fl-research-heading">
-    <div className="fl-research-heading">
+   <section className="fl-wrap fl-research-illustrated" id="research" aria-labelledby="fl-research-heading">
+    <div className="fl-research-story">
      <span className="fl-kicker">What we're curious about</span>
      <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
-     <p>We're figuring it out by looking at how people use AI, what they create with it and where it can take them.</p>
+     <p>We're exploring <span id="research-product">how people use AI</span>, <span id="research-evaluation">what makes it more useful</span> and <span id="research-capabilities">what they can create with it</span>.</p>
+     <p>We want to better understand <span id="research-people">what people are capable of</span> and <span id="research-access">how technology can open up new opportunities for everyone</span>.</p>
+     <Action href="/waitlist?interest=organisation" outline>Explore with us</Action>
     </div>
-    <div className="fl-research-grid">
-     {research.map(({id,name,title,desc,icon:Icon},i)=><article key={id} id={"research-"+id} className="fl-research-item">
-      <GradientCard className="fl-gradient-card" gradient={["blue","white","sky","cream","white"][i]} eyebrow={name} title={title} description={desc} artwork={<Icon size={100} strokeWidth={1.1} aria-hidden="true"/>}/>
-     </article>)}
-     <article id="research-together" className="fl-research-item">
-      <GradientCard className="fl-gradient-card fl-gradient-invite" gradient="blue" eyebrow="Let's explore together" title="Got a question of your own?" description="Whether you use AI every day or you're building it, we'd love to hear what you're curious about." artwork={<MessageSquare size={100} strokeWidth={1.1} aria-hidden="true"/>} ctaText="Get in touch" ctaHref="/waitlist?interest=organisation" showArrow={false}/>
-     </article>
+    <div className="fl-research-visual">
+     <img src="/research-illustration.webp" width="720" height="405" loading="lazy" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
     </div>
-    <p className="fl-note fl-research-note">Our research is taking shape. We'll share what we learn as we go.</p>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
     <div className="fl-services">{offerings.map(({icon:Icon,title,desc})=><article id={"service-"+title.split(" ")[0].toLowerCase()} key={title}><div className="fl-service-art"><span/><span/><Icon size={42} strokeWidth={1.25}/></div><h3>{title}</h3><p>{desc}</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></article>)}</div>
