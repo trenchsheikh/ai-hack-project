@@ -3,6 +3,7 @@ import React from "react";
 import {ChevronRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
+import SmoothScroll from "./components/ui/smooth-scroll";
 import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
 
@@ -28,6 +29,7 @@ function Brand({compact=false}){return <a className="fl-brand" href="/" aria-lab
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 export default function FhiloLanding(){
  return <div className="fl-page">
+  <SmoothScroll/>
   <Navbar2/>
   <main>
    <section className="fl-wrap fl-intro">
