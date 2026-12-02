@@ -1,1 +1,1 @@
-import {redirect} from "next/navigation";export const metadata={title:"Join fhilo",robots:{index:false,follow:false}};export default function Page(){redirect("/sign-up");}
+import {pageMetadata} from "../../../src/lib/metadata";import {redirect} from "next/navigation";export const metadata=pageMetadata("/join",{portal:true,index:false});export default function Page(){redirect("/sign-up");}

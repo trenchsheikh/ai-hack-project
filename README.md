@@ -116,3 +116,7 @@ Enterprise briefs and introduction statuses are available through the enterprise
 ## Sophia design review
 
 The production Sophia root redirects to /app. If production Clerk credentials are not configured, /app redirects to /demo, a clearly labelled interactive sandbox that uses shared platform components and illustrative opportunity cards. All demo edits are in React state only, reset on reload, do not invoke authenticated APIs, and never access Supabase or issue credentials. Real member access and launch gates are unchanged. The private authenticated pilot remains on the protected preview deployment. When production Clerk is configured, /app follows normal verified sign-in and member access checks. /demo is excluded from indexing by host routing and metadata. Editorial covers now use explicit auto height and a wide aspect ratio; automatic focus on initial onboarding load removed while input keyboard focus stays visible.
+
+## Search and link previews
+
+`src/lib/metadata.js` centralises page-specific titles, descriptions, canonical URLs, Open Graph and X/Twitter cards. Publications have individual editorial summaries; `/share-image?page=...` generates branded 1200x630 PNG previews from public metadata only. Sophia pages use generic, non-personal descriptions and remain noindex. Link previews are controlled by each receiving service and may be cached. No registration or data-access settings changed.

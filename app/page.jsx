@@ -1,1 +1,1 @@
-import FhiloLanding from "../src/FhiloLanding";export const metadata={alternates:{canonical:"/"}};export default function Page(){return <FhiloLanding/>;}
+import FhiloLanding from "../src/FhiloLanding";import {pageMetadata} from "../src/lib/metadata";export const metadata=pageMetadata("/");export default function Page(){return <FhiloLanding/>;}

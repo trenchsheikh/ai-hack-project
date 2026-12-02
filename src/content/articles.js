@@ -5,7 +5,7 @@ export const articles=[
     "type": "insights",
     "category": "AI literacy & fluency",
     "title": "AI literacy and AI fluency are not the same thing.",
-    "description": "Understanding AI is the starting point. Applying it with judgement is the capability we need to develop.",
+    "description": "What separates AI literacy from fluency? Explore why practical judgement, verification and the ability to produce useful work matter beyond knowing the tools.",
     "art": "literacy",
     "references": [
       [
@@ -45,7 +45,7 @@ export const articles=[
     "type": "insights",
     "category": "Perspectives",
     "title": "Does AI fluency become less important as AI gets better?",
-    "description": "More capable models may remove technical friction, but the ability to set direction and evaluate outcomes remains an open question.",
+    "description": "As AI models become more capable, what happens to human expertise? Explore how judgement, direction and critical thinking may become more important.",
     "art": "frontier",
     "references": [
       [
@@ -85,7 +85,7 @@ export const articles=[
     "type": "insights",
     "category": "Creativity",
     "title": "AI can amplify creativity. Can it also make us think alike?",
-    "description": "The most interesting thing about AI-assisted creation is not how quickly ideas appear, but how different those ideas become.",
+    "description": "AI can help us create better work, but can it reduce the diversity of our ideas? Explore research and observations from practical AI experiences.",
     "art": "creativity",
     "references": [
       [
@@ -121,7 +121,7 @@ export const articles=[
     "type": "insights",
     "category": "Assessment",
     "title": "How should we measure AI fluency?",
-    "description": "A practical assessment should examine process, judgement and transfer — not just the final output.",
+    "description": "How do we measure real AI capability? Explore task-based assessments that examine problem framing, tool use, judgement and transferable skills.",
     "art": "assessment",
     "references": [
       [
@@ -165,7 +165,7 @@ export const articles=[
     "type": "insights",
     "category": "Human judgement",
     "title": "Knowing when not to use AI is a capability.",
-    "description": "Good AI use includes the ability to recognise when a human decision, primary source or different tool is needed.",
+    "description": "Knowing when to use AI matters. Knowing when not to use it matters too. Explore why human judgement and verification are essential to AI fluency.",
     "art": "judgement",
     "references": [
       [
@@ -205,7 +205,7 @@ export const articles=[
     "type": "insights",
     "category": "Product research",
     "title": "What happens when real people evaluate AI products?",
-    "description": "Model benchmarks matter, but so do the people trying to use the product in a real workflow.",
+    "description": "Go beyond model benchmarks. Explore how human-led evaluation can reveal whether AI products work effectively in real-world situations.",
     "art": "evaluation",
     "references": [
       [
@@ -245,7 +245,7 @@ export const articles=[
     "type": "research",
     "category": "Programme field notes",
     "title": "London: exploring youth AI literacy through building.",
-    "description": "Reflections on a practical youth AI literacy hackathon and the questions it raised about access, confidence and capability.",
+    "description": "Discover reflections from the London youth AI literacy hackathon and the questions it raised about access, confidence and learning through practical AI challenges.",
     "art": "london",
     "references": [
       [
@@ -281,7 +281,7 @@ export const articles=[
     "type": "research",
     "category": "Programme field notes",
     "title": "New York: what changes when young people create with AI?",
-    "description": "Observations from a three-day November 2026 pilot exploring creative collaboration, problem solving and AI fluency.",
+    "description": "Explore observations from our three-day New York AI readiness pilot, including creative collaboration, human judgement and the role of AI in problem solving.",
     "art": "newyork",
     "references": [
       [
@@ -321,7 +321,7 @@ export const articles=[
     "type": "research",
     "category": "Framework in development",
     "title": "PAIRS: towards a practical assessment of AI capability.",
-    "description": "An early research agenda for repeatable, task-based measures of AI literacy and fluency.",
+    "description": "Explore PAIRS, fhilo's developing research framework for practical, repeatable assessment of AI literacy and fluency through real-world tasks.",
     "art": "pairs",
     "references": [
       [
