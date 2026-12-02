@@ -1,5 +1,6 @@
-import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby} from "./adapters";
+import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby,normalizeConferences} from "./adapters";
 const feeds=[
+ ...[2026,2027].map(year=>({id:`confs-data-${year}`,url:`https://raw.githubusercontent.com/tech-conferences/conference-data/main/conferences/${year}/data.json`,parse:normalizeConferences,complete:false})),
  {id:"openrouter",url:"https://openrouter.ai/api/v1/models",parse:normalizeModels,complete:true},
  {id:"anthropic-jobs",url:"https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",parse:d=>normalizeJobs(d,"Anthropic"),complete:true},
  {id:"scale-jobs",url:"https://boards-api.greenhouse.io/v1/boards/scaleai/jobs",parse:d=>normalizeJobs(d,"Scale AI"),complete:true},
