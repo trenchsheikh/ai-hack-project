@@ -1,5 +1,7 @@
 import {SITE,INDEXABLE} from "./site.js";
-export const PAGE_COPY={\n"/discover":["Discover AI intelligence","Find source-linked AI tools, models, practical workflows, upcoming events and opportunities across the UK and United States."],\n"/app/discover":["Discover","Explore source-backed AI events, funding, tools, models and opportunities in your Sophia workspace."],
+export const PAGE_COPY={
+"/discover":["Discover AI intelligence","Find source-linked AI tools, models, practical workflows, upcoming events and opportunities across the UK and United States."],
+"/app/discover":["Discover","Explore source-backed AI events, funding, tools, models and opportunities in your Sophia workspace."],
   "/": [
     "fhilo | Connecting human potential to the future of AI",
     "Discover real-world AI opportunities, explore original research and connect human capabilities with organisations through the AI tools you already use."
