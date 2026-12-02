@@ -1,0 +1,1 @@
+import PublicationList from "../../../src/content/PublicationList";import {approved} from "../../../src/content/articles";import {INDEXABLE} from "../../../src/lib/site";export const metadata={title:"Insights",alternates:{canonical:"/insights"},robots:{index:approved&&INDEXABLE,follow:approved&&INDEXABLE}};export default function Page(){return <PublicationList type="insights"/>;}
