@@ -32,6 +32,18 @@ export default function FhiloLanding(){
     <div className="fl-intro-copy"><h1>Connecting human potential to the future of <span className="fl-hero-ai">AI</span>.</h1></div>
     <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={17} aria-hidden="true"/></a>)}</div>
    </section>
+   <section className="fl-literacy" id="ai-literacy-fluency" aria-labelledby="fl-literacy-heading">
+    <div className="fl-wrap fl-literacy-copy">
+     <div className="fl-kicker">AI Literacy and Fluency</div>
+     <h2 id="fl-literacy-heading">Understanding AI is just the beginning.</h2>
+     <p className="fl-lead">AI literacy is knowing what AI can do, where it falls short and when to use it. AI fluency is putting that understanding into practice: asking better questions, thinking critically and creating with confidence.</p>
+     <p className="fl-lead">Through hands-on experiences and research, we're exploring how people develop these capabilities and turn them into real-world opportunities.</p>
+     <Action href="/waitlist?interest=organisation" outline>Get involved</Action>
+    </div>
+    <div className="fl-literacy-art" aria-hidden="true">
+     <img src="/ai-literacy-illustration.png" alt="" width="2172" height="724" loading="lazy" decoding="async" onError={event=>{const image=event.currentTarget;if(!image.dataset.fallback){image.dataset.fallback="true";image.src="/ai-literacy-illustration.svg";image.width=1440;image.height=244;}}}/>
+    </div>
+   </section>
    <section className="fl-film" id="network" aria-label="The Fhilo network">
     <div className="fl-film-gradient" aria-hidden="true"><GradientBackground/></div>
     <div className="fl-film-shade" aria-hidden="true"/>
@@ -60,18 +72,6 @@ export default function FhiloLanding(){
     </div>
     <div className="fl-research-visual">
      <img src="/research-illustration.svg" width="1200" height="675" loading="eager" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
-    </div>
-   </section>
-   <section className="fl-literacy" id="ai-literacy-fluency" aria-labelledby="fl-literacy-heading">
-    <div className="fl-wrap fl-literacy-copy">
-     <div className="fl-kicker">AI Literacy and Fluency</div>
-     <h2 id="fl-literacy-heading">Understanding AI is just the beginning.</h2>
-     <p className="fl-lead">AI literacy is knowing what AI can do, where it falls short and when to use it. AI fluency is putting that understanding into practice: asking better questions, thinking critically and creating with confidence.</p>
-     <p className="fl-lead">Through hands-on experiences and research, we're exploring how people develop these capabilities and turn them into real-world opportunities.</p>
-     <Action href="/waitlist?interest=organisation" outline>Get involved</Action>
-    </div>
-    <div className="fl-literacy-art" aria-hidden="true">
-     <img src="/ai-literacy-illustration.png" alt="" width="2172" height="724" loading="lazy" decoding="async" onError={event=>{const image=event.currentTarget;if(!image.dataset.fallback){image.dataset.fallback="true";image.src="/ai-literacy-illustration.svg";image.width=1440;image.height=244;}}}/>
     </div>
    </section>
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>
