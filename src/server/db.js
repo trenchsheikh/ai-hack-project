@@ -37,7 +37,7 @@ export async function enterpriseBriefAction(hash,action,data={}){return request(
 
 export async function captureIntelligence(source,rows,complete=false,error=null){return request("rpc/capture_intelligence",{privileged:true,method:"POST",data:{p_source:source,p_rows:rows,p_complete:complete,p_error:error}});}
 async function publicCatalogueRequest(path,{data}={}){const {base,key}=config(false);const r=await fetch(new URL("/rest/v1/"+path,base),{method:data?"POST":"GET",headers:{apikey:key,Accept:"application/json",...(data?{"Content-Type":"application/json"}:{})},body:data?JSON.stringify(data):undefined,cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw new HttpError(503,"Discovery catalogue temporarily unavailable.");return r.json();}
-export async function searchIntelligence(o){return publicCatalogueRequest("rpc/search_intelligence",{data:{p_kind:o.kind,p_region:o.region,p_query:o.query,p_limit:o.limit,p_offset:o.offset}});}
+export async function searchIntelligence(o){return publicCatalogueRequest("rpc/search_intelligence_v2",{data:{p_kind:o.kind,p_region:o.region,p_query:o.query,p_limit:o.limit,p_offset:o.offset,p_format:o.format||null,p_prizes:o.prizes===true}});}
 export async function getIntelligenceItem(id){return (await publicCatalogueRequest(query("intelligence_items",{id:"eq."+id,select:"*",limit:"1"})))[0]||null;}
 export async function savedIntelligence(s){return request(query("intelligence_saved",{clerk_user_id:"eq."+s.id,select:"item_id,created_at,intelligence_items(id,title,kind,source_url,deadline,region)",order:"created_at.desc",limit:"100"}),{session:s});}
 export async function saveIntelligence(s,id){return request("intelligence_saved?on_conflict=clerk_user_id,item_id",{session:s,method:"POST",data:{clerk_user_id:s.id,item_id:id},prefer:"resolution=ignore-duplicates,return=minimal"});}
@@ -49,3 +49,5 @@ export async function memberIntelligence(hash,name,args){return request("rpc/mem
 export async function intelligenceHome(){return publicCatalogueRequest("rpc/intelligence_home",{data:{}});}
 export async function claimIntelligence(id){return request("rpc/claim_intelligence_source",{privileged:true,method:"POST",data:{p_source:id}});}
 export async function finishIntelligence(id,etag,delay,unchanged){return request("rpc/finish_intelligence_source",{privileged:true,method:"POST",data:{p_source:id,p_etag:etag,p_delay:Math.ceil(delay),p_unchanged:unchanged}});}
+
+export async function intelligenceSourceHealth(){return request("rpc/intelligence_source_health",{privileged:true,method:"POST",data:{}});}
