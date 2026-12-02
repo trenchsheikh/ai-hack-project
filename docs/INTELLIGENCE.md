@@ -1,0 +1,12 @@
+# Data-source operating guide
+
+Sources: [OpenRouter model API](https://openrouter.ai/docs/api/api-reference/models/get-models), [Grants.gov search2](https://www.grants.gov/api/common/search2), [Greenhouse job board API](https://docs.greenhouse.io/job-board), [GitHub releases](https://docs.github.com/en/rest/releases/releases), [MLH schedule](https://www.mlh.com/seasons/2027/events/), [Innovate UK](https://apply-for-innovation-funding.service.gov.uk/competition/search?keywords=ai). Official documentation is the authority. Public access alone is not blanket permission to republish content. Review terms, licensing, attribution and rate limits before broad commercial reuse. This version stores minimal factual metadata and original links. No login scraping or private data. UKRI RSS (https://www.ukri.org/opportunity/feed/) and public organiser feeds are candidates after schema and permission checks. 
+
+## Staff queries
+
+- Source health: select id,mode,last_success_at from public.intelligence_sources;
+- Runs: select source_id,status,row_count,captured_at,error_code from public.intelligence_runs order by captured_at desc;
+- Historical items: join intelligence_snapshots to intelligence_items and intelligence_runs by item_id/run_id; inspect payload and captured_at.
+- Contributions: staff review title, note and source_url; verify source and terms independently before adding an editorial capture using capture_intelligence. Never automatically follow submitted URLs. Mark status approved/declined after decision. 
+
+One daily cron with no paid API keys, monitor Supabase storage and Vercel usage. Date-only deadlines are conservative indicators, not precise closing times; users must confirm source. API prices are routing provider rates, not a quality ranking or total cost. Capture history is append-only in the ingestion path; the current item table is deduplicated by source and external ID. Cross-source duplicates may still exist. No user query logs are stored. Source failures never imply a successful refresh. Production member access remains disabled until previous authentication, privacy, OAuth and security gates pass.

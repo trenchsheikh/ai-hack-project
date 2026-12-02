@@ -36,7 +36,7 @@ const menus={
  Network:{
   columns:[
    {eyebrow:"Discover",links:[
-    {label:"Find opportunities",href:"/opportunities",description:"Discover the types of opportunities we are building."},
+    {label:"Discover intelligence",href:"/discover",description:"Find AI tools, events, funding and resources."},{label:"Find opportunities",href:"/opportunities",description:"Discover the types of opportunities we are building."},
     {label:"Join early access",href:"/join",description:"Hear about future opportunities."}]},
    {eyebrow:"Your workspace",links:[
     {label:"Your applications",href:"/app/applications",description:"Track opportunities you have applied for."},
