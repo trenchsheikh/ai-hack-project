@@ -9,3 +9,5 @@ export async function applications(session){return request(query("applications",
 export async function apply(session,id){return request("applications",{session,method:"POST",data:{clerk_user_id:session.id,opportunity_id:id},prefer:"return=minimal"});}
 export async function saveEnquiry(data){return request("organisation_enquiries",{privileged:true,method:"POST",data,prefer:"return=minimal"});}
 export async function candidateSearch(tokenHash,skill){return request("rpc/enterprise_candidate_search",{privileged:true,method:"POST",data:{p_token_hash:tokenHash,p_skill:skill}});}
+
+export async function validEnterpriseToken(hash){const rows=await request(query("enterprise_access",{select:"id",token_hash:"eq."+hash,enabled:"eq.true",expires_at:"gt."+new Date().toISOString(),limit:"1"}),{privileged:true});return rows.length===1;}

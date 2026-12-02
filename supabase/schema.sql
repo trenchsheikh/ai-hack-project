@@ -11,7 +11,7 @@ create table public.profiles (
  interests text[] not null check(cardinality(interests) between 1 and 4 and interests <@ array['Product testing','Research studies','Real-world challenges','Career opportunities']::text[]),
  adult_confirmed boolean not null check(adult_confirmed),
  discoverable boolean not null default false,
- terms_version text not null,
+ terms_version text not null check(length(terms_version) between 1 and 40),
  updated_at timestamptz not null default now()
 );
 create table public.opportunities(
@@ -40,10 +40,10 @@ alter table public.applications enable row level security;
 alter table public.organisation_enquiries enable row level security;
 alter table public.enterprise_access enable row level security;
 alter table public.enterprise_access_log enable row level security;
-revoke all on public.profiles,public.opportunities,public.applications,public.organisation_enquiries,public.enterprise_access,public.enterprise_access_log from anon,authenticated;
+revoke all on public.profiles,public.opportunities,public.applications,public.organisation_enquiries,public.enterprise_access,public.enterprise_access_log from public,anon,authenticated;
 grant select on public.profiles to authenticated;
 grant insert(clerk_user_id,display_name,stage,experience,skills,interests,adult_confirmed,discoverable,terms_version,updated_at) on public.profiles to authenticated;
-grant update(display_name,stage,experience,skills,interests,adult_confirmed,discoverable,terms_version,updated_at) on public.profiles to authenticated;
+grant update(clerk_user_id,display_name,stage,experience,skills,interests,adult_confirmed,discoverable,terms_version,updated_at) on public.profiles to authenticated;
 create policy own_profile_read on public.profiles for select to authenticated using ((select auth.jwt()->>'sub')=clerk_user_id);
 create policy own_profile_insert on public.profiles for insert to authenticated with check ((select auth.jwt()->>'sub')=clerk_user_id);
 create policy own_profile_update on public.profiles for update to authenticated using ((select auth.jwt()->>'sub')=clerk_user_id) with check ((select auth.jwt()->>'sub')=clerk_user_id);
