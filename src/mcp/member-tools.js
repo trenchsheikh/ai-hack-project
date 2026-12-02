@@ -38,4 +38,4 @@ make("list_opportunity_alerts","Read your saved-skill opportunity alerts, genera
 make("mark_alert_read","Mark your own alert as read after explicit confirmation.",{id:str(36),confirmation:confirmed},["id","confirmation"],true)];
 export const BRIEF_TOOLS=[
 make("propose_opportunity","Submit an organisation project, research study or one-time opportunity for fhilo review, after explicit confirmation. This does not publish a listing or commit funding.",{title:str(120),summary:{type:"string",minLength:10,maxLength:1500},category:{type:"string",enum:["Project-based","One-time","Research study"]},compensation:str(120),location:str(120),skills:list(SKILLS,6),confirmation:confirmed},["title","summary","category","compensation","location","skills","confirmation"],true),
-make("list_my_briefs","List opportunity proposals submitted by the authorised organisation and their review status.")];
+make("list_my_briefs","List opportunity proposals submitted by the authorised organisation and their review status."),make("list_my_introductions","Track your organisation’s own introduction requests and acceptance statuses, without disclosing private member details.")];
