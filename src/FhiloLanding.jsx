@@ -9,10 +9,10 @@ import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
 
 const links=[
- ["Find opportunities","Join the network shaping emerging technology.","/waitlist"],
- ["Evaluate AI","Explore human feedback and product evaluation.","#research"],
- ["Build with people","Design real-world challenges and research.","/waitlist?interest=organisation"],
- ["Partner with us","Register your organisation's interest.","/waitlist?interest=organisation"]
+ ["Find opportunities","Join the network shaping emerging technology.","/join"],
+ ["Evaluate AI","Explore human feedback and product evaluation.","/research"],
+ ["Build with people","Design real-world challenges and research.","/partner"],
+ ["Partner with us","Register your organisation's interest.","/partner"]
 ];
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 // Logo images retain their proportions; readable text survives a blocked asset.
@@ -38,7 +38,7 @@ export default function FhiloLanding(){
      <h2 id="fl-literacy-heading">Understanding AI is just the beginning.</h2>
      <p className="fl-lead">AI literacy is knowing what AI can do, where it falls short and when to use it. AI fluency is putting that understanding into practice: asking better questions, thinking critically and creating with confidence.</p>
      <p className="fl-lead">Through hands-on experiences and research, we're exploring how people develop these capabilities and turn them into real-world opportunities.</p>
-     <Action href="/waitlist?interest=organisation" outline>Get involved</Action>
+     <Action href="/partner" outline>Get involved</Action>
     </div>
     <div className="fl-literacy-art" aria-hidden="true">
      <img src="/ai-literacy-illustration.png" alt="" width="2172" height="724" loading="eager" decoding="async"/>
@@ -58,7 +58,7 @@ export default function FhiloLanding(){
       </div>
      </div>
      <div className="fl-film-bottom"><div><span className="fl-film-kicker">Human potential, amplified.</span><h2>Discover.<br/>Build.<br/>Get discovered.</h2><p>Join a community exploring what people and AI can achieve together.</p></div>
-      <aside className="fl-film-opps"><span>Explore the network</span>{[["Product testing","Shape emerging tools"],["Real-world challenges","Turn ideas into outcomes"],["Industry opportunities","Connect with organisations"]].map(([a,b])=><div key={a}><strong>{a}</strong><small>{b}</small></div>)}<Action href="/waitlist" outline>Join early access</Action></aside>
+      <aside className="fl-film-opps"><span>Explore the network</span>{[["Product testing","Shape emerging tools"],["Real-world challenges","Turn ideas into outcomes"],["Industry opportunities","Connect with organisations"]].map(([a,b])=><div key={a}><strong>{a}</strong><small>{b}</small></div>)}<Action href="/join" outline>Join early access</Action></aside>
      </div>
     </div>
    </section>
@@ -68,24 +68,24 @@ export default function FhiloLanding(){
      <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
      <p className="fl-lead">We're exploring <span id="research-product">how people use AI</span>, <span id="research-evaluation">what makes it more useful</span> and <span id="research-capabilities">what they can create with it</span>.</p>
      <p className="fl-lead">We want to better understand <span id="research-people">what people are capable of</span> and <span id="research-access">how technology can open up new opportunities for everyone</span>.</p>
-     <Action href="/waitlist?interest=organisation" outline>Explore with us</Action>
+     <Action href="/partner" outline>Explore with us</Action>
     </div>
     <div className="fl-research-visual">
      <img src="/research-illustration.svg" width="1200" height="675" loading="eager" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
     </div>
    </section>
-   <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>
-    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/waitlist"],[ShieldCheck,"For organisations","Explore ways to collaborate","/organisations"],[Globe2,"Explore the platform","See the current workspace","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
+   <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/join" outline>Join the network</Action></div></div>
+    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/join"],[ShieldCheck,"For organisations","Explore ways to collaborate","/partner"],[Globe2,"Explore the platform","Discover opportunities","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
   </main>
   <WordmarkRevealFooter
    wordmark="fhilo."
    brand={{name:"Fhilo",mark:<BrandMark size={30}/>,blurb:"Connecting human potential to the future of AI."}}
    columns={[
-    {title:"Network",links:[{label:"Early access",href:"/waitlist"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
-    {title:"Research",links:[{label:"Product research",href:"#research-product"},{label:"Human evaluation",href:"#research-evaluation"},{label:"Applied AI",href:"#research-capabilities"}]},
-    {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"#ai-literacy-fluency"},{label:"Organisations",href:"/organisations"},{label:"Get in touch",href:"/waitlist?interest=organisation"}]},
-    {title:"Company",links:[{label:"Our mission",href:"#company"},{label:"Join Fhilo",href:"/waitlist"}]}
+    {title:"Network",links:[{label:"Early access",href:"/join"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
+    {title:"Research",links:[{label:"Product research",href:"/research"},{label:"Human evaluation",href:"/research"},{label:"Applied AI",href:"/research"}]},
+    {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"/ai-literacy-fluency"},{label:"Organisations",href:"/partner"},{label:"Get in touch",href:"/partner"}]},
+    {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Insights",href:"/insights"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"}]}
    ]}
    tagline="Built for human potential."
    reflection

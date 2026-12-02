@@ -13,49 +13,49 @@ const menus={
  Research:{
   columns:[
    {eyebrow:"Research areas",links:[
-    {label:"Product research",href:"#research-product",description:"Understand how people use emerging tools."},
-    {label:"Human evaluation",href:"#research-evaluation",description:"Explore human judgement and AI outputs."},
-    {label:"Applied AI",href:"#research-capabilities",description:"Investigate real-world problem solving."}]},
+    {label:"Product research",href:"/research",description:"Understand how people use emerging tools."},
+    {label:"Human evaluation",href:"/research",description:"Explore human judgement and AI outputs."},
+    {label:"Applied AI",href:"/research",description:"Investigate real-world problem solving."}]},
    {eyebrow:"Human capability",links:[
-    {label:"Demonstrated capability",href:"#research-people",description:"Explore what practical work reveals."},
-    {label:"Technology and opportunity",href:"#research-access",description:"Understand access and participation."},
-    {label:"Research partnerships",href:"/waitlist?interest=organisation",description:"Register interest in working together."}]}
+    {label:"Demonstrated capability",href:"/research",description:"Explore what practical work reveals."},
+    {label:"Technology and opportunity",href:"/research",description:"Understand access and participation."},
+    {label:"Research partnerships",href:"/partner",description:"Register interest in working together."}]}
   ],
-  feature:{eyebrow:"Research in development",title:"Understand what people and AI can do together.",description:"Explore the research directions shaping fhilo.",cta:"Explore research",href:"#research",icon:ScanLine}
+  feature:{eyebrow:"Research in development",title:"Understand what people and AI can do together.",description:"Explore the research directions shaping fhilo.",cta:"Explore research",href:"/research",icon:ScanLine}
  },
  "AI Literacy & Fluency":{
   columns:[
    {eyebrow:"Human capability",links:[
-    {label:"AI literacy",href:"#ai-literacy-fluency",description:"Understand what AI can do and where it falls short."},
-    {label:"AI fluency",href:"#ai-literacy-fluency",description:"Apply AI with confidence, creativity and judgement."}]},
+    {label:"AI literacy",href:"/ai-literacy-fluency",description:"Understand what AI can do and where it falls short."},
+    {label:"AI fluency",href:"/ai-literacy-fluency",description:"Apply AI with confidence, creativity and judgement."}]},
    {eyebrow:"Get involved",links:[
-    {label:"For organisations",href:"/organisations",description:"Explore the organisation workspace."},
-    {label:"Work with us",href:"/waitlist?interest=organisation",description:"Register interest in future experiences and research."}]}
+    {label:"For organisations",href:"/partner",description:"Tell us about your organisation."},
+    {label:"Work with us",href:"/partner",description:"Register interest in future experiences and research."}]}
   ],
-  feature:{eyebrow:"Understanding and application",title:"Understanding AI is just the beginning.",description:"Explore how people build real-world AI capabilities.",cta:"Explore our approach",href:"#ai-literacy-fluency",icon:Layers}
+  feature:{eyebrow:"Understanding and application",title:"Understanding AI is just the beginning.",description:"Explore how people build real-world AI capabilities.",cta:"Explore our approach",href:"/ai-literacy-fluency",icon:Layers}
  },
  Network:{
   columns:[
    {eyebrow:"Discover",links:[
     {label:"Find opportunities",href:"/app/explore",description:"Explore current practice opportunities."},
-    {label:"Join early access",href:"/waitlist",description:"Hear about future opportunities."}]},
+    {label:"Join early access",href:"/join",description:"Hear about future opportunities."}]},
    {eyebrow:"Your workspace",links:[
-    {label:"Fhilo Studio",href:"/app/studio",description:"Experiment and bring ideas to life."},
+    {label:"Your applications",href:"/app/applications",description:"Track opportunities you have applied for."},
     {label:"My projects",href:"/app/projects",description:"Revisit what you've created."},
     {label:"Your profile",href:"/app/profile",description:"Build your personal portfolio."}]}
   ],
-  feature:{eyebrow:"The network",title:"Discover. Build. Get discovered.",description:"Be part of a community exploring new possibilities with AI.",cta:"Join early access",href:"/waitlist",icon:Network}
+  feature:{eyebrow:"The network",title:"Discover. Build. Get discovered.",description:"Be part of a community exploring new possibilities with AI.",cta:"Join early access",href:"/join",icon:Network}
  },
  Company:{
   columns:[
    {eyebrow:"About fhilo",links:[
-    {label:"Our mission",href:"#company",description:"Opportunity through demonstrated ability."},
-    {label:"Our research",href:"#research",description:"Explore the questions we're investigating."}]},
+    {label:"Our mission",href:"/about",description:"Opportunity through demonstrated ability."},
+    {label:"Our research",href:"/research",description:"Explore the questions we're investigating."}]},
    {eyebrow:"Get involved",links:[
-    {label:"For individuals",href:"/waitlist",description:"Join the emerging fhilo network."},
-    {label:"For organisations",href:"/waitlist?interest=organisation",description:"Register interest in collaborating."}]}
+    {label:"For individuals",href:"/join",description:"Join the emerging fhilo network."},
+    {label:"For organisations",href:"/partner",description:"Register interest in collaborating."}]}
   ],
-  feature:{eyebrow:"Human potential",title:"Opportunity should be built around what people can do.",description:"Connecting human potential to the future of AI.",cta:"Discover our mission",href:"#company",icon:Globe2}
+  feature:{eyebrow:"Human potential",title:"Opportunity should be built around what people can do.",description:"Connecting human potential to the future of AI.",cta:"Discover our mission",href:"/about",icon:Globe2}
  }
 } satisfies Record<string,MegaMenu>;
 type MenuKey=keyof typeof menus;
@@ -63,8 +63,8 @@ const nav=Object.keys(menus) as MenuKey[];
 const transition={duration:.3,ease:[.22,1,.36,1] as [number,number,number,number]};
 
 function Actions({close}:{close:()=>void}){
- return <div className="fn-actions">
-  <a className="fl-action" href="/waitlist?interest=organisation" onClick={close}>Get in touch</a>
+ return <div className="fn-actions"><a className="fl-action fl-outline" href="/app" onClick={close}>Log in</a>
+  <a className="fl-action" href="/partner" onClick={close}>Get in touch</a>
  </div>;
 }
 function Column({column,close}:{column:MegaColumn;close:()=>void}){

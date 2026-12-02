@@ -1,0 +1,1 @@
+import SiteShell from "../../src/components/ui/SiteShell";export default function Layout({children}){return <SiteShell>{children}</SiteShell>}

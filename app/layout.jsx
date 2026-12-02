@@ -1,12 +1,1 @@
-import React from "react";
-import "../src/styles.css";
-export const metadata={
- title:"Fhilo — Connecting Human Potential to the Future of AI",
- description:"Fhilo connects human potential to the future of AI through product research, human evaluation, real-world challenges and industry opportunities.",
- icons:{icon:"/favicon.svg"},
- openGraph:{type:"website",title:"Fhilo — Connecting Human Potential to the Future of AI",description:"Join the human network shaping emerging AI technology."}
-};
-export const viewport={themeColor:"#ffffff"};
-export default function RootLayout({children}){
- return <html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;450;500;550;600;650;700;750;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/></head><body>{children}</body></html>
-}
+import React from "react";import {ClerkProvider} from "@clerk/nextjs";import "../src/styles.css";import "../src/fhilo-landing.css";import "../src/components/ui/site.css";import {SITE,INDEXABLE} from "../src/lib/site";export const metadata={metadataBase:new URL(SITE),title:{default:"fhilo — Connecting human potential to the future of AI",template:"%s | fhilo"},description:"Human capability, AI literacy and fluency, research and real-world opportunities.",icons:{icon:"/favicon.svg"},robots:{index:INDEXABLE,follow:INDEXABLE}};export const viewport={themeColor:"#ffffff"};export default function RootLayout({children}){const ready=Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY&&process.env.CLERK_SECRET_KEY);return <html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/></head><body>{ready?<ClerkProvider>{children}</ClerkProvider>:children}</body></html>}

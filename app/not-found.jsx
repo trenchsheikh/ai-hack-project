@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="site-reading"><h1 className="site-heading">Page not found.</h1><p className="site-deck">This page may have moved.</p><a href="/" className="fl-action">Back to fhilo</a></main>}
