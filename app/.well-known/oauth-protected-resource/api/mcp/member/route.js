@@ -1,0 +1,1 @@
+import {protectedMetadata,metadataOptions} from "../../../../../../src/mcp/oauth";export const runtime="nodejs";export const dynamic="force-dynamic";export const GET=()=>protectedMetadata("member");export const OPTIONS=metadataOptions;

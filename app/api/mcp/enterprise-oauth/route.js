@@ -1,0 +1,1 @@
+import {oauthMcp} from "../../../../src/mcp/oauth";export const runtime="nodejs";export const dynamic="force-dynamic";export const POST=req=>oauthMcp(req,"enterprise");export const GET=POST;export const DELETE=POST;
