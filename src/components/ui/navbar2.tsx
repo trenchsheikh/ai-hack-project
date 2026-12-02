@@ -36,7 +36,7 @@ const menus={
  Network:{
   columns:[
    {eyebrow:"Discover",links:[
-    {label:"Find opportunities",href:"/app/explore",description:"Discover confirmed projects, studies and challenges."},
+    {label:"Find opportunities",href:"/opportunities",description:"Discover the types of opportunities we are building."},
     {label:"Join early access",href:"/join",description:"Hear about future opportunities."}]},
    {eyebrow:"Your workspace",links:[
     {label:"Your applications",href:"/app/applications",description:"Track opportunities you have applied for."},
@@ -48,7 +48,7 @@ const menus={
   columns:[
    {eyebrow:"About fhilo",links:[
     {label:"Our mission",href:"/about",description:"Opportunity through demonstrated ability."},
-    {label:"Our research",href:"/research",description:"Explore the questions we're investigating."}]},
+    {label:"Our research",href:"/research",description:"Explore the questions we're investigating."},{label:"Support",href:"/support",description:"Find help and contact information."}]},
    {eyebrow:"Get involved",links:[
     {label:"For individuals",href:"/join",description:"Join the emerging fhilo network."},
     {label:"For organisations",href:"/partner",description:"Register interest in collaborating."}]}

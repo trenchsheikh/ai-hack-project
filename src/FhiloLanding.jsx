@@ -75,17 +75,17 @@ export default function FhiloLanding(){
     </div>
    </section>
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/join" outline>Join the network</Action></div></div>
-    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/join"],[ShieldCheck,"For organisations","Explore ways to collaborate","/partner"],[Globe2,"Explore the platform","Discover opportunities","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
+    <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/join"],[ShieldCheck,"For organisations","Explore ways to collaborate","/partner"],[Globe2,"Explore the platform","Discover opportunities","/opportunities"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
   </main>
   <WordmarkRevealFooter
    wordmark="fhilo."
    brand={{name:"Fhilo",mark:<BrandMark size={30}/>,blurb:"Connecting human potential to the future of AI."}}
    columns={[
-    {title:"Network",links:[{label:"Early access",href:"/join"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
+    {title:"Network",links:[{label:"Early access",href:"/join"},{label:"Explore opportunities",href:"/opportunities"},{label:"Your profile",href:"/app/profile"}]},
     {title:"Research",links:[{label:"Publications",href:"/research"},{label:"Insights",href:"/insights"},{label:"Connect AI",href:"/connect"}]},
     {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"/ai-literacy-fluency"},{label:"Organisations",href:"/partner"},{label:"Get in touch",href:"/partner"}]},
-    {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"},{label:"Cookies",href:"/cookies"}]}
+    {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"},{label:"Cookies",href:"/cookies"},{label:"Support",href:"/support"},{label:"Research ethics",href:"/research-ethics"}]}
    ]}
    tagline="Built for human potential."
    reflection
