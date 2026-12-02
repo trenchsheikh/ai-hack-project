@@ -1,0 +1,1 @@
+import Demo from "../../../src/platform/Demo";export const dynamic="force-dynamic";export const metadata={title:"Sophia — interactive demo",robots:{index:false,follow:false}};export default function Page(){return <Demo/>;}

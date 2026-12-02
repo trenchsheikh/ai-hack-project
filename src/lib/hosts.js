@@ -3,7 +3,7 @@ export const PORTAL_ORIGIN="https://sophia.fhilo.io";
 const publicHosts=new Set(["fhilo.io","www.fhilo.io","ai-hack-project.vercel.app"]);
 const portalHost="sophia.fhilo.io";
 const under=(path,base)=>path===base||path.startsWith(base+"/");
-const memberPage=path=>["/app","/join","/sign-in","/sign-up","/onboarding"].some(base=>under(path,base));
+const memberPage=path=>["/app","/join","/sign-in","/sign-up","/onboarding","/demo"].some(base=>under(path,base));
 const memberApi=path=>["/api/profile","/api/applications","/api/agent-connections","/api/network","/api/mcp/member"].some(base=>path===base);
 function redirect(origin,path,search){return {kind:"redirect",url:origin+path+search};}
 export function hostRoute(host,path,search="",method="GET"){
