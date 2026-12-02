@@ -13,12 +13,11 @@ const menus={
  Research:{
   columns:[
    {eyebrow:"Research areas",links:[
-    {label:"Product research",href:"/research",description:"Understand how people use emerging tools."},
-    {label:"Human evaluation",href:"/research",description:"Explore human judgement and AI outputs."},
-    {label:"Applied AI",href:"/research",description:"Investigate real-world problem solving."}]},
+    {label:"Research publications",href:"/research",description:"Explore programme field notes and frameworks."},
+    {label:"Insights",href:"/insights",description:"Perspectives on AI and human capability."},
+    {label:"AI literacy and fluency",href:"/ai-literacy-fluency",description:"Explore the distinction between understanding and application."}]},
    {eyebrow:"Human capability",links:[
-    {label:"Demonstrated capability",href:"/research",description:"Explore what practical work reveals."},
-    {label:"Technology and opportunity",href:"/research",description:"Understand access and participation."},
+    {label:"Connect AI",href:"/connect",description:"Discover our read-only research connector."},
     {label:"Research partnerships",href:"/partner",description:"Register interest in working together."}]}
   ],
   feature:{eyebrow:"Research in development",title:"Understand what people and AI can do together.",description:"Explore the research directions shaping fhilo.",cta:"Explore research",href:"/research",icon:ScanLine}
@@ -37,11 +36,10 @@ const menus={
  Network:{
   columns:[
    {eyebrow:"Discover",links:[
-    {label:"Find opportunities",href:"/app/explore",description:"Explore current practice opportunities."},
+    {label:"Find opportunities",href:"/app/explore",description:"Discover confirmed projects, studies and challenges."},
     {label:"Join early access",href:"/join",description:"Hear about future opportunities."}]},
    {eyebrow:"Your workspace",links:[
     {label:"Your applications",href:"/app/applications",description:"Track opportunities you have applied for."},
-    {label:"My projects",href:"/app/projects",description:"Revisit what you've created."},
     {label:"Your profile",href:"/app/profile",description:"Build your personal portfolio."}]}
   ],
   feature:{eyebrow:"The network",title:"Discover. Build. Get discovered.",description:"Be part of a community exploring new possibilities with AI.",cta:"Join early access",href:"/join",icon:Network}

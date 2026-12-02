@@ -83,9 +83,9 @@ export default function FhiloLanding(){
    brand={{name:"Fhilo",mark:<BrandMark size={30}/>,blurb:"Connecting human potential to the future of AI."}}
    columns={[
     {title:"Network",links:[{label:"Early access",href:"/join"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
-    {title:"Research",links:[{label:"Product research",href:"/research"},{label:"Human evaluation",href:"/research"},{label:"Applied AI",href:"/research"}]},
+    {title:"Research",links:[{label:"Publications",href:"/research"},{label:"Insights",href:"/insights"},{label:"Connect AI",href:"/connect"}]},
     {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"/ai-literacy-fluency"},{label:"Organisations",href:"/partner"},{label:"Get in touch",href:"/partner"}]},
-    {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Insights",href:"/insights"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"}]}
+    {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"},{label:"Cookies",href:"/cookies"}]}
    ]}
    tagline="Built for human potential."
    reflection

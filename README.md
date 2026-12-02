@@ -21,14 +21,14 @@ Requires Node.js 22 and npm. Run `npm install`, `npm test`, `npm run typecheck` 
 | `app/api/`, `src/server/` | Request boundaries, verified Clerk sessions, Supabase REST access |
 | `src/lib/validation.js` | Shared allowlists and data validation |
 | `src/content/` | Editorial drafts and legal copy, shared publication templates |
-| `public/covers/` | Original royalty-blue SVG editorial illustrations |
+| `public/covers/` | Original royal-blue SVG editorial illustrations |
 | `src/mcp/`, `app/api/mcp/` | Read-only research MCP and restricted enterprise pilot |
 | `supabase/schema.sql` | Reviewable initial PostgreSQL schema, RLS, grants and enterprise search function |
 | `supabase/verify-rls.sql` | Transactional isolation checks for a dedicated non-production DB |
 | `tests/` | Node regression tests for validation, MCP dispatch and static security boundaries |
 | `docs/SECURITY.md` | Threat model, release requirements and operating procedures |
 
-One deployable Next.js application, with clear module and trust boundaries rather than multiple services prematurely. Route groups do not change public URLs. Server-only modules import `server-only`; private endpoints are not imported by client code. The previous catch-all route and unauthenticated paid AI endpoints are removed; the legacy client prototype remains in Git history and is not a live route. Existing landing branding, navbar/footer and approved hero image are retained.
+One deployable Next.js application, with clear module and trust boundaries rather than multiple services prematurely. Route groups do not change public URLs. Server-only modules import `server-only`; private endpoints are not imported by client code. The previous catch-all route, browser-local prototype, and unauthenticated paid AI endpoints are removed from the working tree; they remain available in Git history. Existing landing branding, navbar/footer and approved hero image are retained.
 
 ## Routes
 
@@ -65,7 +65,7 @@ Templates follow a centred headline/date/category, author/share row, narrow read
 
 Public endpoint: POST /api/mcp. Stateless JSON-RPC, supports protocol versions 2025-11-25, 2025-06-18 and 2025-03-26; initialize, ping, tools/list, tools/call, notifications. No SSE stream or session persistence. Public tools: search_research, get_research, get_ai_fluency_framework. Only approved publications are returned.
 
-Restricted pilot: POST /api/mcp/enterprise. Disabled until FHILO_ENTERPRISE_MCP_ENABLED=true; requires a high-entropy bearer token associated with an approved, enabled and unexpired enterprise record. Store SHA-256 token hashes only. Candidate search accepts exactly one predefined skill and returns at most ten opted-in adult profiles: candidate reference, self-reported skills and AI experience. No names, emails, private files, CVs, contact details, inferred sensitive traits, scores or automated hiring decisions. Database RPC atomically limits candidate searches to 20 per enterprise per hour and logs access. Human-reviewed introductions and consent must occur separately. Credentials must be issued and revoked by an authorised administrator; do not copy them into chat or logs. The enterprise pilot is not yet an OAuth 2.1 discovery endpoint or approved ChatGPT/Claude directory integration. Test it with MCP Inspector or a client supporting a custom Authorization header. OAuth, client compatibility, permission scopes, contractual controls and directory review remain launch tasks.
+Restricted pilot: POST /api/mcp/enterprise. Disabled until FHILO_ENTERPRISE_MCP_ENABLED=true and FHILO_LEGAL_APPROVED=true; requires a high-entropy bearer token associated with an approved, enabled and unexpired enterprise record. Store SHA-256 token hashes only. Candidate search accepts exactly one predefined skill and returns at most ten opted-in adult profiles: candidate reference, self-reported skills and AI experience. No names, emails, private files, CVs, contact details, inferred sensitive traits, scores or automated hiring decisions. Database RPC atomically limits candidate searches to 20 per enterprise per hour and logs access. Human-reviewed introductions and consent must occur separately. Credentials must be issued and revoked by an authorised administrator; do not copy them into chat or logs. The enterprise pilot is not yet an OAuth 2.1 discovery endpoint or approved ChatGPT/Claude directory integration. Test it with MCP Inspector or a client supporting a custom Authorization header. OAuth, client compatibility, permission scopes, contractual controls and directory review remain launch tasks.
 
 Read-only test (development origin; no token needed):
 ```bash
