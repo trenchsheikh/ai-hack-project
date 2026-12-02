@@ -5,7 +5,7 @@ import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
 import WordmarkRevealFooter from "./components/ui/wordmark-reveal-footer";
 import ScrollReveal from "./components/ui/scroll-reveal";
-import CardDeal from "./components/ui/card-deal";
+import {GradientCard} from "./components/ui/gradient-card";
 import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
 
@@ -47,18 +47,21 @@ export default function FhiloLanding(){
      </div>
     </div>
    </section>
-   <section className="fl-research-deal" id="research" aria-labelledby="fl-research-heading">
-    <CardDeal tint="#1749e6" cards={research.map(({id,name,title,desc,icon:Icon})=>({
-     id:"research-"+id,label:name+": "+title,
-     content:<><div className="fl-research-card-label"><Icon size={19} strokeWidth={1.6} aria-hidden="true"/><span>{name}</span></div><h3>{title}</h3><p>{desc}</p></>
-    })).concat([{id:"research-together",label:"Let's explore together",content:<><div className="fl-research-card-label"><MessageSquare size={19} strokeWidth={1.6} aria-hidden="true"/><span>Let's explore together</span></div><h3>Got a question of your own?</h3><p>Whether you use AI every day or you're building it, we'd love to hear what you're curious about.</p></>}])}>
-     <div className="fl-deal-heading">
-      <span>What we're curious about</span>
-      <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
-      <p>We're figuring it out by looking at how people use AI, what they create with it and where it can take them.</p>
-     </div>
-    </CardDeal>
-    <div className="fl-wrap fl-deal-after"><p>Our research is taking shape. We'll share what we learn as we go.</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></div>
+   <section className="fl-wrap fl-research-gradient" id="research" aria-labelledby="fl-research-heading">
+    <div className="fl-research-heading">
+     <span className="fl-kicker">What we're curious about</span>
+     <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
+     <p>We're figuring it out by looking at how people use AI, what they create with it and where it can take them.</p>
+    </div>
+    <div className="fl-research-grid">
+     {research.map(({id,name,title,desc,icon:Icon},i)=><article key={id} id={"research-"+id} className="fl-research-item">
+      <GradientCard className="fl-gradient-card" gradient={["blue","white","sky","cream","white"][i]} eyebrow={name} title={title} description={desc} artwork={<Icon size={100} strokeWidth={1.1} aria-hidden="true"/>}/>
+     </article>)}
+     <article id="research-together" className="fl-research-item">
+      <GradientCard className="fl-gradient-card fl-gradient-invite" gradient="blue" eyebrow="Let's explore together" title="Got a question of your own?" description="Whether you use AI every day or you're building it, we'd love to hear what you're curious about." artwork={<MessageSquare size={100} strokeWidth={1.1} aria-hidden="true"/>} ctaText="Get in touch" ctaHref="/waitlist?interest=organisation" showArrow={false}/>
+     </article>
+    </div>
+    <p className="fl-note fl-research-note">Our research is taking shape. We'll share what we learn as we go.</p>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
     <div className="fl-services">{offerings.map(({icon:Icon,title,desc})=><article id={"service-"+title.split(" ")[0].toLowerCase()} key={title}><div className="fl-service-art"><span/><span/><Icon size={42} strokeWidth={1.25}/></div><h3>{title}</h3><p>{desc}</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></article>)}</div>

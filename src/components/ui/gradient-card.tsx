@@ -24,13 +24,17 @@ export const cardVariants = cva(
 export interface GradientCardProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
-  badgeText: string;
-  badgeColor: string;
+  badgeText?: string;
+  badgeColor?: string;
+  /** A plain-text category label, without a badge or pill. */
+  eyebrow?: string;
+  artwork?: React.ReactNode;
+  showArrow?: boolean;
   title: string;
   description: string;
-  ctaText: string;
-  ctaHref: string;
-  imageUrl: string;
+  ctaText?: string;
+  ctaHref?: string;
+  imageUrl?: string;
   /** Retain client-side navigation and browser back/forward history. */
   onNavigate?: (href: string) => void;
 }
@@ -45,7 +49,7 @@ const imageAnimation: Variants = {
 };
 
 export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
-  ({ className, gradient, badgeText, badgeColor, title, description, ctaText, ctaHref, imageUrl, onNavigate, ...props }, ref) => {
+  ({ className, gradient, badgeText, badgeColor, eyebrow, artwork, showArrow = true, title, description, ctaText, ctaHref, imageUrl, onNavigate, ...props }, ref) => {
     const reduceMotion = useReducedMotion();
     return (
       <motion.div
@@ -58,7 +62,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
         className="h-full"
       >
         <div className={cn(cardVariants({ gradient }), "group st-gradient-card", className)} {...props}>
-          <motion.img
+          {imageUrl && <motion.img
             src={imageUrl}
             alt=""
             aria-hidden="true"
@@ -66,13 +70,15 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
             decoding="async"
             variants={reduceMotion ? undefined : imageAnimation}
             className="pointer-events-none absolute -bottom-[20%] -right-[19%] w-[77%] max-w-none select-none rounded-3xl object-cover opacity-70"
-          />
+          />}
+          {artwork && <motion.div aria-hidden="true" variants={reduceMotion ? undefined : imageAnimation} className="gc-artwork">{artwork}</motion.div>}
           <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-white/35 via-white/15 to-transparent" />
           <div className="relative z-10 flex h-full flex-col">
-            <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-foreground/80 backdrop-blur-sm">
+            {eyebrow && <p className="gc-eyebrow">{eyebrow}</p>}
+            {!eyebrow && badgeText && <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-foreground/80 backdrop-blur-sm">
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: badgeColor }} />
               {badgeText}
-            </div>
+            </div>}
             <div className="flex-grow">
               <h3 className="mb-2 max-w-[310px] text-[clamp(21px,2vw,27px)] font-bold leading-tight tracking-tight text-foreground">
                 {title}
@@ -81,7 +87,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
                 {description}
               </p>
             </div>
-            <a
+            {ctaText && ctaHref && <a
               href={ctaHref}
               className="group/cta mt-9 inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
               onClick={(event) => {
@@ -92,8 +98,8 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
               }}
             >
               {ctaText}
-              <ArrowRight size={17} className="transition-transform duration-300 group-hover/cta:translate-x-1" aria-hidden="true" />
-            </a>
+              {showArrow && <ArrowRight size={17} className="transition-transform duration-300 group-hover/cta:translate-x-1" aria-hidden="true" />}
+            </a>}
           </div>
         </div>
       </motion.div>
