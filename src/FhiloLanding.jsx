@@ -71,7 +71,7 @@ export default function FhiloLanding(){
      <Action href="/waitlist?interest=organisation" outline>Get involved</Action>
     </div>
     <div className="fl-literacy-art" aria-hidden="true">
-     <img src="/ai-literacy-illustration.svg" alt="" width="1440" height="244" loading="lazy" decoding="async"/>
+     <img src="/ai-literacy-illustration.png" alt="" width="2172" height="724" loading="lazy" decoding="async" onError={event=>{const image=event.currentTarget;if(!image.dataset.fallback){image.dataset.fallback="true";image.src="/ai-literacy-illustration.svg";image.width=1440;image.height=244;}}}/>
     </div>
    </section>
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>

@@ -117,12 +117,12 @@
  .fl-hero-ai{background:linear-gradient(174deg,#7298ff 0%,#2860f5 23%,#1749e6 43%,#0a43ed 54%,#1636c5 82%,#0a43ed 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 }
 @media(forced-colors:active){.fl-hero-ai{-webkit-text-fill-color:currentColor;background:none}}
-/* A concise literacy and fluency story with a hand-drawn vector frieze. */
+/* A concise literacy and fluency story with a full-resolution illustrated frieze. */
 .fl-literacy{position:relative;background:#fff;border-block:1px solid var(--fl-line);overflow:hidden}
 .fl-literacy-copy{padding-top:clamp(48px,5vw,78px);padding-bottom:32px}
 .fl-literacy-copy h2{max-width:760px}
 .fl-literacy-copy .fl-lead{max-width:790px;margin:0 0 12px}
 .fl-literacy-copy .fl-action{margin-top:12px}
 .fl-literacy-art{width:var(--fl-container-width);margin:0 auto;line-height:0}
-.fl-literacy-art img{display:block;width:100%;height:auto;max-height:244px;object-fit:contain;object-position:bottom center}
-@media(max-width:680px){.fl-literacy-copy{padding-top:40px;padding-bottom:25px}.fl-literacy-art{width:100%;overflow:hidden}.fl-literacy-art img{width:760px;max-width:none;max-height:none;margin-left:50%;transform:translateX(-50%)}}
+.fl-literacy-art img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;object-fit:contain;object-position:bottom center;mix-blend-mode:multiply}
+@media(max-width:680px){.fl-literacy-copy{padding-top:40px;padding-bottom:25px}.fl-literacy-art{width:100%;overflow:hidden}.fl-literacy-art img{width:100%;height:auto;margin:0;transform:none}}
