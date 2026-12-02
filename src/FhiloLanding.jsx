@@ -1,11 +1,11 @@
 "use client";
-import React,{useState,useRef,useEffect} from "react";
-import {ArrowUpRight,ArrowRight,Pause,Play,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
+import React from "react";
+import {ArrowUpRight,ArrowRight,Layers,ScanLine,Network,Box,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
+import {GradientBackground} from "./components/ui/oceanic-shimmer";
 import "./fhilo-landing.css";
 
-const VIDEO="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_115655_b4d9cd77-feed-43cd-a198-af78ebdf1f7a.mp4";
 const links=[
  ["Find opportunities","Join the network shaping emerging technology.","/waitlist"],
  ["Evaluate AI","Explore human feedback and product evaluation.","#research"],
@@ -27,10 +27,6 @@ const offerings=[
 function Brand({compact=false}){return <a className="fl-brand" href="/" aria-label="Fhilo home"><BrandMark size={compact?36:29}/>{!compact&&<span>fhilo<span>.</span></span>}</a>}
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}<ArrowUpRight size={14}/></a>}
 export default function FhiloLanding(){
- const [playing,setPlaying]=useState(false);
- const video=useRef(null);
- useEffect(()=>{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&video.current){video.current.play().catch(()=>setPlaying(false));}},[]);
- const toggleVideo=async()=>{if(!video.current)return;if(video.current.paused){try{await video.current.play();setPlaying(true);}catch{setPlaying(false)}}else{video.current.pause();setPlaying(false)}};
  return <div className="fl-page">
   <Navbar2/>
   <main>
@@ -39,9 +35,9 @@ export default function FhiloLanding(){
     <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ArrowUpRight size={16}/></a>)}</div>
    </section>
    <section className="fl-film" id="network" aria-label="The Fhilo network">
-    <video ref={video} src={VIDEO} autoPlay={playing} muted loop playsInline preload="metadata" aria-hidden="true" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setPlaying(false)}/>
-    <div className="fl-film-shade"/>
-    <div className="fl-wrap fl-film-content"><div className="fl-film-top"><span>The network</span><button className="fl-video-button" type="button" aria-label={playing?"Pause background video":"Play background video"} onClick={toggleVideo}>{playing?<Pause size={16}/>:<Play size={16}/>}</button></div>
+    <div className="fl-film-gradient" aria-hidden="true"><GradientBackground/></div>
+    <div className="fl-film-shade" aria-hidden="true"/>
+    <div className="fl-wrap fl-film-content"><div className="fl-film-top"><span>The network</span></div>
      <div className="fl-film-bottom"><div><span className="fl-film-kicker">Human potential, amplified.</span><h2>Discover.<br/>Build.<br/>Get discovered.</h2><p>Join a community exploring what people and AI can achieve together.</p></div>
       <aside className="fl-film-opps"><span>Explore the network</span>{[["Product testing","Shape emerging tools"],["Real-world challenges","Turn ideas into outcomes"],["Industry opportunities","Connect with organisations"]].map(([a,b])=><div key={a}><strong>{a}</strong><small>{b}</small></div>)}<Action href="/waitlist" outline>Join early access</Action></aside>
      </div>
