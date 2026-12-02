@@ -1,5 +1,6 @@
-import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby,normalizeConferences,normalizeSafetyEvents,normalizeOSS} from "./adapters";
+import "server-only";import {captureIntelligence,claimIntelligence,finishIntelligence} from "../server/db";import {normalizeModels,normalizeJobs,normalizeGrants,normalizeReleases,normalizeLever,normalizeAshby,normalizeConferences,normalizeSafetyEvents,normalizeOSS,normalizeHackalendar} from "./adapters";
 const feeds=[
+ {id:"hackalendar-events",url:"https://hackalendar.com/api/events?limit=200",parse:normalizeHackalendar,complete:false},
  {id:"aisafety-events",url:"https://aisafety.com/api/v1/events",parse:normalizeSafetyEvents,complete:false},
  {id:"oss-globe-events",url:"https://raw.githubusercontent.com/OSS-Globe/Events/main/data/events.json",parse:normalizeOSS,complete:false},
  ...[2026,2027].map(year=>({id:`confs-data-${year}`,url:`https://raw.githubusercontent.com/tech-conferences/conference-data/main/conferences/${year}/data.json`,parse:normalizeConferences,complete:false})),
