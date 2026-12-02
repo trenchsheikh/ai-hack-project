@@ -23,17 +23,16 @@ const menus={
   ],
   feature:{eyebrow:"Research in development",title:"Understand what people and AI can do together.",description:"Explore the research directions shaping fhilo.",cta:"Explore research",href:"#research",icon:ScanLine}
  },
- Enterprise:{
+ "AI Literacy & Fluency":{
   columns:[
-   {eyebrow:"Our approach",links:[
-    {label:"Human feedback & evaluation",href:"#service-human",description:"Explore product testing and feedback."},
-    {label:"Applied research & challenges",href:"#service-applied",description:"Discover new ways to tackle real problems."},
-    {label:"Talent & community",href:"#service-talent",description:"Connect with emerging talent."}]},
-   {eyebrow:"Work with us",links:[
+   {eyebrow:"Human capability",links:[
+    {label:"AI literacy",href:"#ai-literacy-fluency",description:"Understand what AI can do and where it falls short."},
+    {label:"AI fluency",href:"#ai-literacy-fluency",description:"Apply AI with confidence, creativity and judgement."}]},
+   {eyebrow:"Get involved",links:[
     {label:"For organisations",href:"/organisations",description:"Explore the organisation workspace."},
-    {label:"Partner with fhilo",href:"/waitlist?interest=organisation",description:"Register interest in a future pilot."}]}
+    {label:"Work with us",href:"/waitlist?interest=organisation",description:"Register interest in future experiences and research."}]}
   ],
-  feature:{eyebrow:"For organisations",title:"Build better AI, with real people.",description:"Help shape a new human network for emerging technology.",cta:"Get in touch",href:"/waitlist?interest=organisation",icon:Layers}
+  feature:{eyebrow:"Understanding and application",title:"Understanding AI is just the beginning.",description:"Explore how people build real-world AI capabilities.",cta:"Explore our approach",href:"#ai-literacy-fluency",icon:Layers}
  },
  Network:{
   columns:[

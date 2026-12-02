@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import {ChevronRight,Layers,ScanLine,Network,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
+import {ChevronRight,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
 import WordmarkRevealFooter from "./components/ui/wordmark-reveal-footer";
@@ -11,15 +11,9 @@ import "./fhilo-landing.css";
 const links=[
  ["Find opportunities","Join the network shaping emerging technology.","/waitlist"],
  ["Evaluate AI","Explore human feedback and product evaluation.","#research"],
- ["Build with people","Design real-world challenges and research.","#enterprise"],
+ ["Build with people","Design real-world challenges and research.","/waitlist?interest=organisation"],
  ["Partner with us","Register your organisation's interest.","/waitlist?interest=organisation"]
 ];
-const offerings=[
- {icon:ScanLine,title:"Human feedback & evaluation",desc:"Get closer to the people using your AI products. Explore structured feedback, product testing and real-world workflows."},
- {icon:Layers,title:"Applied research & challenges",desc:"Bring a real problem to a community of curious builders and explore how different people approach it."},
- {icon:Network,title:"Talent & community",desc:"Connect with emerging talent through practical experiences, industry opportunities and demonstrated work."}
-];
-
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 // Logo images retain their proportions; readable text survives a blocked asset.
 function TrustLogo({name,src,variant}){
@@ -35,7 +29,7 @@ export default function FhiloLanding(){
   <Navbar2/>
   <main>
    <section className="fl-wrap fl-intro">
-    <div className="fl-intro-copy"><h1>Connecting human potential to the future of AI.</h1></div>
+    <div className="fl-intro-copy"><h1>Connecting human potential to the future of <span className="fl-hero-ai">AI</span>.</h1></div>
     <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={17} aria-hidden="true"/></a>)}</div>
    </section>
    <section className="fl-film" id="network" aria-label="The Fhilo network">
@@ -68,9 +62,18 @@ export default function FhiloLanding(){
      <img src="/research-illustration.svg" width="1200" height="675" loading="eager" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
     </div>
    </section>
-   <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
-    <div className="fl-services">{offerings.map(({icon:Icon,title,desc})=><article id={"service-"+title.split(" ")[0].toLowerCase()} key={title}><div className="fl-service-art"><span/><span/><Icon size={42} strokeWidth={1.25}/></div><h3>{title}</h3><p>{desc}</p><Action href="/waitlist?interest=organisation" outline>Get in touch</Action></article>)}</div>
-   </div></section>
+   <section className="fl-literacy" id="ai-literacy-fluency" aria-labelledby="fl-literacy-heading">
+    <div className="fl-wrap fl-literacy-copy">
+     <div className="fl-kicker">AI Literacy and Fluency</div>
+     <h2 id="fl-literacy-heading">Understanding AI is just the beginning.</h2>
+     <p className="fl-lead">AI literacy is knowing what AI can do, where it falls short and when to use it. AI fluency is putting that understanding into practice: asking better questions, thinking critically and creating with confidence.</p>
+     <p className="fl-lead">Through hands-on experiences and research, we're exploring how people develop these capabilities and turn them into real-world opportunities.</p>
+     <Action href="/waitlist?interest=organisation" outline>Get involved</Action>
+    </div>
+    <div className="fl-literacy-art" aria-hidden="true">
+     <img src="/ai-literacy-illustration.svg" alt="" width="1440" height="244" loading="lazy" decoding="async"/>
+    </div>
+   </section>
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>
     <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/waitlist"],[ShieldCheck,"For organisations","Explore ways to collaborate","/organisations"],[Globe2,"Explore the platform","See the current workspace","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
@@ -81,7 +84,7 @@ export default function FhiloLanding(){
    columns={[
     {title:"Network",links:[{label:"Early access",href:"/waitlist"},{label:"Explore opportunities",href:"/app/explore"},{label:"Your profile",href:"/app/profile"}]},
     {title:"Research",links:[{label:"Product research",href:"#research-product"},{label:"Human evaluation",href:"#research-evaluation"},{label:"Applied AI",href:"#research-capabilities"}]},
-    {title:"Enterprise",links:[{label:"Our approach",href:"#enterprise"},{label:"Organisations",href:"/organisations"},{label:"Get in touch",href:"/waitlist?interest=organisation"}]},
+    {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"#ai-literacy-fluency"},{label:"Organisations",href:"/organisations"},{label:"Get in touch",href:"/waitlist?interest=organisation"}]},
     {title:"Company",links:[{label:"Our mission",href:"#company"},{label:"Join Fhilo",href:"/waitlist"}]}
    ]}
    tagline="Built for human potential."
