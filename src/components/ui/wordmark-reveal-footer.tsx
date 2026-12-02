@@ -27,7 +27,7 @@ export function WordmarkRevealFooter({wordmark,brand,columns,tagline,reflection=
  const reflectionDelay=WORDMARK_TIMING.lead+Math.max(0,letters.length-1)*WORDMARK_TIMING.stagger+WORDMARK_TIMING.letter+100;
 
  // Measure an unanimated copy at a constant font size, including letter spacing.
- // Fit to the actual available width, rather than a fixed desktop max-width.
+ // Shrink only if needed; the CSS caps the wordmark at a comfortable display size.
  useLayoutEffect(()=>{
   const container=stage.current;
   const probe=measureRow.current;
@@ -82,7 +82,7 @@ export function WordmarkRevealFooter({wordmark,brand,columns,tagline,reflection=
     </div>
     <div className="fwf-columns">{columns.map(column=><nav key={column.title} aria-label={column.title+" footer"}><h3>{column.title}</h3><ul>{column.links.map(link=><li key={link.label}><a href={link.href}>{link.label}</a></li>)}</ul></nav>)}</div>
    </div>
-   <div ref={stage} className="fwf-stage" data-phase={phase} onPointerLeave={()=>setHover(-1)} style={{fontSize:fontSize?fontSize+"px":undefined,"--fwf-reflection-delay":reflectionDelay+"ms"} as CSSProperties}>
+   <div ref={stage} className="fwf-stage" data-phase={phase} onPointerLeave={()=>setHover(-1)} style={{"--fwf-fit":fontSize?fontSize+"px":undefined,"--fwf-reflection-delay":reflectionDelay+"ms"} as CSSProperties}>
     <span ref={measureRow} className="fwf-measure" aria-hidden="true">{letters.map((letter,i)=><span key={i}>{letter===" "?"\u00a0":letter}</span>)}</span>
     <div className="fwf-wordmark" role="img" aria-label={wordmark}>
      <div className="fwf-row">{letters.map((letter,i)=><span className="fwf-letter" key={i} aria-hidden="true" onPointerEnter={()=>setHover(i)} style={{"--fwf-delay":WORDMARK_TIMING.lead+i*WORDMARK_TIMING.stagger+"ms"} as CSSProperties}><span className={"fwf-glyph"+(hover===i?" fwf-glint":"")}>{letter===" "?"\u00a0":letter}</span></span>)}</div>
