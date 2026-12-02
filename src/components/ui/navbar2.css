@@ -1,6 +1,6 @@
 /* Fhilo's floating, animated mega navigation. */
 .fn-header{height:77px;position:sticky;top:0;z-index:50;padding:9px 0 0;pointer-events:none}
-.fn-shell{width:calc(100% - var(--fl-gutter,24px) - var(--fl-gutter,24px));max-width:none;margin:auto;border:1px solid #dfe3eb;border-radius:12px;background:rgba(255,255,255,.98);box-shadow:0 2px 4px #1220470d,0 10px 26px -12px #12204726;pointer-events:auto}
+.fn-shell{width:var(--fl-container-width,calc(100% - 48px));margin:auto;border:1px solid #dfe3eb;border-radius:12px;background:rgba(255,255,255,.98);box-shadow:0 2px 4px #1220470d,0 10px 26px -12px #12204726;pointer-events:auto}
 .fn-top{min-height:62px;padding:8px 15px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .fn-logo{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;justify-self:start;border-radius:5px}
 .fn-desktop-nav{display:flex;align-items:center;gap:3px}
@@ -39,4 +39,4 @@
 .fn-feature-copy>div svg{flex:none}
 
 /* Match the homepage edge spacing while retaining the floating navbar. */
-.fn-shell{width:calc(100% - var(--fl-gutter,24px) - var(--fl-gutter,24px));max-width:none}
+.fn-shell{width:var(--fl-container-width,calc(100% - 48px))}

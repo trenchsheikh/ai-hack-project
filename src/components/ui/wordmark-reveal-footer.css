@@ -1,6 +1,6 @@
 /* Full-width, royal-blue wordmark footer. Uses the landing page gutter. */
 .fwf-footer{width:100%;background:#fafbfe;border-top:1px solid #e6e7eb;color:#17191d}
-.fwf-inner{margin:0 auto;width:calc(100% - var(--fl-gutter,24px) - var(--fl-gutter,24px));padding-top:48px}
+.fwf-inner{margin:0 auto;width:var(--fl-container-width,calc(100% - 48px));padding-top:48px}
 .fwf-top{display:grid;grid-template-columns:minmax(200px,1.25fr) minmax(0,3.75fr);gap:clamp(25px,5vw,100px);padding-bottom:42px}
 .fwf-brand-link{display:inline-flex;align-items:center;gap:8px;font-size:24px;font-weight:750;letter-spacing:-.07em;line-height:1}
 .fwf-brand-dot{color:var(--fl-blue,#1749e6)}
