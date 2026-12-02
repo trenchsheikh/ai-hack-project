@@ -1,0 +1,7 @@
+import "server-only";
+export class HttpError extends Error{constructor(status,message){super(message);this.status=status;}}
+export function response(data,status=200){return Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
+export function errorResponse(e){return e instanceof HttpError?response({error:e.message},e.status):response({error:"Temporarily unavailable. Please try again."},503);}
+export function sameOrigin(req){const origin=req.headers.get("origin");if(!origin||origin!==new URL(req.url).origin)throw new HttpError(403,"Invalid request origin.");}
+export async function body(req,max=8192){if(!req.headers.get("content-type")?.toLowerCase().startsWith("application/json"))throw new HttpError(415,"Expected JSON.");const declared=Number(req.headers.get("content-length")||0);if(declared>max)throw new HttpError(413,"Request too large.");const reader=req.body?.getReader();if(!reader)throw new HttpError(400,"Missing body.");let total=0;const chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>max){await reader.cancel();throw new HttpError(413,"Request too large.");}chunks.push(value);}}finally{reader.releaseLock();}try{return JSON.parse(Buffer.concat(chunks.map(x=>Buffer.from(x))).toString("utf8"));}catch{throw new HttpError(400,"Invalid JSON.");}}
+export function launchEnabled(){return process.env.FHILO_ACCEPT_REGISTRATIONS==="true";}

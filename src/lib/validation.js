@@ -1,0 +1,11 @@
+export const SKILLS=["AI product testing","Research","Writing","Design","Software development","Data analysis","Education","Creative media","Communication","Problem solving"];
+export const INTERESTS=["Product testing","Research studies","Real-world challenges","Career opportunities"];
+export const EXPERIENCE=["New to AI","Occasional AI use","Regular AI use","Advanced AI use"];
+export const STAGES=["Student","Early career","Experienced professional","Independent builder","Other"];
+export const SERVICES=["Product testing","Human evaluation","Research collaboration","Sponsored challenges","Talent discovery"];
+export function text(v,min=1,max=160){return typeof v==="string"&&v.trim().length>=min&&v.trim().length<=max?v.trim():null;}
+export function choice(v,allowed){return allowed.includes(v)?v:null;}
+export function choices(v,allowed,max=6){return Array.isArray(v)&&v.length<=max&&v.every(x=>allowed.includes(x))?[...new Set(v)]:null;}
+export function validateProfile(b){if(!b||typeof b!=="object")return null;const display_name=text(b.name,2,80),stage=choice(b.stage,STAGES),experience=choice(b.experience,EXPERIENCE),skills=choices(b.skills,SKILLS),interests=choices(b.interests,INTERESTS,4);if(!display_name||!stage||!experience||!skills?.length||!interests?.length||b.adult!==true||b.terms!==true||typeof b.discoverable!=="boolean")return null;return {display_name,stage,experience,skills,interests,adult_confirmed:true,discoverable:b.discoverable,terms_version:"2026-12-draft",updated_at:new Date().toISOString()};}
+export function validateEnquiry(b){if(!b||typeof b!=="object")return null;const name=text(b.name,2,80),email=text(b.email,5,254)?.toLowerCase(),organisation=text(b.organisation,2,120),role=text(b.role,2,80),service=choice(b.service,SERVICES),brief=text(b.brief,10,1500),budget=choice(b.budget,["Not decided","Under £1,000","£1,000–£5,000","£5,000+"]),timeline=choice(b.timeline,["Exploring","Within a month","Within three months","Later"]);if(!name||!email||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)||!organisation||!role||!service||!brief||!budget||!timeline||b.privacy!==true)return null;return {name,email,organisation,role,service,brief,budget,timeline};}
+export const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
