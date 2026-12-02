@@ -11,11 +11,9 @@ export default function ScrollReveal(){
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
   const selectors=[
    ".fl-film-bottom > div", ".fl-film-opps",
-   ".fl-research-story", ".fl-research-visual",
    ".fl-enterprise .fl-kicker", ".fl-enterprise h2", ".fl-enterprise .fl-lead",
    ".fl-services > article",
-   ".fl-company > .fl-kicker", ".fl-editorial > div", ".fl-editorial-links > a",
-   ".fl-final > div"
+   ".fl-company > .fl-kicker", ".fl-editorial > div", ".fl-editorial-links > a"
   ];
   const targets=Array.from(root.querySelectorAll<HTMLElement>(selectors.join(",")));
   let observer:IntersectionObserver|null=null;

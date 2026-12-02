@@ -1,5 +1,7 @@
 "use client";
 import React from "react";
+import Image from "next/image";
+import researchIllustration from "../public/research-illustration.webp";
 import {ChevronRight,Layers,ScanLine,Network,Globe2,MessageSquare,ShieldCheck} from "lucide-react";
 import {BrandMark} from "./FhiloBrand";
 import Navbar2 from "./components/ui/navbar2";
@@ -55,16 +57,16 @@ export default function FhiloLanding(){
      </div>
     </div>
    </section>
-   <section className="fl-wrap fl-research-illustrated" id="research" aria-labelledby="fl-research-heading">
+   <section className="fl-wrap fl-research fl-research-illustrated" id="research" aria-labelledby="fl-research-heading">
     <div className="fl-research-story">
      <span className="fl-kicker">What we're curious about</span>
      <h2 id="fl-research-heading">What happens when people and AI come together?</h2>
-     <p>We're exploring <span id="research-product">how people use AI</span>, <span id="research-evaluation">what makes it more useful</span> and <span id="research-capabilities">what they can create with it</span>.</p>
-     <p>We want to better understand <span id="research-people">what people are capable of</span> and <span id="research-access">how technology can open up new opportunities for everyone</span>.</p>
+     <p className="fl-lead">We're exploring <span id="research-product">how people use AI</span>, <span id="research-evaluation">what makes it more useful</span> and <span id="research-capabilities">what they can create with it</span>.</p>
+     <p className="fl-lead">We want to better understand <span id="research-people">what people are capable of</span> and <span id="research-access">how technology can open up new opportunities for everyone</span>.</p>
      <Action href="/waitlist?interest=organisation" outline>Explore with us</Action>
     </div>
     <div className="fl-research-visual">
-     <img src="/research-illustration.webp" width="720" height="405" loading="lazy" decoding="async" alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity."/>
+     <Image src={researchIllustration} alt="Royal-blue geometric shapes connected around an AI research hub, representing ideas, exploration and opportunity." unoptimized loading="eager" sizes="(max-width: 850px) 100vw, 55vw"/>
     </div>
    </section>
    <section className="fl-enterprise" id="enterprise"><div className="fl-wrap"><div className="fl-kicker">Enterprise</div><h2>Build better AI, with real people.</h2><p className="fl-lead">We're building a human network for organisations developing the next generation of technology. Register your interest in working with us.</p>
@@ -73,7 +75,6 @@ export default function FhiloLanding(){
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/waitlist" outline>Join the network</Action></div></div>
     <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/waitlist"],[ShieldCheck,"For organisations","Explore ways to collaborate","/organisations"],[Globe2,"Explore the platform","See the current workspace","/app"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
-   <section className="fl-wrap fl-final"><div><span className="fl-kicker">Get involved</span><h2>Be part of what's next.</h2></div><div><Action href="/waitlist">Join early access</Action><Action href="/waitlist?interest=organisation" outline>Partner with us</Action></div></section>
   </main>
   <WordmarkRevealFooter
    wordmark="fhilo."
