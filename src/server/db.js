@@ -19,3 +19,5 @@ export async function agentKeys(s){return request(query("member_agent_keys",{cle
 export async function createAgentKey(s,label,hash,canEdit){return request("member_agent_keys",{privileged:true,method:"POST",data:{clerk_user_id:s.id,issuer:s.issuer,label,token_hash:hash,can_edit:canEdit},prefer:"return=minimal"});}
 export async function revokeAgentKey(s,id){return request(query("member_agent_keys",{clerk_user_id:"eq."+s.id,id:"eq."+id,revoked_at:"is.null",select:"id"}),{privileged:true,method:"PATCH",data:{revoked_at:new Date().toISOString()},prefer:"return=representation"});}
 export async function memberAgentAction(hash,action,data={}){return request("rpc/member_agent_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
+
+export async function candidateMatch(hash,skills){return request("rpc/enterprise_candidate_match",{privileged:true,method:"POST",data:{p_token_hash:hash,p_skills:skills}});}
