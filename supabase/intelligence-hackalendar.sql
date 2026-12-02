@@ -1,0 +1,1 @@
+insert into public.intelligence_sources(id,name,source_url,mode) values ('hackalendar-events','Hackalendar public events','https://hackalendar.com/api','automatic') on conflict(id) do nothing;
