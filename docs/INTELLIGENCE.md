@@ -14,3 +14,5 @@ One daily cron with no paid API keys, monitor Supabase storage and Vercel usage.
 ## Expansion
 
 Hugging Face Greenhouse, Mistral Lever and Cohere Ashby employer feeds, and OpenAI Python, MCP TypeScript and Vercel AI SDK GitHub releases are configured; actual availability is verified by source run status. MLH Hack Days and organiser event records added by editorial review. Additional UK funding notices and official tutorials/tools use the same snapshot path. The public home RPC returns bounded first pages and relies on invoker RLS. All secret configuration remains server-side. Check source health and cooldown before manual refresh. A 304 response refreshes last-seen timestamps and records a successful unchanged run without inventing a new payload. 
+
+Hugging Face Greenhouse and Mistral Lever initial endpoints returned HTTP 404 and are disabled pending confirmed official feeds. The remaining ten endpoints returned successful test responses. Provider icons use local assets where available and neutral fallbacks otherwise.
