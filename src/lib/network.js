@@ -1,0 +1,5 @@
+import {SKILLS,text,choices,UUID} from "./validation.js";
+export const RECORD_KINDS=["agent","intent","evidence","alert"];
+export const RECORD_LABELS={agent:"Agent profiles",intent:"Intentions",evidence:"Capability evidence",alert:"Opportunity alerts"};
+export function recordData(b,editing=false){if(!b||typeof b!=="object")return null;const title=text(b.title,1,120),description=typeof b.description==="string"&&b.description.length<=1200?b.description.trim():null,skills=choices(b.skills??[],SKILLS);if(!title||description===null||!skills||(!editing&&!RECORD_KINDS.includes(b.kind))||(editing&&!UUID.test(b.id||"")))return null;return {title,description,skills,...(!editing?{kind:b.kind}:{})};}
+export function matchingOpportunities(items,profile,records){const skills=new Set(profile.skills||[]),wanted=new Set(records.filter(r=>r.kind==="alert"||r.kind==="intent").flatMap(r=>r.skills));return items.filter(o=>(o.required_skills||[]).some(s=>skills.has(s)||wanted.has(s))).map(o=>({...o,matched_skills:(o.required_skills||[]).filter(s=>skills.has(s)||wanted.has(s))}));}

@@ -77,13 +77,19 @@ export default function FhiloLanding(){
    <section className="fl-wrap fl-company" id="company"><div className="fl-kicker">Company</div><div className="fl-editorial"><div className="fl-editorial-art"><BrandMark size={94}/><span>Human potential.<br/>New possibilities.</span><div className="fl-orbit fl-orbit-one"/><div className="fl-orbit fl-orbit-two"/></div><div className="fl-editorial-copy"><span className="fl-kicker">Our mission</span><h2>Opportunity should be built around what people can do.</h2><p>Fhilo is building a bridge between emerging talent and the organisations shaping an AI-powered world.</p><Action href="/join" outline>Join the network</Action></div></div>
     <div className="fl-editorial-links">{[[MessageSquare,"For individuals","Discover future opportunities","/join"],[ShieldCheck,"For organisations","Explore ways to collaborate","/partner"],[Globe2,"Explore the platform","Discover opportunities","/opportunities"]].map(([Icon,title,desc,href])=><a key={title} href={href}><Icon size={23} strokeWidth={1.4}/><h3>{title}</h3><p>{desc}</p></a>)}</div>
    </section>
+   <section className="fl-wrap fl-research fl-agent-network" id="agent-network" aria-labelledby="fl-agent-network-heading">
+    <div className="fl-research-story"><span className="fl-kicker">An agent-native network</span><h2 id="fl-agent-network-heading">Your AI can open doors for you.</h2><p className="fl-lead">We're building a network where people and organisations can connect through the AI tools they already use. Bring your skills, ambitions and experience to the conversation, and discover opportunities that are relevant to you.</p><p className="fl-lead">Organisations can explore relevant capabilities, find complementary skills and request introductions. You decide what you share and which opportunities you pursue.</p><Action href="/connect" outline>Explore the AI connector</Action></div>
+    <div className="fl-agent-map" aria-label="People and organisations connect through their AI agents and the fhilo network">
+      <div className="fl-agent-map-top"><div><MessageSquare size={24} strokeWidth={1.4}/><strong>People</strong><small>Skills and ambitions</small></div><div><Globe2 size={24} strokeWidth={1.4}/><strong>Organisations</strong><small>Projects and needs</small></div></div><div className="fl-agent-lines" aria-hidden="true"/><div className="fl-agent-hub"><BrandMark size={40}/><strong>fhilo network</strong><small>Discovery · Evidence · Introductions</small></div><div className="fl-agent-output"><ShieldCheck size={20} strokeWidth={1.4}/><span>Human-approved opportunities</span></div><small className="fl-agent-note">In development · member-controlled access</small>
+    </div>
+   </section>
   </main>
   <WordmarkRevealFooter
    wordmark="fhilo."
    brand={{name:"Fhilo",mark:<BrandMark size={30}/>,blurb:"Connecting human potential to the future of AI."}}
    columns={[
     {title:"Network",links:[{label:"Early access",href:"/join"},{label:"Explore opportunities",href:"/opportunities"},{label:"Your profile",href:"/app/profile"}]},
-    {title:"Research",links:[{label:"Publications",href:"/research"},{label:"Insights",href:"/insights"},{label:"Connect AI",href:"/connect"}]},
+    {title:"Research",links:[{label:"Publications",href:"/research"},{label:"Insights",href:"/insights"},{label:"Connect AI",href:"/connect"},{label:"Agent network",href:"/#agent-network"}]},
     {title:"AI Literacy & Fluency",links:[{label:"Our approach",href:"/ai-literacy-fluency"},{label:"Organisations",href:"/partner"},{label:"Get in touch",href:"/partner"}]},
     {title:"Company",links:[{label:"Our mission",href:"/about"},{label:"Join Fhilo",href:"/join"},{label:"Privacy",href:"/privacy"},{label:"Terms",href:"/terms"},{label:"Cookies",href:"/cookies"},{label:"Support",href:"/support"},{label:"Research ethics",href:"/research-ethics"}]}
    ]}

@@ -4,7 +4,7 @@ async function request(path,{session,privileged=false,method="GET",data,prefer}=
 const query=(table,params)=>table+"?"+new URLSearchParams(params).toString();
 export async function getProfile(session){return (await request(query("profiles",{select:"display_name,stage,experience,skills,interests,discoverable,adult_confirmed",clerk_user_id:"eq."+session.id,limit:"1"}),{session}))[0]||null;}
 export async function saveProfile(session,data){return request(query("profiles",{on_conflict:"clerk_user_id"}),{session,method:"POST",data:{...data,clerk_user_id:session.id},prefer:"resolution=merge-duplicates,return=minimal"});}
-export async function opportunities(session){return request(query("opportunities",{select:"id,title,summary,category,compensation,location,created_at",status:"eq.published",order:"created_at.desc",limit:"100"}),{session});}
+export async function opportunities(session){return request(query("opportunities",{select:"id,title,summary,category,compensation,location,required_skills,created_at",status:"eq.published",order:"created_at.desc",limit:"100"}),{session});}
 export async function applications(session){return request(query("applications",{select:"id,opportunity_id,status,created_at,opportunities(title)",clerk_user_id:"eq."+session.id,order:"created_at.desc",limit:"100"}),{session});}
 export async function apply(session,id){return request("applications",{session,method:"POST",data:{clerk_user_id:session.id,opportunity_id:id},prefer:"return=minimal"});}
 export async function saveEnquiry(data){return request("organisation_enquiries",{privileged:true,method:"POST",data,prefer:"return=minimal"});}
@@ -21,3 +21,12 @@ export async function revokeAgentKey(s,id){return request(query("member_agent_ke
 export async function memberAgentAction(hash,action,data={}){return request("rpc/member_agent_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
 
 export async function candidateMatch(hash,skills){return request("rpc/enterprise_candidate_match",{privileged:true,method:"POST",data:{p_token_hash:hash,p_skills:skills}});}
+
+export async function networkRecords(s){return request(query("network_records",{select:"id,kind,title,description,skills,created_at,updated_at",clerk_user_id:"eq."+s.id,order:"created_at.desc",limit:"100"}),{session:s});}
+export async function saveNetworkRecord(s,data,id){return id?request(query("network_records",{id:"eq."+id,clerk_user_id:"eq."+s.id,select:"id"}),{session:s,method:"PATCH",data:{...data,updated_at:new Date().toISOString()},prefer:"return=representation"}):request("network_records?select=id",{session:s,method:"POST",data:{...data,clerk_user_id:s.id},prefer:"return=representation"});}
+export async function removeNetworkRecord(s,id){return request(query("network_records",{id:"eq."+id,clerk_user_id:"eq."+s.id,select:"id"}),{session:s,method:"DELETE",prefer:"return=representation"});}
+export async function introductions(s){return request(query("network_introductions",{select:"id,organisation,purpose,status,created_at",clerk_user_id:"eq."+s.id,order:"created_at.desc",limit:"50"}),{session:s});}
+export async function respondIntroduction(s,id,status){return request(query("network_introductions",{id:"eq."+id,clerk_user_id:"eq."+s.id,status:"eq.pending",select:"id,status"}),{session:s,method:"PATCH",data:{status},prefer:"return=representation"});}
+export async function networkAgentAction(hash,action,data={}){return request("rpc/member_network_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:action,p_value:data}});}
+export async function enterpriseIntroduction(hash,id,purpose){return request("rpc/enterprise_request_introduction",{privileged:true,method:"POST",data:{p_hash:hash,p_candidate:id,p_purpose:purpose}});}
+export async function enterpriseTeamPool(hash,skills){return request("rpc/enterprise_team_pool",{privileged:true,method:"POST",data:{p_hash:hash,p_skills:skills}});}
