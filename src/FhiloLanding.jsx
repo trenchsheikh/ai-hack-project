@@ -24,7 +24,7 @@ const offerings=[
  {icon:Layers,title:"Applied research & challenges",desc:"Bring a real problem to a community of curious builders and explore how different people approach it."},
  {icon:Network,title:"Talent & community",desc:"Connect with emerging talent through practical experiences, industry opportunities and demonstrated work."}
 ];
-function Brand(){return <a className="fl-brand" href="/" aria-label="Fhilo home"><BrandMark size={29}/><span>fhilo<span>.</span></span></a>}
+function Brand({compact=false}){return <a className="fl-brand" href="/" aria-label="Fhilo home"><BrandMark size={compact?36:29}/>{!compact&&<span>fhilo<span>.</span></span>}</a>}
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}<ArrowUpRight size={14}/></a>}
 export default function FhiloLanding(){
  const [open,setOpen]=useState(false);
@@ -34,7 +34,7 @@ export default function FhiloLanding(){
  const toggleVideo=async()=>{if(!video.current)return;if(video.current.paused){try{await video.current.play();setPlaying(true);}catch{setPlaying(false)}}else{video.current.pause();setPlaying(false)}};
  return <div className="fl-page">
   <header className="fl-header">
-   <div className="fl-wrap fl-header-inner"><Brand/>
+   <div className="fl-wrap fl-header-inner"><Brand compact/>
     <nav aria-label="Main navigation" className="fl-nav">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
     <div className="fl-header-actions"><Action href="/app" outline>Explore platform</Action><Action href="/waitlist?interest=organisation">Get in touch</Action></div>
     <button className="fl-menu" type="button" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
