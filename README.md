@@ -120,3 +120,7 @@ The production Sophia root redirects to /app. If production Clerk credentials ar
 ## Search and link previews
 
 `src/lib/metadata.js` centralises page-specific titles, descriptions, canonical URLs, Open Graph and X/Twitter cards. Publications have individual editorial summaries; `/share-image?page=...` generates branded 1200x630 PNG previews from public metadata only. Sophia pages use generic, non-personal descriptions and remain noindex. Link previews are controlled by each receiving service and may be cached. No registration or data-access settings changed.
+
+### Sophia visual system
+
+The shared workspace stylesheet src/platform/platform.css follows the landing page's Inter typography, white canvas, neutral borders and compact action buttons. All member pages and the interactive demo use the same monochrome sidebar, tabs, secondary actions, forms, empty states and record cards. Royal blue is reserved for primary actions. Styles are scoped to .site-platform; the public landing page, editorial layouts and authentication/data boundaries are unchanged.

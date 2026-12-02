@@ -1,0 +1,2 @@
+"use client";
+export default function Tabs({items,active,onChange,label="Filter results"}){return <div className="site-tabs" role="group" aria-label={label}>{items.map(item=>{const value=typeof item==="string"?item:item.value;return <button type="button" key={value} aria-pressed={active===value} onClick={()=>onChange(value)}>{typeof item==="string"?item:item.label}</button>})}</div>}
