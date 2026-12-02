@@ -11,7 +11,7 @@ export default function ScrollReveal(){
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
   const selectors=[
    ".fl-film-bottom > div", ".fl-film-opps",
-   ".fl-research-intro", ".fl-research-card", ".fl-research-invite", ".fl-note",
+   ".fl-deal-after",
    ".fl-enterprise .fl-kicker", ".fl-enterprise h2", ".fl-enterprise .fl-lead",
    ".fl-services > article",
    ".fl-company > .fl-kicker", ".fl-editorial > div", ".fl-editorial-links > a",
