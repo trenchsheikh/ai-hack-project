@@ -11,7 +11,7 @@ export default function FhiloWaitlist({onExplore}){
  const [company,setCompany]=useState("");
  const [status,setStatus]=useState("idle");
  const [error,setError]=useState("");
- const [interest,setInterest]=useState("learner");
+ const [interest,setInterest]=useState(()=>new URLSearchParams(window.location.search).get("interest")==="organisation"?"organisation":"learner");
 
  async function submit(event){
   event.preventDefault();
@@ -54,8 +54,8 @@ export default function FhiloWaitlist({onExplore}){
        <p>Thanks for being part of what's next. Your email has been saved, and we'll be in touch with Fhilo updates.</p>
        <button type="button" className="fw-explore-button" onClick={onExplore}>Explore Fhilo <ArrowUpRight size={18}/></button>
       </section>:<>
-       <h1>You have more in you.<br/><em>Let's see where it takes you.</em></h1>
-       <p className="fw-description">Maybe you're still figuring out what you're good at. Maybe you have ideas but haven't had the chance to try them. Fhilo is creating a place to explore what interests you, learn new skills, and make something real. <strong>No experience. No connections. Just a place to begin.</strong></p>
+       <h1>Be part of what's next.<br/><em>Help shape the future of AI.</em></h1>
+       <p className="fw-description">Fhilo is building a network connecting people and organisations through emerging AI technology, practical challenges and meaningful opportunities. <strong>Register your interest in joining the network or partnering with us.</strong></p>
        <form className="fw-form" onSubmit={submit} noValidate>
         <label className="fw-form-label" htmlFor="fw-email">Be among the first to hear when Fhilo opens.</label>
         <div className="fw-input-row">
@@ -66,8 +66,8 @@ export default function FhiloWaitlist({onExplore}){
          <label className="fw-consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/><span>I agree to receive launch and early-access updates from Fhilo by email.</span></label>
         </div>
         <div className="fw-segment" aria-label="I'm interested in"><span>I'm interested in</span>
-         <button type="button" onClick={()=>setInterest("learner")} aria-pressed={interest==="learner"}>Learning & building</button>
-         <button type="button" onClick={()=>setInterest("organisation")} aria-pressed={interest==="organisation"}>Creating opportunities</button>
+         <button type="button" onClick={()=>setInterest("learner")} aria-pressed={interest==="learner"}>Finding opportunities</button>
+         <button type="button" onClick={()=>setInterest("organisation")} aria-pressed={interest==="organisation"}>Partnering with Fhilo</button>
         </div>
         <label className="fw-trap" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" value={company} onChange={e=>setCompany(e.target.value)} name="company"/></label>
         {error&&<p className="fw-form-error" role="alert">{error}</p>}
