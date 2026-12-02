@@ -45,3 +45,7 @@ export async function unsaveIntelligence(s,id){return request(query("intelligenc
 export async function contributeIntelligence(s,data){return request("intelligence_contributions",{session:s,method:"POST",data:{...data,clerk_user_id:s.id},prefer:"return=minimal"});}
 export async function intelligenceContributions(s){return request(query("intelligence_contributions",{clerk_user_id:"eq."+s.id,select:"id,kind,title,source_url,status,created_at",order:"created_at.desc",limit:"50"}),{session:s});}
 export async function memberIntelligence(hash,name,args){return request("rpc/member_intelligence_action",{privileged:true,method:"POST",data:{p_hash:hash,p_action:name,p_value:args}});}
+
+export async function intelligenceHome(){return publicCatalogueRequest("rpc/intelligence_home",{data:{}});}
+export async function claimIntelligence(id){return request("rpc/claim_intelligence_source",{privileged:true,method:"POST",data:{p_source:id}});}
+export async function finishIntelligence(id,etag,delay,unchanged){return request("rpc/finish_intelligence_source",{privileged:true,method:"POST",data:{p_source:id,p_etag:etag,p_delay:Math.ceil(delay),p_unchanged:unchanged}});}
