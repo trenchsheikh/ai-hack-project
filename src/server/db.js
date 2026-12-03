@@ -55,3 +55,6 @@ export async function intelligenceSourceHealth(){return request("rpc/intelligenc
 export async function reconcileEventCapture(source,rows,observed,complete=false){return request("rpc/reconcile_event_capture",{privileged:true,method:"POST",data:{p_source:source,p_rows:rows,p_observed:observed,p_scope_complete:complete}});}
 
 export async function reconcileEventFeed(source,rows,evidence,observed,complete=false){return request("rpc/reconcile_event_feed",{privileged:true,method:"POST",data:{p_source:source,p_rows:rows,p_evidence:evidence,p_observed:observed,p_scope_complete:complete}});}
+
+export async function getPortfolio(s){return (await request(query("member_portfolios",{select:"content,updated_at",clerk_user_id:"eq."+s.id,limit:"1"}),{session:s}))[0]||null;}
+export async function savePortfolio(s,content){return request(query("member_portfolios",{on_conflict:"clerk_user_id"}),{session:s,method:"POST",data:{clerk_user_id:s.id,content,updated_at:new Date().toISOString()},prefer:"resolution=merge-duplicates,return=minimal"});}

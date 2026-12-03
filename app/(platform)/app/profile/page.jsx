@@ -1,1 +1,7 @@
-import {pageMetadata} from "../../../../src/lib/metadata";export const metadata=pageMetadata("/app/profile",{portal:true,index:false});import {member} from "../../../../src/platform/queries";export const dynamic="force-dynamic";export default async function Page(){const {profile:p,unavailable}=await member();if(unavailable)return <p className="site-note">Profile service unavailable.</p>;return <><h1>Your profile</h1><div className="site-platform-detail"><h2>{p.display_name}</h2><p>{p.stage} · {p.experience}</p><dl className="site-profile-details"><div><dt>Skills</dt><dd>{p.skills.join(", ")}</dd></div><div><dt>Interests</dt><dd>{p.interests.join(", ")}</dd></div><div><dt>Organisation discovery</dt><dd>{p.discoverable?"Enabled":"Private"}</dd></div></dl><a href="/onboarding" className="fl-action fl-outline">Edit profile and visibility</a></div></>}
+import {pageMetadata} from "../../../../src/lib/metadata";
+import {member} from "../../../../src/platform/queries";
+import {getPortfolio,savedIntelligence} from "../../../../src/server/db";
+import ProfileStudio from "../../../../src/platform/ProfileStudio";
+export const metadata=pageMetadata("/app/profile",{portal:true,index:false});
+export const dynamic="force-dynamic";
+export default async function Page(){const {s,profile,unavailable}=await member();if(unavailable)return <p className="site-note">Profile service unavailable.</p>;let portfolio=null,saved=[],error=false;try{portfolio=await getPortfolio(s);}catch{error=true;}try{saved=await savedIntelligence(s);}catch{}return <ProfileStudio profile={profile} initialPortfolio={portfolio?.content} saved={saved} loadError={error}/>;}
