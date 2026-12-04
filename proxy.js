@@ -7,7 +7,7 @@ export default async function proxy(req,event){
  const host=req.headers.get("host")||req.nextUrl.hostname;
  const route=hostRoute(host,req.nextUrl.pathname,req.nextUrl.search,req.method);
  if(route.kind==="robots")return new NextResponse("User-agent: *\nDisallow: /\n",{headers:{"Content-Type":"text/plain; charset=utf-8",...privateHeaders}});
- if(route.kind==="deny")return new NextResponse(null,{status:404,headers:privateHeaders});
+ if(route.kind==="deny")return req.nextUrl.pathname.startsWith("/api/")?NextResponse.json({error:"Endpoint not available."},{status:404,headers:privateHeaders}):new NextResponse(null,{status:404,headers:privateHeaders});
  if(route.kind==="redirect")return NextResponse.redirect(route.url,307);
  const configured=Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY&&process.env.CLERK_SECRET_KEY);
  const result=configured?await middleware(req,event):NextResponse.next();
