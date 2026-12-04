@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {eventCountryOptions,normalizeEventRegion} from "../src/intelligence/event-countries.js";
+test("new country codes automatically become sorted options",()=>{const options=eventCountryOptions([{code:"ZW"},{code:"GB"},{code:"CL"},{code:"GB"}]);assert.deepEqual(options.map(x=>x[0]),["","CL","GB","ZW","GLOBAL"]);assert.equal(options.find(x=>x[0]==="CL")[1],"Chile");});
+test("legacy UK aliases and invalid saved URL parameters are handled",()=>{assert.equal(normalizeEventRegion("UK"),"GB");assert.equal(normalizeEventRegion("not a country"),"");assert.deepEqual(eventCountryOptions([],"US").map(x=>x[0]),["","US","GLOBAL"]);});

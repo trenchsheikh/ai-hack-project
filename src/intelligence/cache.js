@@ -5,6 +5,6 @@ export async function initialDiscovery(){try{return await getDiscoveryHome();}ca
 
 export const cachedJobsDashboard=unstable_cache(async(o)=>searchJobsDashboard(o),["jobs-dashboard-v1"],{revalidate:120,tags:["intelligence"]});
 
-export const cachedEventsDashboard=unstable_cache(async(o)=>searchEventsDashboard(o),["events-dashboard-v1"],{revalidate:120,tags:["intelligence"]});
+export const cachedEventsDashboard=unstable_cache(async(o)=>searchEventsDashboard(o),["events-dashboard-v2"],{revalidate:120,tags:["intelligence"]});
 
 export const cachedLearningIntelligence=unstable_cache(async()=>learningIntelligence(),["learning-intelligence-v1"],{revalidate:120,tags:["intelligence"]});
