@@ -129,7 +129,7 @@ export const opportunityArticles=[
     "type": "insights",
     "category": "Career development",
     "title": "The AI skills worth building together, not learning in isolation",
-    "description": "Eight recurring skill combinations from Fhilo's job data, with practical AI portfolio projects for Python, APIs, evaluation, SQL and distributed systems.",
+    "description": "Six recurring skill combinations from Fhilo's job data, with practical AI portfolio projects for Python, APIs, evaluation, SQL and distributed systems.",
     "art": "skill-combinations",
     "keywords": [
       "AI portfolio projects",
