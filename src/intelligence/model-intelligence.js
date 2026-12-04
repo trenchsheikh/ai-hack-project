@@ -1,0 +1,14 @@
+// OpenRouter supplies these independently measured Artificial Analysis indexes.
+export const BENCHMARKS={intelligence_index:"Intelligence Index",finance_and_accounting_index:"Finance & accounting",strategy_and_ops_index:"Strategy & operations",legal_index:"Legal",healthcare_and_medical_index:"Healthcare",engineering_index:"Engineering",economics_index:"Economics",decision_index:"Decision Index",multilingual_index:"Multilingual",cyber_index:"Cyber"};
+export const benchmarkSource="https://artificialanalysis.ai/models/";
+export function normalizeBenchmarks(m){const a=m?.benchmarks?.artificial_analysis;return Object.fromEntries(Object.keys(BENCHMARKS).filter(k=>typeof a?.[k]==="number"&&Number.isFinite(a[k])).map(k=>[k,a[k]]));}
+export const attrs=x=>x.attributes||{};
+export const score=(x,key="intelligence_index")=>{const n=attrs(x).benchmarks?.[key];return typeof n==="number"&&Number.isFinite(n)?n:null;};
+export const numberValue=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0?n:null;
+export function averagePrice(x){const a=attrs(x),i=numberValue(a.input_usd_per_million),o=numberValue(a.output_usd_per_million);return i===null||o===null?null:(i+o)/2;}
+export function capabilities(x){const a=attrs(x),p=a.supported_parameters||[],i=a.input_modalities||[],o=a.output_modalities||[];return [p.includes("reasoning")||p.includes("include_reasoning")?"Reasoning":null,i.includes("image")?"Vision":null,p.includes("tools")?"Tool calling":null,p.includes("structured_outputs")?"Structured output":null,new Set([...i,...o]).size>1?"Multimodal":null].filter(Boolean);}
+const desc=(a,b)=>a===null?b===null?0:1:b===null?-1:b-a;
+const asc=(a,b)=>a===null?b===null?0:1:b===null?-1:a-b;
+export function compareModels(a,b,sort="power"){const x=attrs(a),y=attrs(b);return (sort==="price"?asc(averagePrice(a),averagePrice(b)):sort==="context"?desc(numberValue(x.context_length),numberValue(y.context_length)):sort==="newest"?String(y.published_on||"").localeCompare(String(x.published_on||"")):desc(score(a),score(b)))||a.title.localeCompare(b.title)||String(x.model_id).localeCompare(String(y.model_id));}
+export function efficiency(x){const s=score(x),p=averagePrice(x);return s===null||p===null||p<=0?null:s/p;}
+export function selectModels(items,filters={}){const {query="",provider="",sort="power",price="",context="",capability="",modality=""}=filters;const q=query.trim().toLowerCase();return items.filter(x=>{const a=attrs(x),p=averagePrice(x),c=numberValue(a.context_length);return (!q||[x.title,a.model_id,x.summary,...capabilities(x)].join(" ").toLowerCase().includes(q))&&(!provider||a.provider===provider)&&(!price||(price==="free"?p===0:price==="budget"?p!==null&&p<=1:p!==null&&p>1))&&(!context||c!==null&&c>=Number(context))&&(!capability||capabilities(x).includes(capability))&&(!modality||[...(a.input_modalities||[]),...(a.output_modalities||[])].includes(modality));}).sort((a,b)=>compareModels(a,b,sort));}
