@@ -3,12 +3,13 @@ export const PORTAL_ORIGIN="https://sophia.fhilo.io";
 const publicHosts=new Set(["fhilo.io","www.fhilo.io","ai-hack-project.vercel.app"]);
 const portalHost="sophia.fhilo.io";
 const under=(path,base)=>path===base||path.startsWith(base+"/");
-const memberPage=path=>["/app","/join","/sign-in","/sign-up","/onboarding","/demo"].some(base=>under(path,base));
+const memberPage=path=>["/app","/join","/sign-in","/sign-up","/onboarding","/demo","/community-privacy"].some(base=>under(path,base));
 const memberApi=path=>["/api/profile","/api/profile/portfolio","/api/applications","/api/agent-connections","/api/network","/api/intelligence/member","/api/mcp/member"].some(base=>path===base);
 function redirect(origin,path,search){return {kind:"redirect",url:origin+path+search};}
 export function hostRoute(host,path,search="",method="GET"){
  const h=host.toLowerCase().split(":")[0],safe=method==="GET"||method==="HEAD";
  if(h===portalHost){
+  if(["/api/community","/api/community-privacy"].includes(path)&&method==="POST")return {kind:"portal"};
   if(["/api/discover","/api/discover/jobs","/api/discover/events","/api/discover/learning","/api/discover/models","/api/capabilities"].includes(path)&&safe)return {kind:"portal"};
   if(path==="/robots.txt")return {kind:"robots"};
   if(path==="/")return safe?redirect(PORTAL_ORIGIN,"/app",search):{kind:"deny"};
