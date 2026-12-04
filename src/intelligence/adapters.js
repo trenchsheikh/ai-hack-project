@@ -6,9 +6,9 @@ function employmentLabel(v){const key=String(v||"").toLowerCase().replace(/[^a-z
 export function normalizeJobs(payload,employer){
  if(!Array.isArray(payload?.jobs))throw Error("Invalid jobs feed");
  return payload.jobs.map(j=>{
- const location=cleanText(j.location?.name,400),region=market(location),deadline=dateOnly(j.application_deadline);
+ const location=cleanText([...new Set([j.location?.name,...(Array.isArray(j.offices)?j.offices.map(o=>o.location||o.name):[])].filter(x=>typeof x==="string"&&x))].join("; "),400),region=market(location),deadline=dateOnly(j.application_deadline);
  if(!region||!j.id||!j.title||deadline&&deadline<new Date().toISOString().slice(0,10))return null;
- const department=cleanText(j.department,100),employment_type=employmentLabel(j.employment_type);
+ const department=cleanText(j.department||(Array.isArray(j.departments)?j.departments.map(d=>d.name).filter(Boolean).join(", "):""),100),employment_type=employmentLabel(j.employment_type);
  const title=cleanText(j.title),summary=department?department+" role at "+employer+". See the original vacancy for requirements and compensation.":"Explore this role at "+employer+". See the employer’s vacancy for requirements and compensation.";
  return row(j.id,"opportunity",region,title,summary,j.absolute_url,{location,deadline,attributes:{employer,department:department||null,employment_type,...descriptionSignals(j.description||j.content),...(typeof j.salary==="string"&&j.salary.trim()?{salary:cleanText(j.salary,180)}:{}),listing_type:"External vacancy",availability_status:"open",published_on:dateOnly(j.first_published),source_updated_on:dateOnly(j.updated_at)}});
  }).filter(Boolean);
