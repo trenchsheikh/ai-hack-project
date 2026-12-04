@@ -66,3 +66,7 @@ export async function searchEventsDashboard(o){return publicCatalogueRequest("rp
 export async function learningIntelligence(){return publicCatalogueRequest("rpc/learning_intelligence",{data:{}});}
 
 export async function archiveFeedChunk(data){return request("rpc/archive_intelligence_feed_chunk",{privileged:true,method:"POST",data});}
+
+export async function publicFormLimit(bucket,limit){return request("rpc/consume_public_form_limit",{privileged:true,method:"POST",data:{p_bucket:bucket,p_limit:limit}});}
+export async function subscribeCommunity(data){return request("community_subscribers?on_conflict=email",{privileged:true,method:"POST",data,prefer:"resolution=ignore-duplicates,return=minimal"});}
+export async function saveCommunityPrivacyRequest(data){return request("community_privacy_requests",{privileged:true,method:"POST",data,prefer:"return=minimal"});}
