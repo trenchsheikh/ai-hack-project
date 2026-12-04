@@ -3,15 +3,15 @@ create or replace function public.search_jobs_dashboard(p_query text default '',
 returns jsonb language sql stable security invoker set search_path='' as $$
 with filtered as (
  select i.*,coalesce(i.attributes->>'employer','Unknown') as employer,
- case lower(coalesce(i.attributes->>'employer','')) when 'openai' then 0 when 'anthropic' then 1 when 'google deepmind' then 2 when 'google' then 3 when 'meta' then 4 when 'apple' then 5 when 'amazon' then 6 when 'netflix' then 7 when 'microsoft ai' then 8 when 'nvidia' then 9 else 20 end as priority,
+ case lower(coalesce(i.attributes->>'employer','')) when 'openai' then 0 when 'anthropic' then 1 when 'google deepmind' then 2 when 'google' then 3 when 'meta' then 4 when 'apple' then 5 when 'amazon' then 6 when 'netflix' then 7 when 'microsoft ai' then 8 when 'nvidia' then 9 when 'mistral ai' then 10 when 'perplexity' then 11 when 'cohere' then 12 when 'scale ai' then 13 when 'together ai' then 14 when 'hugging face' then 15 when 'figma' then 16 else 20 end as priority,
  case when coalesce(i.attributes->>'published_on','') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then i.attributes->>'published_on' else null end as posted
  from public.intelligence_items i
  where i.kind='opportunity' and i.status='active'
  and (p_region='' or i.region in (p_region,'UK_US','GLOBAL'))
- and (p_query='' or position(lower(left(p_query,160)) in lower(i.title||' '||i.summary||' '||coalesce(i.location,'')||' '||coalesce(i.attributes->>'employer','')||' '||coalesce(i.attributes->>'department','')||' '||coalesce(i.attributes->>'skills','')))>0 or to_tsvector('english',i.title||' '||i.summary||' '||coalesce(i.location,'')||' '||coalesce(i.attributes->>'employer','')) @@ websearch_to_tsquery('english',left(p_query,160)))
+ and (p_query='' or position(lower(left(p_query,160)) in lower(i.title||' '||i.summary||' '||coalesce(i.location,'')||' '||coalesce(i.attributes->>'employer','')||' '||coalesce(i.attributes->>'department','')||' '||coalesce(i.attributes->>'skills','')||' '||coalesce(i.attributes->>'skill_mentions','')))>0 or to_tsvector('english',i.title||' '||i.summary||' '||coalesce(i.location,'')||' '||coalesce(i.attributes->>'employer','')) @@ websearch_to_tsquery('english',left(p_query,160)))
  and (p_employer='' or lower(i.attributes->>'employer')=lower(left(p_employer,100)))
  and (p_type='' or lower(i.attributes->>'employment_type')=lower(left(p_type,40)))
- and (p_skill='' or position(lower(left(p_skill,80)) in lower(i.title||' '||coalesce(i.attributes->>'department','')||' '||coalesce(i.attributes->>'skills','')||' '||i.summary))>0)
+ and (p_skill='' or position(lower(left(p_skill,80)) in lower(i.title||' '||coalesce(i.attributes->>'department','')||' '||coalesce(i.attributes->>'skills','')||' '||coalesce(i.attributes->>'skill_mentions','')||' '||i.summary))>0)
  and (p_degree='' or lower(i.attributes->>'degree_requirement')=lower(left(p_degree,40)))
  and (p_experience='' or case p_experience
  when 'Internship' then lower(i.title) ~ '(intern(ship)?|placement)' or lower(i.attributes->>'employment_type')='internship'

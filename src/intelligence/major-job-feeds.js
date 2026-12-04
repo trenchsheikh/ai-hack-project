@@ -25,8 +25,8 @@ export function normalizeGooglePage(html){
  const rows=[],cards=[...html.matchAll(/<h3\b[^>]*class=["'][^"']*\bQJPWVe\b[^"']*["'][^>]*>([\s\S]*?)<\/h3>/gi)];
  for(let i=0;i<cards.length;i++){const m=cards[i],block=html.slice(m.index+m[0].length,Math.min(cards[i+1]?.index??html.length,m.index+35000)),a=block.match(/href=["']([^"']*jobs\/results\/(\d{10,22})-[^"']+)["'][^>]*aria-label=["']Learn more about/i);if(!a)continue;
  const u=sourceUrl(decode(a[1]),"https://www.google.com",/^\/about\/careers\/applications\/jobs\/results\/\d+/)||sourceUrl("/about/careers/applications/"+decode(a[1]).replace(/^\//,""),"https://www.google.com",/^\/about\/careers\/applications\/jobs\/results\/\d+/);
- const loc=[...block.matchAll(/<span\b[^>]*class=["'][^"']*\br0wTof\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi)].map(x=>plain(x[1])).filter(Boolean).join("; ");
- const company=plain(block.match(/corporate_fare<\/i>\s*<span[^>]*>([\s\S]*?)<\/span>/i)?.[1]),title=plain(m[1]);if(!u||!loc||!title||!market(loc)||!/^Google(?: DeepMind)?$/i.test(company))continue;
+ const loc=[...new Set([...block.matchAll(/<span\b[^>]*class=["'][^"']*\br0wTof\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi)].map(x=>plain(x[1])).filter(Boolean))].join("; ");
+ const company=plain(block.match(/corporate_fare<\/i>\s*<span[^>]*>([\s\S]*?)<\/span>/i)?.[1]),title=plain(m[1]);if(!u||!loc||!title||!market(loc)||!/^(?:Google(?: DeepMind)?|DeepMind)$/i.test(company))continue;
  const employer=/deepmind/i.test(company)||/\bDeepMind\b/.test(title)?"Google DeepMind":"Google";rows.push(...jobRows(employer,[{id:a[2],title,location:{name:loc},absolute_url:u.split("?")[0]}]));
  }return dedup(rows);
 }
