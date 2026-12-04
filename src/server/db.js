@@ -58,3 +58,5 @@ export async function reconcileEventFeed(source,rows,evidence,observed,complete=
 
 export async function getPortfolio(s){return (await request(query("member_portfolios",{select:"content,updated_at",clerk_user_id:"eq."+s.id,limit:"1"}),{session:s}))[0]||null;}
 export async function savePortfolio(s,content){return request(query("member_portfolios",{on_conflict:"clerk_user_id"}),{session:s,method:"POST",data:{clerk_user_id:s.id,content,updated_at:new Date().toISOString()},prefer:"resolution=merge-duplicates,return=minimal"});}
+
+export async function searchJobsDashboard(o){return publicCatalogueRequest("rpc/search_jobs_dashboard",{data:o});}
