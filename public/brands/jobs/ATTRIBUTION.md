@@ -1,0 +1,1 @@
+Brand artwork sourced from https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons. Used for identification, not endorsement; trademarks belong to their respective owners. Source project license: https://github.com/lobehub/lobe-icons/blob/master/LICENSE. Existing Simple Icons assets are separately attributed in ../ATTRIBUTION.md.
