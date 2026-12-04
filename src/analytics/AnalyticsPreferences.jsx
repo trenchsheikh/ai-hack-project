@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
-import {analyticsChoice,setAnalyticsChoice,analyticsConfigured,track} from "./browser";
+import {analyticsChoice,setAnalyticsChoice,analyticsConfigured,track,startAnalytics} from "./browser";
 import {publicPath} from "./safe";
 export default function AnalyticsPreferences(){
  const [choice,setChoice]=useState(null),[open,setOpen]=useState(false);
- useEffect(()=>{setChoice(analyticsChoice());function click(e){const a=e.target instanceof Element?e.target.closest("a[href]"):null;if(!a||a.closest("[data-private-analytics],form"))return;try{const url=new URL(a.href);if(!["http:","https:"].includes(url.protocol))return;const local=publicPath(url.href);if(local){if(local.startsWith("/discover/item/"))track("discovery_opened");else if(local==="/join")track("community_join_clicked");else if(local==="/partner")track("partner_enquiry_clicked");else if(local==="/connect")track("mcp_connect_clicked");else if(url.hostname==="sophia.fhilo.io")track("sophia_link_clicked",{path:local});}else track("external_link_clicked",{destination_host:url.hostname});}catch{}}
+ useEffect(()=>{setChoice(analyticsChoice());startAnalytics();function click(e){const a=e.target instanceof Element?e.target.closest("a[href]"):null;if(!a||a.closest("[data-private-analytics],form"))return;try{const url=new URL(a.href);if(!["http:","https:"].includes(url.protocol))return;const named=a.dataset.analytics;if(["event_detail_clicked","discovery_source_clicked","recommended_hackathon_clicked","job_source_clicked","funding_source_clicked"].includes(named)){track(named,{item_id:/^[0-9a-f-]{36}$/i.test(a.dataset.itemId||"")?a.dataset.itemId:undefined,kind:["event","opportunity","funding","tool","model","workflow","resource","release"].includes(a.dataset.kind)?a.dataset.kind:undefined});return;}const local=publicPath(url.href);if(local){if(local.startsWith("/discover/item/"))track("discovery_opened");else if(local==="/join")track("community_join_clicked");else if(local==="/partner")track("partner_enquiry_clicked");else if(local==="/connect")track("mcp_connect_clicked");else if(url.hostname==="sophia.fhilo.io")track("sophia_link_clicked",{path:local});}else track("external_link_clicked",{destination_host:url.hostname});}catch{}}
  document.addEventListener("click",click,true);return()=>document.removeEventListener("click",click,true);},[]);
  if(!analyticsConfigured||choice===null)return null;
  function select(v){setAnalyticsChoice(v);setChoice(v?"yes":"no");setOpen(false);}
