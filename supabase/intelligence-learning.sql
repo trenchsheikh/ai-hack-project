@@ -2,11 +2,11 @@
 create or replace function public.learning_intelligence()
 returns jsonb language sql stable security invoker set search_path='' as $$
 with items as materialized (
- select id,kind,title,summary,source_url,attributes,starts_on,last_seen_at,
+ select id,kind,title,summary,source_url,attributes,starts_on,last_seen_at,region,location,
  lower(title||' '||coalesce(summary,'')||' '||coalesce(attributes->>'department','')||' '||coalesce(attributes->>'category','')||' '||coalesce(attributes->>'themes','')||' '||coalesce(attributes->>'skill_mentions','')) as corpus
  from public.intelligence_items where kind in ('opportunity','event','funding','workflow','resource') and status='active'
 ), events as (
- select distinct on (regexp_replace(lower(title),'[^a-z0-9]+','','g'),starts_on) * from items where kind='event' order by regexp_replace(lower(title),'[^a-z0-9]+','','g'),starts_on,last_seen_at desc,id
+ select distinct on (regexp_replace(lower(title),'[^a-z0-9]+','','g'),starts_on,region,regexp_replace(lower(coalesce(location,'')),'[^a-z0-9]+','','g')) * from items where kind='event' order by regexp_replace(lower(title),'[^a-z0-9]+','','g'),starts_on,region,regexp_replace(lower(coalesce(location,'')),'[^a-z0-9]+','','g'),last_seen_at desc,id
 ), dataset as (
  select * from items where kind<>'event' union all select * from events
 ), tracks(key, label, pattern) as (values
@@ -23,7 +23,7 @@ with items as materialized (
  select t.key,t.label,d.* from tracks t join dataset d on d.corpus ~ t.pattern and d.kind in ('opportunity','event','funding')
 ), metrics as (
  select t.key,t.label,count(h.id) filter(where h.kind='opportunity') jobs,count(h.id) filter(where h.kind='event') events,count(h.id) filter(where h.kind='funding') funding,
- coalesce((select jsonb_agg(jsonb_build_object('title',s.title,'kind',s.kind,'url',s.source_url,'employer',s.attributes->>'employer')) from (select distinct on (h2.kind) h2.* from hits h2 where h2.key=t.key order by h2.kind,h2.last_seen_at desc,h2.id) s),'[]'::jsonb) evidence
+ coalesce((select jsonb_agg(jsonb_build_object('title',s.title,'kind',s.kind,'url',s.source_url,'employer',s.attributes->>'employer')) from (select distinct on (h2.kind) h2.* from hits h2 where h2.key=t.key order by h2.kind,(h2.kind='event' and h2.corpus ~ 'hackathon|hack day|hackday|buildathon') desc,h2.last_seen_at desc,h2.id) s),'[]'::jsonb) evidence
  from tracks t left join hits h on h.key=t.key group by t.key,t.label
 ), skills as (
  select skill,count(*) mentions from dataset d cross join lateral jsonb_array_elements_text(case when jsonb_typeof(d.attributes->'skill_mentions')='array' then d.attributes->'skill_mentions' else '[]'::jsonb end) s(skill) where d.kind='opportunity' group by skill order by mentions desc,skill limit 30
