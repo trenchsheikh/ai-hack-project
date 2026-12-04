@@ -1,6 +1,6 @@
 import "server-only";
 import {buildActionPlan,planInput} from "../intelligence/action-plan";
-import {searchMcpIntelligence} from "./db";
+import {searchMcpIntelligence,getEventDetailsBatch} from "./db";
 import {retrievalArgs} from "../mcp/retrieval";
 import {skillTerms,rankHackathons} from "../intelligence/hackathon-match";
 export async function recommendHackathons(input){
@@ -11,7 +11,7 @@ export async function recommendHackathons(input){
  const today=new Date().toISOString().slice(0,10);
  const common={category:"hackathon",starts_after:today,limit:50,...(region==="GLOBAL"?{region:"GLOBAL",format:"online"}:{region:region||undefined,location:location||undefined})};
  const options=retrievalArgs({...common,query:terms.join(" ").slice(0,160)},"event");
- const items=rankHackathons(await searchMcpIntelligence(options),{skills,goal,level,today}).slice(0,3);
+ const rows=await searchMcpIntelligence(options);const reviews=await getEventDetailsBatch(rows.map(x=>x.id)).catch(()=>new Map());const items=rankHackathons(rows.map(x=>({...x,attributes:{...x.attributes,...reviews.get(x.id)?.details}})),{skills,goal,level,today}).slice(0,3);
  return {items,note:items.length?"Ranked by evidence of skill and goal fit; advertised cash prizes break relevance ties. Confirm registration, eligibility, dates and benefits with the organiser.":"No sufficiently relevant upcoming hackathon found in your chosen area. Try a broader region or different skill."};
 }
 export async function getActionPlan(input){

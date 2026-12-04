@@ -7,7 +7,7 @@ const escapeRx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const matches=(text,term)=>new RegExp("(^|[^a-z0-9])"+escapeRx(term)+"(s|ing|ed)?(?=$|[^a-z0-9])","i").test(text);
 export function prizeInfo(a={}){
  const p=a.prize_pool;
- if(p&&typeof p.amount==="number"&&Number.isFinite(p.amount)&&p.amount>0&&["GBP","USD","EUR","CAD","AUD","INR"].includes(p.currency)&&! /credits|discount|voucher|in.kind/i.test(p.kind||""))return {amount:p.amount,currency:p.currency,label:p.kind||"Advertised prize pool",source_url:safeLink(p.source_url)||null,status:"advertised; confirm with organiser"};
+ if(p&&typeof p.amount==="number"&&Number.isFinite(p.amount)&&p.amount>0&&/^[A-Z]{3}$/.test(p.currency||"")&&! /credits|discount|voucher|in.kind/i.test(p.kind||""))return {amount:p.amount,currency:p.currency,label:p.kind||"Advertised prize pool",source_url:safeLink(p.source_url)||null,status:"advertised; confirm with organiser"};
  const description=typeof a.prize_description==="string"?a.prize_description.trim().slice(0,250):"";
  if(description&&!/^(no prizes?|none|unknown|not specified|tbd|to be announced|n\/a)\.?$/i.test(description))return {description,source_url:safeLink(a.prize_source)||null,status:"advertised benefit; confirm with organiser"};
  return null;
@@ -27,5 +27,5 @@ export function rankHackathons(rows,{skills="",goal="",level="",today=new Date()
  const score=sm.length*4+gm.length*2+(level==="beginner"&&beginner?1:0);
  result.push({id:x.id,title:x.title,starts_on:x.starts_on,ends_on:x.ends_on||null,deadline:x.deadline||a.registration_deadline||null,location:x.location||null,url,fhilo_url:"https://www.fhilo.io/discover/item/"+x.id,link_type:a.link_type||"source listing",last_seen_at:x.last_seen_at||null,matched_skills:sm,matched_goal_terms:gm,match_basis:sm.length?"self-reported skill and listing text":"goal relevance only; skill fit not established",eligibility:a.eligibility||null,beginner_friendly:beginner?true:null,prize,score,why:sm.length?"Put your reported skills to the test: "+sm.join(", ")+".":"Explore your goal through a practical challenge: "+gm.join(", ")+".",contribution:"Ask the organiser about the challenge brief; offer a contribution grounded in your actual skills and team needs.",proof_of_work:["Document your contribution and the problem you solved","Save a demo, prototype or other permitted artifact","Record how you tested and verified AI-assisted output","Explain your individual contribution and lessons learned"],note:"Candidate match, not a skill assessment or guarantee of admission, winning or employment. Confirm rules, costs, eligibility and advertised prizes."});
  }
- return result.sort((a,b)=>b.score-a.score||Number(!!b.prize?.amount)-Number(!!a.prize?.amount)||a.starts_on.localeCompare(b.starts_on)||String(a.id).localeCompare(String(b.id)));
+ return result.sort((a,b)=>b.score-a.score||Number(b.prize?.label==="cash")-Number(a.prize?.label==="cash")||a.starts_on.localeCompare(b.starts_on)||String(a.id).localeCompare(String(b.id)));
 }
