@@ -13,10 +13,10 @@ export function eventProfile(x,review){
 const replaceLinks=(v,url)=>{if(typeof v==="string")return v.replace(/https?:\/\/[^\s<>"')\]]+/gi,url);if(Array.isArray(v))return v.map(x=>replaceLinks(x,url));if(v&&typeof v==="object")return Object.fromEntries(Object.entries(v).filter(([k])=>!/(?:url|href|link|source_page|sources)$/i.test(k)).map(([k,x])=>[k,replaceLinks(x,url)]));return v;};
 export function discoveryForAgent(x,review=null){
  const url=discoveryUrl(x.id);
- const clean=replaceLinks(x,url);
+ const clean=replaceLinks(review&&isEvent(x)?{...x,attributes:{...x.attributes,...review.details}}:x,url);
  const details=isEvent(x)?replaceLinks(eventProfile(x,review),url):undefined;
  return {...clean,...(details?{event_details:details}:{}),url,fhilo_url:url,source_url:url,note:"Open the Fhilo detail page for the original organiser source and registration information."};
 }
 export function recommendationForAgent(x){const url=discoveryUrl(x.id);return {...replaceLinks(x,url),url,fhilo_url:url};}
 export function planForAgent(plan){if(!plan||typeof plan!=="object")return plan;return {...plan,...(Array.isArray(plan.hackathons)?{hackathons:plan.hackathons.map(recommendationForAgent)}:{}),...(plan.event?{event:recommendationForAgent(plan.event)}:{})};}
-export function similarEvents(x,rows,limit=3){const p=eventProfile(x),terms=new Set(p.topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>t.length>2&&t!=="hackathon"));return rows.filter(r=>r.id!==x.id&&r.kind==="event"&&r.title.toLowerCase().replace(/[^a-z0-9]/g,"")!==x.title.toLowerCase().replace(/[^a-z0-9]/g,"")).map(r=>({r,score:eventProfile(r).topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>terms.has(t)).length*3+(r.region===x.region?1:0)})).filter(v=>v.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(v=>v.r);}
+export function similarEvents(x,rows,limit=3){const p=eventProfile(x),terms=new Set(p.topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>t.length>2&&t!=="hackathon"));return rows.filter(r=>r.id!==x.id&&r.kind==="event"&&normalizeTitle(r.title)!==normalizeTitle(x.title)).map(r=>({r,score:eventProfile(r).topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>terms.has(t)).length*3+(r.region===x.region?1:0)})).filter(v=>v.score>=3).sort((a,b)=>b.score-a.score).slice(0,limit).map(v=>v.r);}
