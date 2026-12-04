@@ -19,4 +19,5 @@ export function discoveryForAgent(x,review=null){
 }
 export function recommendationForAgent(x){const url=discoveryUrl(x.id);return {...replaceLinks(x,url),url,fhilo_url:url};}
 export function planForAgent(plan){if(!plan||typeof plan!=="object")return plan;return {...plan,...(Array.isArray(plan.hackathons)?{hackathons:plan.hackathons.map(recommendationForAgent)}:{}),...(plan.event?{event:recommendationForAgent(plan.event)}:{})};}
+const normalizeTitle=v=>v.toLowerCase().replace(/[\s\p{P}]+20\d{2}$/u,"").replace(/[^a-z0-9]/g,"");
 export function similarEvents(x,rows,limit=3){const p=eventProfile(x),terms=new Set(p.topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>t.length>2&&t!=="hackathon"));return rows.filter(r=>r.id!==x.id&&r.kind==="event"&&normalizeTitle(r.title)!==normalizeTitle(x.title)).map(r=>({r,score:eventProfile(r).topics.flatMap(t=>t.toLowerCase().split(/[^a-z0-9]+/)).filter(t=>terms.has(t)).length*3+(r.region===x.region?1:0)})).filter(v=>v.score>=3).sort((a,b)=>b.score-a.score).slice(0,limit).map(v=>v.r);}
