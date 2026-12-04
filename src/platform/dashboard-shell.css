@@ -119,9 +119,6 @@
 .fh-dashboard-shell .fh-category-card .discovery-card-actions .fl-action:last-child{background:#0645f5;border-color:#0645f5;color:white!important;border-radius:9px}
 .fh-dashboard-shell .fh-category-card .discovery-card-actions .fl-action:last-child:hover{background:#0039d7}
 .fh-dashboard-shell .fh-catalogue-opportunity .discovery-grid,.fh-dashboard-shell .fh-catalogue-funding .discovery-grid,.fh-dashboard-shell .fh-catalogue-release .discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fh-dashboard-shell .fh-card-opportunity{border-left:3px solid #3264f2}
-.fh-dashboard-shell .fh-card-funding{border-top:3px solid #279e8b}
-.fh-dashboard-shell .fh-card-funding .discovery-brand{background:#e7f6f2;color:#168371;border-color:#d3eee5}
 .fh-dashboard-shell .fh-card-tool .discovery-brand{background:#f1edff;color:#6543c7;border-color:#e6deff}
 .fh-dashboard-shell .fh-card-model .discovery-price{background:#f2f5fd;border:1px solid #e2e8f4;border-radius:12px;padding:12px;gap:10px}
 .fh-dashboard-shell .fh-card-model .discovery-price strong{color:#0645f5;font-weight:700}
