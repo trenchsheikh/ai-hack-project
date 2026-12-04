@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildActionPlan,planInput} from "../src/intelligence/action-plan.js";
+import {DISCOVERY_TOOLS} from "../src/mcp/intelligence-tools.js";
+import {validParams} from "../src/mcp/protocol.js";
+import {hostRoute} from "../src/lib/hosts.js";
+const base={audience:"student",goal:"Build a RAG assistant",level:"beginner",occupation:"ai-engineering",region:"UK"};
+test("guided plan reuses known workflow and includes honest proof of work",()=>{const p=buildActionPlan(base);assert.equal(p.status,"candidate");assert.equal(p.workflow.title,"Build a RAG assistant");assert.ok(p.workflow.human_checkpoint);assert.ok(p.artifact.template.includes("do not invent"));assert.ok(p.artifact.checks.length>=4);assert.equal(p.event,null);assert.match(p.tool_note,/not a verified/);});
+test("unmatched goals do not invent recommendations",()=>{assert.equal(buildActionPlan({...base,goal:"zzzzzz qqqqqq"}).status,"needs_specific_goal");assert.equal(planInput({...base,occupation:"fake"}),null);assert.equal(planInput({...base,region:"fake"}),null);assert.ok(buildActionPlan({...base,level:"fake"}).error);});
+test("all four audiences can receive advice without claiming measured results",()=>{for(const audience of ["student","employed","job_seeker","everyday"]){const p=buildActionPlan({...base,audience});assert.ok(p.advice);assert.match(p.note,/not a measured ROI/);}});
+test("MCP schema and public portal route expose bounded read-only planner",()=>{const t=DISCOVERY_TOOLS.find(t=>t.name==="plan_next_step");assert.equal(t.annotations.readOnlyHint,true);assert.ok(validParams(base,t.inputSchema));assert.ok(!validParams({...base,goal:"a".repeat(301)},t.inputSchema));assert.equal(hostRoute("sophia.fhilo.io","/api/action-plan","","POST").kind,"portal");assert.equal(hostRoute("sophia.fhilo.io","/api/action-plan","","GET").kind,"deny");});
