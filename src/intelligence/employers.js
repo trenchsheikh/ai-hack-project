@@ -13,5 +13,12 @@ export const jobFeeds=[
  ["xai-jobs","xAI","greenhouse","xai"],
  ["togetherai-jobs","Together AI","greenhouse","togetherai"],
  ["figma-jobs","Figma","greenhouse","figma"],
- ["microsoft-ai-jobs","Microsoft AI","greenhouse","microsoftcorporation"]
+ ["microsoft-ai-jobs","Microsoft AI","greenhouse","microsoftcorporation"],
+ ["stripe-jobs","Stripe","greenhouse","stripe"],
+ ["databricks-jobs","Databricks","greenhouse","databricks"],
+ ["cloudflare-jobs","Cloudflare","greenhouse","cloudflare"],
+ ["datadog-jobs","Datadog","greenhouse","datadog"],
+ ["discord-jobs","Discord","greenhouse","discord"],
+ ["airbnb-jobs","Airbnb","greenhouse","airbnb"],
+ ["gitlab-jobs","GitLab","greenhouse","gitlab"]
 ];
