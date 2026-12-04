@@ -2,8 +2,20 @@
   "framework": "nextjs",
   "crons": [
     {
-      "path": "/api/cron/intelligence",
+      "path": "/api/cron/intelligence?scope=events",
       "schedule": "15 6 * * *"
+    },
+    {
+      "path": "/api/cron/intelligence?scope=jobs",
+      "schedule": "30 7 * * *"
+    },
+    {
+      "path": "/api/cron/intelligence?scope=funding",
+      "schedule": "45 8 * * *"
+    },
+    {
+      "path": "/api/cron/intelligence?scope=other",
+      "schedule": "15 9 * * *"
     }
   ]
 }
