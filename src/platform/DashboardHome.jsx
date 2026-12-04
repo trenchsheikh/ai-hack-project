@@ -1,5 +1,6 @@
 "use client";
 import {useRef} from "react";
+import ActionIntake from "./ActionIntake";
 import {ArrowRight,X} from "lucide-react";
 import "./dashboard-home.css";
 
@@ -56,11 +57,12 @@ export function DashboardHome({demo=false,onNavigate,onSettings,onReset}){
     <h1>Everything you need<br className="fh-home-title-break"/> to get ahead <span>in AI.</span></h1>
     <p>Discover opportunities, tools and intelligence across the AI ecosystem in one place.</p>
     <div className="fh-home-actions">
-     {navigation("Discover","/app/discover","fh-home-button fh-home-primary",<>Explore fhilo <ArrowRight size={21} strokeWidth={1.8}/></>)}
+     <a className="fh-home-button fh-home-primary" href="#fh-start">Find my next step <ArrowRight size={21} strokeWidth={1.8}/></a>
      <a className="fh-home-button fh-home-secondary" href="#fh-home-inside">See what's inside</a>
     </div>
    </div>
   </section>
+  <ActionIntake/>
   <div className="fh-home-content" id="fh-home-inside">
    <section className="fh-home-mission" aria-labelledby="fh-home-mission-title">
     <div className="fh-home-mission-heading"><span>OUR MISSION</span><h2 id="fh-home-mission-title">To make the AI ecosystem more<br className="fh-home-mission-break"/> open, accessible and actionable.</h2></div>
