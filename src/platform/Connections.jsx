@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import posthog from "posthog-js";
 import {BookOpen,BriefcaseBusiness,CalendarDays,Check,ChevronRight,Copy,Cpu,Database,Info,KeyRound,Layers,MessageCircle,Network,Plug,Settings,Sparkles,X} from "lucide-react";
 import "./connections.css";
 
@@ -33,7 +34,7 @@ export default function Connections({enabled=false,demo=false}){
  useEffect(()=>{if(enabled)refresh().catch(()=>setStatus("Connections unavailable."));},[enabled]);
  useEffect(()=>{if(!client)return;const listener=e=>{if(e.key==="Escape")setClient(null);};window.addEventListener("keydown",listener);return()=>window.removeEventListener("keydown",listener);},[client]);
  async function copy(value,id){try{await navigator.clipboard.writeText(value);setCopied(id);setStatus("");}catch{setStatus("Clipboard unavailable. Select and copy the text manually.");}}
- async function act(method,data){setBusy(true);setStatus("");try{const r=await fetch("/api/agent-connections",{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const b=await r.json();if(!r.ok)throw Error(b.error);if(b.token){setToken(b.token);setConfirm(false);setLabel("");}else setToken("");await refresh();}catch(e){setStatus(e.message);}finally{setBusy(false);}}
+ async function act(method,data){setBusy(true);setStatus("");try{const r=await fetch("/api/agent-connections",{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const b=await r.json();if(!r.ok)throw Error(b.error);if(b.token){setToken(b.token);setConfirm(false);setLabel("");posthog.capture("member_connection_created");}else{setToken("");if(method==="DELETE")posthog.capture("member_connection_revoked");}await refresh();}catch(e){setStatus(e.message);}finally{setBusy(false);}}
  return <div className="fh-connect">
   <header className="fh-connect-heading"><h1>Connect your AI agent</h1><p>Connect fhilo’s Member MCP to supported AI assistants to access events, funding, AI models, jobs, workflows, and resources.</p></header>
   <section className="fh-connect-hero">

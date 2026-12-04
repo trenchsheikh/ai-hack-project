@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import posthog from "posthog-js";
 import {ArrowRight,BookOpen,CalendarDays,Trophy,ClipboardCheck,Copy,Download,ShieldCheck} from "lucide-react";
 import {toolkits} from "../intelligence/capability-toolkits.js";
 import "./action-intake.css";
@@ -7,9 +8,9 @@ const audiences=[["student","Student"],["employed","Currently employed"],["job_s
 const levels=[["beginner","New to AI"],["comfortable","Use AI regularly"],["technical","Technical / builder"]];
 export default function ActionIntake(){
  const [audience,setAudience]=useState(""),[goal,setGoal]=useState(""),[level,setLevel]=useState(""),[occupation,setOccupation]=useState(""),[region,setRegion]=useState(""),[skills,setSkills]=useState(""),[location,setLocation]=useState(""),[busy,setBusy]=useState(false),[plan,setPlan]=useState(null),[error,setError]=useState(""),[copied,setCopied]=useState(false);
- async function submit(e){e.preventDefault();if(busy)return;setBusy(true);setError("");setPlan(null);setCopied(false);try{const r=await fetch("/api/action-plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audience,goal,level,occupation,region,skills,location})});const b=await r.json();if(!r.ok)throw Error(b.error||"Could not create your plan.");setPlan(b);}catch(e){setError(e.message);}finally{setBusy(false);}}
- async function copy(){try{await navigator.clipboard.writeText(plan.artifact.template);setCopied(true);}catch{setError("Clipboard unavailable. Use the download button.");}}
- function download(){const url=URL.createObjectURL(new Blob([plan.artifact.template],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="fhilo-proof-of-work.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ async function submit(e){e.preventDefault();if(busy)return;setBusy(true);setError("");setPlan(null);setCopied(false);try{const r=await fetch("/api/action-plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audience,goal,level,occupation,region,skills,location})});const b=await r.json();if(!r.ok)throw Error(b.error||"Could not create your plan.");setPlan(b);posthog.capture("action_plan_generated");}catch(e){setError(e.message);}finally{setBusy(false);}}
+ async function copy(){try{await navigator.clipboard.writeText(plan.artifact.template);setCopied(true);posthog.capture("action_plan_template_copied");}catch{setError("Clipboard unavailable. Use the download button.");}}
+ function download(){const url=URL.createObjectURL(new Blob([plan.artifact.template],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="fhilo-proof-of-work.md";a.click();posthog.capture("action_plan_template_downloaded");setTimeout(()=>URL.revokeObjectURL(url),1000);}
  return <section id="fh-start" className="fh-intake" aria-labelledby="fh-intake-title"><header><span className="fh-intake-kicker">YOUR NEXT STEP</span><h2 id="fh-intake-title">Start where you are.</h2><p>Turn a goal into a practical AI workflow, something to build and a relevant opportunity. No account needed.</p></header><form onSubmit={submit}>
  <fieldset><legend>1. Where are you right now?</legend><div className="fh-intake-choices">{audiences.map(([id,label])=><button type="button" key={id} aria-pressed={audience===id} onClick={()=>setAudience(id)}>{label}</button>)}</div></fieldset>
  <label>2. What do you want to achieve?<textarea required minLength={8} maxLength={300} rows={2} value={goal} onChange={e=>setGoal(e.target.value)} placeholder="e.g. Build a RAG assistant, analyse sales data, or draft a lesson plan"/><small>Describe the task, not private, personal or confidential information.</small></label>
