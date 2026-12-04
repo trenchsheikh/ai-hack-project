@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useRef,useState,useCallback} from "react";
-import DiscoveryCard from "./DiscoveryCard";import EventDashboard from "./EventsDashboard";
+import {readListingsResponse} from "./api-response";import DiscoveryCard from "./DiscoveryCard";import EventDashboard from "./EventsDashboard";
 import {CalendarDays,Search,Filter,ChevronDown,LayoutGrid,List,Globe,Laptop,MapPin,Trophy,Bookmark} from "lucide-react";
 const PAGE=30, MAX=10000;
 export default function ContinuousDiscovery(props){
@@ -14,7 +14,7 @@ function DiscoveryStream({kind,region="",query="",initialItems=null,saved=[],onS
  const load=useCallback(async()=>{
   if(busy.current||!more||offset>=MAX)return;
   busy.current=true;setLoading(true);setError("");const controller=new AbortController();abort.current=controller;
-  try{const params=new URLSearchParams({kind,region,query,offset:String(offset),limit:String(PAGE),format,prizes:String(prizes)});const res=await fetch("/api/discover?"+params,{signal:controller.signal});const body=await res.json();if(!res.ok||!Array.isArray(body.items))throw Error(body.error||"Unable to load listings");if(controller.signal.aborted)return;
+  try{const params=new URLSearchParams({kind,region,query,offset:String(offset),limit:String(PAGE),format,prizes:String(prizes)});const res=await fetch("/api/discover?"+params,{signal:controller.signal});const body=await readListingsResponse(res);if(!res.ok||!Array.isArray(body.items))throw Error(body.error||"Unable to load listings");if(controller.signal.aborted)return;
    setItems(old=>[...new Map([...old,...body.items].map(x=>[x.id,x])).values()]);setOffset(offset+body.items.length);setMore(body.items.length===PAGE&&offset+body.items.length<MAX);
   }catch(e){if(!controller.signal.aborted)setError(e.message||"Unable to load listings");}finally{if(!controller.signal.aborted){busy.current=false;setLoading(false);}}
  },[kind,region,query,offset,more,format,prizes]);
