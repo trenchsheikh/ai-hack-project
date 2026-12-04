@@ -1,8 +1,12 @@
 export const policies={
   "privacy": {
     "title": "Privacy notice",
-    "intro": "How fhilo intends to handle personal information when the member network and organisation enquiry service are launched.",
+    "intro": "How fhilo handles community email subscriptions and intends to handle future member accounts.",
     "sections": [
+      [
+        "Community email updates",
+        "Fhilo is a project founded by Sami Tahir. If you choose to subscribe, we store your email address, signup source, consent version and consent time in Supabase, using Vercel to host the service. We use your consent to send Fhilo updates about AI opportunities, events, tools and product news. Browsing does not require signup. We use short-lived hashed network identifiers to limit abuse. Your email is not available through the public catalogue or MCP. Request withdrawal of consent, access, correction or deletion at https://sophia.fhilo.io/community-privacy; requests are reviewed by Fhilo and may require email verification. Do not submit another person’s email. Email sending is not yet configured; future updates must include an unsubscribe mechanism."
+      ],
       [
         "Who is responsible",
         "fhilo is a project founded by Sami Tahir. Before launch we will confirm the legal controller, registered details, privacy contact, and applicable jurisdictions. The current notice is a draft, not a statement that all launch requirements have been met."
@@ -29,7 +33,7 @@ export const policies={
       ],
       [
         "Your choices and rights",
-        "Subject to applicable law, you may request access, correction, erasure, restriction, portability or objection, withdraw optional consent, and complain to the Information Commissioner's Office. We will provide a verified privacy contact before collecting data. Changes to profile discovery apply to future queries; information already disclosed may be subject to the recipient's retention obligations."
+        "Subject to applicable law, you may request access, correction, erasure, restriction, portability or objection, withdraw optional consent, and complain to the Information Commissioner's Office. For community email data, use the privacy request form at https://sophia.fhilo.io/community-privacy. A verified general privacy email contact remains pending for the future member service. Changes to profile discovery apply to future queries; information already disclosed may be subject to the recipient's retention obligations."
       ],
       [
         "Age and research",
