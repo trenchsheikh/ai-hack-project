@@ -62,3 +62,5 @@ export async function savePortfolio(s,content){return request(query("member_port
 export async function searchJobsDashboard(o){return publicCatalogueRequest("rpc/search_jobs_dashboard",{data:o});}
 
 export async function searchEventsDashboard(o){return publicCatalogueRequest("rpc/search_events_dashboard",{data:o});}
+
+export async function learningIntelligence(){return publicCatalogueRequest("rpc/learning_intelligence",{data:{}});}

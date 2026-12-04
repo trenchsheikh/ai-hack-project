@@ -1,0 +1,1 @@
+Tool artwork from https://github.com/lobehub/lobe-icons and https://github.com/simple-icons/simple-icons. See respective upstream licenses. Simple Icons marks use published brand colours. Marks identify tools, not endorsements.

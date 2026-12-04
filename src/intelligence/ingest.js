@@ -6,10 +6,10 @@ const feeds=[
  {id:"oss-globe-events",url:"https://raw.githubusercontent.com/OSS-Globe/Events/main/data/events.json",parse:normalizeOSS,complete:false,eventFeed:true,scopeComplete:true},
  ...[2026,2027].map(year=>({id:`confs-data-${year}`,url:`https://raw.githubusercontent.com/tech-conferences/conference-data/main/conferences/${year}/data.json`,parse:normalizeConferences,complete:false,eventFeed:true,scopeComplete:true})),
  {id:"openrouter",url:"https://openrouter.ai/api/v1/models",parse:normalizeModels,complete:true},
- {id:"anthropic-jobs",url:"https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",parse:d=>normalizeJobs(d,"Anthropic"),complete:true},
- {id:"scale-jobs",url:"https://boards-api.greenhouse.io/v1/boards/scaleai/jobs",parse:d=>normalizeJobs(d,"Scale AI"),complete:true},
+ {id:"anthropic-jobs",url:"https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",parse:d=>normalizeJobs(d,"Anthropic"),complete:true},
+ {id:"scale-jobs",url:"https://boards-api.greenhouse.io/v1/boards/scaleai/jobs?content=true",parse:d=>normalizeJobs(d,"Scale AI"),complete:true},
  {id:"cohere-jobs",url:"https://api.ashbyhq.com/posting-api/job-board/cohere?includeCompensation=true",parse:d=>normalizeAshby(d,"Cohere"),complete:true},
- ...jobFeeds.map(([id,employer,type,board])=>({id,url:type==="ashby"?"https://api.ashbyhq.com/posting-api/job-board/"+board+"?includeCompensation=true":"https://boards-api.greenhouse.io/v1/boards/"+board+"/jobs",parse:d=>type==="ashby"?normalizeAshby(d,employer):normalizeJobs(d,employer),complete:true})),
+ ...jobFeeds.map(([id,employer,type,board])=>({id,url:type==="ashby"?"https://api.ashbyhq.com/posting-api/job-board/"+board+"?includeCompensation=true":"https://boards-api.greenhouse.io/v1/boards/"+board+"/jobs?content=true",parse:d=>type==="ashby"?normalizeAshby(d,employer):normalizeJobs(d,employer),complete:true})),
  {id:"grants-us",url:"https://api.grants.gov/v1/api/search2",post:{oppStatuses:"posted",rows:100},grantSearch:true,parse:normalizeGrants,complete:false},
  ...[["ollama-releases","ollama/ollama"],["langchain-releases","langchain-ai/langchain"],["openai-releases","openai/openai-python"],["mcp-releases","modelcontextprotocol/typescript-sdk"],["vercel-releases","vercel/ai"]].map(([id,repo])=>({id,url:"https://api.github.com/repos/"+repo+"/releases?per_page=20",parse:d=>normalizeReleases(d,repo),complete:false}))
 ];
