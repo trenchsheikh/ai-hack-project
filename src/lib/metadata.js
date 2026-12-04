@@ -12,11 +12,11 @@ export const PAGE_COPY={
   ],
   "/research": [
     "Research",
-    "Explore our research into AI literacy, fluency and human capability, including insights from programmes in London and New York and the PAIRS framework."
+    "Explore original AI job skills and hackathon data, research into AI literacy and fluency, programme field notes and the PAIRS framework."
   ],
   "/insights": [
     "Insights",
-    "Explore fresh perspectives on AI, human creativity, critical thinking and the capabilities that matter in an increasingly intelligent world."
+    "Explore AI career skills, portfolio projects, agent evaluation, human creativity and practical AI fluency through original research and perspectives."
   ],
   "/ai-literacy-fluency": [
     "AI Literacy & Fluency",

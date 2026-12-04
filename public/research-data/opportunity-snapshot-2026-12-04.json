@@ -1,0 +1,201 @@
+{
+  "asOf": "2026-12-04T03:26:10.334835Z",
+  "jobs": 4358,
+  "descriptions": 3460,
+  "employers": 25,
+  "events": 802,
+  "hackathons": 159,
+  "confirmedOpenHackathons": 5,
+  "skills": {
+    "Security": 1980,
+    "Python": 861,
+    "API development": 793,
+    "Evaluation": 690,
+    "Agent development": 623,
+    "AWS": 556,
+    "Distributed systems": 503,
+    "LLMs": 452,
+    "SQL": 440,
+    "Machine learning": 346,
+    "Azure": 334,
+    "Google Cloud": 314,
+    "Kubernetes": 296,
+    "TypeScript": 253
+  },
+  "pairs": [
+    [
+      "API development + Security",
+      472
+    ],
+    [
+      "Python + Security",
+      448
+    ],
+    [
+      "Agent development + Security",
+      423
+    ],
+    [
+      "Evaluation + Security",
+      397
+    ],
+    [
+      "Evaluation + Python",
+      314
+    ],
+    [
+      "API development + Python",
+      310
+    ],
+    [
+      "Agent development + Evaluation",
+      232
+    ],
+    [
+      "Python + SQL",
+      228
+    ],
+    [
+      "Distributed systems + Python",
+      221
+    ],
+    [
+      "Agent development + API development",
+      217
+    ]
+  ],
+  "hackathonThemes": [
+    [
+      "Agents / automation / retrieval",
+      25
+    ],
+    [
+      "Software / APIs / deployment",
+      18
+    ],
+    [
+      "Data / analytics",
+      13
+    ],
+    [
+      "Research / ML",
+      9
+    ],
+    [
+      "Creative / multimodal",
+      8
+    ],
+    [
+      "Security / evaluation",
+      2
+    ]
+  ],
+  "topicMatches": [
+    [
+      "Software & AI engineering",
+      2476,
+      113
+    ],
+    [
+      "Evaluation & security",
+      2364,
+      36
+    ],
+    [
+      "Applied AI & agents",
+      1160,
+      153
+    ],
+    [
+      "Infrastructure & inference",
+      982,
+      18
+    ],
+    [
+      "Data & analytics",
+      668,
+      70
+    ],
+    [
+      "Research & ML",
+      654,
+      124
+    ],
+    [
+      "Product & design",
+      359,
+      12
+    ]
+  ],
+  "employerSample": [
+    [
+      "OpenAI",
+      713,
+      713,
+      713
+    ],
+    [
+      "Databricks",
+      468,
+      468,
+      141
+    ],
+    [
+      "Stripe",
+      434,
+      434,
+      54
+    ],
+    [
+      "Anthropic",
+      366,
+      0,
+      0
+    ],
+    [
+      "Cloudflare",
+      358,
+      358,
+      239
+    ],
+    [
+      "Datadog",
+      247,
+      247,
+      247
+    ],
+    [
+      "GitLab",
+      151,
+      151,
+      151
+    ],
+    [
+      "Airbnb",
+      116,
+      116,
+      116
+    ],
+    [
+      "Vercel",
+      78,
+      78,
+      78
+    ]
+  ],
+  "methodology": {
+    "population": "Publicly visible active catalogue records, queried under anon role. Jobs concentrated in UK/US and selected tech employers; not all jobs are AI-specific. Source records may overlap across feeds.",
+    "descriptionCoverage": "3,460 records marked description_analyzed; 898 without. Keyword patterns detect mentions in captured public descriptions, including employer boilerplate, not required qualifications.",
+    "events": "Deduplicated by normalized title, start date, region and normalized location; hackathon subset matches hackathon|hack day|hackday|buildathon in title/summary/category/themes. Some upcoming events have unconfirmed registration.",
+    "themePatterns": {
+      "Agents / automation / retrieval": "agent|automation|mcp|retrieval|rag",
+      "Software / APIs / deployment": "software|api|deployment|engineer|developer",
+      "Data / analytics": "data|analytics|database|sql",
+      "Research / ML": "research|machine learning|deep learning|model training",
+      "Creative / multimodal": "design|creative|multimodal|image|video",
+      "Security / evaluation": "security|safety|evaluation|evals|privacy"
+    },
+    "pairs": "Count distinct listing IDs mentioning both skills. Categories overlap. Counts are not estimates of the wider labour market.",
+    "limitations": "No time series, hiring outcomes, entrant outcomes, winning projects or causal effects. Incomplete descriptions, bounded employer feeds, boilerplate and keyword false positives/negatives."
+  }
+}

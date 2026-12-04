@@ -1,5 +1,6 @@
 // Editorial drafts prepared for founder review. Do not set FHILO_CONTENT_APPROVED until facts, partner wording and sources are approved.
-export const articles=[
+import {opportunityArticles} from "./opportunity-articles.js";
+const originalArticles=[
   {
     "slug": "ai-literacy-vs-ai-fluency",
     "type": "insights",
@@ -361,6 +362,7 @@ export const articles=[
     ]
   }
 ].map(a=>({...a,date:"2026-12-02",author:"Sami Tahir",role:"Founder / CEO"}));
+export const articles=[...opportunityArticles,...originalArticles];
 export const approved=process.env.FHILO_CONTENT_APPROVED==="true";
 export function byType(type){return articles.filter(a=>a.type===type);}
 export function getArticle(type,slug){return articles.find(a=>a.type===type&&a.slug===slug)||null;}
