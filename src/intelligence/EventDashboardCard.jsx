@@ -18,6 +18,7 @@ export default function EventDashboardCard({item:x,onSave,saved=false,publicDeta
  const detail="https://www.fhilo.io/discover/item/"+encodeURIComponent(x.id),source=safeLink(a.attribution_url),website=safeLink(x.source_url),href=publicDetail?detail:website;
  const topics=[...new Set([...(Array.isArray(a.themes)?a.themes:[]),...(Array.isArray(a.industries)?a.industries:[]),a.category].filter(t=>typeof t==="string"&&t.trim()).map(t=>t.trim()))].slice(0,3);
  const start=displayDate(x.starts_on),end=displayDate(x.ends_on),captured=displayDate(x.last_seen_at),verified=displayDate(a.last_verified_at);
+ const registrationOpen=String(a.registration_status||"").toLowerCase()==="open";
  const [notice,setNotice]=useState("");
  async function share(){try{if(navigator.share){await navigator.share({title:x.title,url:detail});return;}if(navigator.clipboard){await navigator.clipboard.writeText(detail);setNotice("Link copied");return;}setNotice("Share link: "+detail);}catch(e){if(e.name!=="AbortError")setNotice("Share link: "+detail);}}
  const prize=a.prize_pool;let prizeLabel=typeof a.prize_description==="string"?a.prize_description:"";if(prize&&typeof prize.amount==="number"&&Number.isFinite(prize.amount)&&prize.amount>0&&["USD","GBP","EUR","CAD","AUD","INR"].includes(prize.currency))prizeLabel=new Intl.NumberFormat("en-GB",{style:"currency",currency:prize.currency,maximumFractionDigits:0}).format(prize.amount)+(prize.kind==="cash"?" cash prize pool":prize.kind==="advertised prize value"?" advertised prize value":" in advertised prizes");
@@ -34,10 +35,10 @@ export default function EventDashboardCard({item:x,onSave,saved=false,publicDeta
    {a.price&&<div><Ticket size={19}/><strong>Tickets</strong><span>{a.price}</span></div>}
    {prizeLabel&&<div className="fh-event-prize"><Trophy size={19}/><strong>{prizeLabel}</strong></div>}
    {a.eligibility&&<div><Users size={19}/><span>{a.eligibility}</span></div>}
-   {a.registration_status==="closed"&&<div><Clock size={19}/><strong>Registration closed</strong></div>}
+   <div><Ticket size={19}/><strong>Registration</strong><span>{registrationOpen?"Open according to source":"Check with organiser"}</span></div>
    {a.source_name&&<div><Database size={19}/><strong>Source</strong><span>{source?<a href={source} target="_blank" rel="noopener noreferrer">{a.source_name}</a>:a.source_name}{a.licence?" · "+a.licence:""}</span></div>}
   </div></div>
-  <div className="fh-event-bottom"><div className="fh-event-status"><span><ScanLine size={19}/>{captured?"Captured "+captured:"Capture date unavailable"}</span>{verified&&<span className="fh-event-verified" title={"Source verified "+verified}><SquareCheck size={17}/> Verified</span>}</div>
+  <div className="fh-event-bottom"><div className="fh-event-status"><span><ScanLine size={19}/>{captured?"Captured "+captured:"Capture date unavailable"}</span>{verified&&<span className="fh-event-verified" title={"Source information verified "+verified}><SquareCheck size={17}/> Source checked</span>}</div>
   <div className="fh-event-actions">{href&&<a className="fh-event-primary" href={href}>View details <ArrowRight size={19}/></a>}<div className="fh-event-icon-actions"><button type="button" title="Add calendar reminder" aria-label={"Add calendar reminder for "+x.title} disabled={!dateOnly(x.starts_on)&&!dateOnly(x.deadline)} onClick={()=>{calendarReminder(x,detail);setNotice("Calendar reminder file created");}}><Bell size={21}/></button><button type="button" title="Share event" aria-label={"Share "+x.title} onClick={share}><Share2 size={21}/></button></div></div>{notice&&<p className="fh-event-notice" role="status">{notice}</p>}</div>
  </article>;
 }
