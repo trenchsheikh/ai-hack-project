@@ -2,15 +2,23 @@ import "server-only";
 import {buildActionPlan,planInput} from "../intelligence/action-plan";
 import {searchMcpIntelligence} from "./db";
 import {retrievalArgs} from "../mcp/retrieval";
-import {safeLink} from "../intelligence/catalogue";
+import {skillTerms,rankHackathons} from "../intelligence/hackathon-match";
+export async function recommendHackathons(input){
+ const {skills="",goal="",level="",region="",location=""}=input;
+ const terms=skillTerms(skills+" "+goal);
+ if(!terms.length)return {items:[],note:"Describe your skills or a specific goal to find relevant hackathons."};
+ if(!region&&!location)return {items:[],note:"Choose a region or city to find relevant hackathons."};
+ const today=new Date().toISOString().slice(0,10);
+ const common={category:"hackathon",starts_after:today,limit:50,...(region==="GLOBAL"?{region:"GLOBAL",format:"online"}:{region:region||undefined,location:location||undefined})};
+ const options=retrievalArgs({...common,query:terms.join(" ").slice(0,160)},"event");
+ const items=rankHackathons(await searchMcpIntelligence(options),{skills,goal,level,today}).slice(0,3);
+ return {items,note:items.length?"Ranked by evidence of skill and goal fit; advertised cash prizes break relevance ties. Confirm registration, eligibility, dates and benefits with the organiser.":"No sufficiently relevant upcoming hackathon found in your chosen area. Try a broader region or different skill."};
+}
 export async function getActionPlan(input){
- const plan=buildActionPlan(input);if(plan.error||plan.status!=="candidate")return plan;
+ const plan=buildActionPlan(input);if(plan.error)return plan;
  const p=planInput(input);
- if(!p.region)return {...plan,event_note:"Choose a region to search for a relevant event."};
  try{
- const options=retrievalArgs({region:p.region,query:plan.event_terms.join(" "),limit:8,starts_after:new Date().toISOString().slice(0,10),...(p.region==="GLOBAL"?{format:"online"}:{})},"event");
- const rows=await searchMcpIntelligence(options);
- const hit=rows.find(x=>safeLink(x.source_url)&&plan.event_terms.some(t=>[x.title,x.summary].join(" ").toLowerCase().includes(t)));
- return {...plan,event:hit?{id:hit.id,title:hit.title,starts_on:hit.starts_on,location:hit.location,url:hit.source_url,fhilo_url:"https://www.fhilo.io/discover/item/"+hit.id,last_seen_at:hit.last_seen_at,matched_terms:plan.event_terms.filter(t=>[hit.title,hit.summary].join(" ").toLowerCase().includes(t))}:null,event_note:hit?"Source-linked candidate event; check registration, cost, location and eligibility with the organiser.":"No sufficiently relevant current event found for the selected region."};
- }catch{return {...plan,event_note:"Event lookup temporarily unavailable; workflow and artifact remain available."};}
+ const result=await recommendHackathons(p);
+ return {...plan,hackathons:result.items,event:result.items[0]||null,event_note:result.note};
+ }catch{return {...plan,hackathons:[],event_note:"Hackathon lookup temporarily unavailable; any workflow and artifact remain available."};}
 }

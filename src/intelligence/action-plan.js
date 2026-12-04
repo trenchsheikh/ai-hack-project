@@ -7,7 +7,9 @@ export function planInput(b){
  if(!b||!AUDIENCES.includes(b.audience)||!LEVELS.includes(b.level)||typeof b.goal!=="string"||b.goal.trim().length<8||b.goal.length>300)return null;
  if(b.occupation&&!getToolkit(b.occupation))return null;
  if(b.region&&!["UK","US","GLOBAL"].includes(b.region))return null;
- return {audience:b.audience,goal:b.goal.trim(),level:b.level,occupation:b.occupation||"",region:b.region||""};
+ if(b.skills!=null&&(typeof b.skills!=="string"||b.skills.length>240))return null;
+ if(b.location!=null&&(typeof b.location!=="string"||b.location.length>100))return null;
+ return {audience:b.audience,goal:b.goal.trim(),level:b.level,occupation:b.occupation||"",region:b.region||"",skills:(b.skills||"").trim(),location:(b.location||"").trim()};
 }
 export function buildActionPlan(input){
  const p=planInput(input);if(!p)return {error:"Choose your situation, experience and a specific goal (8–300 characters)."};
