@@ -6,7 +6,7 @@ const generic=new Set(["ai","tool","tools","work","task","project","build","lear
 export function planInput(b){
  if(!b||!AUDIENCES.includes(b.audience)||!LEVELS.includes(b.level)||typeof b.goal!=="string"||b.goal.trim().length<8||b.goal.length>300)return null;
  if(b.occupation&&!getToolkit(b.occupation))return null;
- if(b.region&&!["UK","US","GLOBAL"].includes(b.region))return null;
+ if(b.region&&(typeof b.region!=="string"||!/^(?:[A-Z]{2}|GLOBAL|INTERNATIONAL)$/.test(b.region)))return null;
  if(b.skills!=null&&(typeof b.skills!=="string"||b.skills.length>240))return null;
  if(b.location!=null&&(typeof b.location!=="string"||b.location.length>100))return null;
  return {audience:b.audience,goal:b.goal.trim(),level:b.level,occupation:b.occupation||"",region:b.region||"",skills:(b.skills||"").trim(),location:(b.location||"").trim()};
