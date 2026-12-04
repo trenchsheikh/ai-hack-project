@@ -64,3 +64,5 @@ export async function searchJobsDashboard(o){return publicCatalogueRequest("rpc/
 export async function searchEventsDashboard(o){return publicCatalogueRequest("rpc/search_events_dashboard",{data:o});}
 
 export async function learningIntelligence(){return publicCatalogueRequest("rpc/learning_intelligence",{data:{}});}
+
+export async function archiveFeedChunk(data){return request("rpc/archive_intelligence_feed_chunk",{privileged:true,method:"POST",data});}

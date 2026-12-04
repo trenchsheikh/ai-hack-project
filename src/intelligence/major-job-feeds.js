@@ -17,7 +17,7 @@ async function read(url,signal,kind="text"){
  if(!r.ok){const e=Error("http_"+r.status);if(r.status===429||r.status===403)e.delay=Math.max(3600,Number(r.headers.get("retry-after"))||0);throw e;}
  const declared=Number(r.headers.get("content-length")||0);if(declared>6000000)throw Error("feed_too_large");
  const reader=r.body.getReader(),chunks=[];let size=0;try{while(true){const x=await reader.read();if(x.done)break;size+=x.value.length;if(size>6000000){await reader.cancel();throw Error("feed_too_large");}chunks.push(Buffer.from(x.value));}}finally{reader.releaseLock();}
- const text=Buffer.concat(chunks).toString("utf8");return kind==="json"?JSON.parse(text):text;
+ const text=Buffer.concat(chunks).toString("utf8");if(kind==="json"){const data=JSON.parse(text);if(signal.archiveJson)await signal.archiveJson(url,text);return data;}return text;
 }
 // Individual failed pages don't poison a successful partial capture. Never bypass a denial.
 async function batch(values,task,width=3){const results=[];let failed=0;for(let i=0;i<values.length;i+=width){const group=await Promise.allSettled(values.slice(i,i+width).map(task));for(const r of group){if(r.status==="fulfilled")results.push(...r.value);else{failed++;if(r.reason?.delay) return {rows:results,failed,blocked:true};}}}return {rows:results,failed,blocked:false};}
@@ -58,4 +58,4 @@ export const majorSources=[
  {id:"meta-jobs",name:"Meta careers",url:"https://www.metacareers.com/jobsearch/sitemap.xml",collect:async signal=>{const links=sitemapLinks(await read("https://www.metacareers.com/jobsearch/sitemap.xml",signal),"https://www.metacareers.com",/^\/profile\/job_details\/\d+\/?$/).slice(0,30);return batch(links,async u=>normalizeStructuredJob(await read(u,signal),u,"Meta"),3);}},
  {id:"netflix-jobs",name:"Netflix careers",url:"https://explore.jobs.netflix.net/careers/sitemap.xml?domain=netflix.com&microsite=netflix.com",collect:async signal=>{const links=sitemapLinks(await read("https://explore.jobs.netflix.net/careers/sitemap.xml?domain=netflix.com&microsite=netflix.com",signal),"https://explore.jobs.netflix.net",/^\/careers\/job\/\d+/).filter(u=>/united-states|united-kingdom|london|los-gatos|los-angeles|new-york|california/i.test(u)).slice(0,40);return batch(links,async u=>normalizeStructuredJob(await read(u,signal),u,"Netflix"),3);}}
 ];
-export async function collectMajorJobs(source,ms=45000){const result=await source.collect(AbortSignal.timeout(ms));const rows=dedup(result.rows);if(!rows.length)throw Error(result.blocked?"http_403":"empty_partial_feed");return {rows,complete:false,failed:result.failed};}
+export async function collectMajorJobs(source,ms=45000,archiveJson=null){const signal=AbortSignal.timeout(ms);if(archiveJson)signal.archiveJson=archiveJson;const result=await source.collect(signal);const rows=dedup(result.rows);if(!rows.length)throw Error(result.blocked?"http_403":"empty_partial_feed");return {rows,complete:false,failed:result.failed};}

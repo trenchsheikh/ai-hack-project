@@ -25,6 +25,10 @@ with items as materialized (
  select t.key,t.label,count(h.id) filter(where h.kind='opportunity') jobs,count(h.id) filter(where h.kind='event') events,count(h.id) filter(where h.kind='funding') funding,
  coalesce((select jsonb_agg(jsonb_build_object('title',s.title,'kind',s.kind,'url',s.source_url,'employer',s.attributes->>'employer')) from (select distinct on (h2.kind) h2.* from hits h2 where h2.key=t.key order by h2.kind,(h2.kind='event' and h2.corpus ~ 'hackathon|hack day|hackday|buildathon') desc,h2.last_seen_at desc,h2.id) s),'[]'::jsonb) evidence
  from tracks t left join hits h on h.key=t.key group by t.key,t.label
+), skill_occurrences as (
+ select distinct d.id,skill from dataset d cross join lateral jsonb_array_elements_text(case when jsonb_typeof(d.attributes->'skill_mentions')='array' then d.attributes->'skill_mentions' else '[]'::jsonb end) s(skill) where d.kind='opportunity'
+), pairs as (
+ select a.skill a,b.skill b,count(*) jobs from skill_occurrences a join skill_occurrences b on a.id=b.id and a.skill<b.skill group by 1,2 order by jobs desc,1,2 limit 25
 ), skills as (
  select skill,count(*) mentions from dataset d cross join lateral jsonb_array_elements_text(case when jsonb_typeof(d.attributes->'skill_mentions')='array' then d.attributes->'skill_mentions' else '[]'::jsonb end) s(skill) where d.kind='opportunity' group by skill order by mentions desc,skill limit 30
 )
@@ -32,6 +36,7 @@ select jsonb_build_object(
  'stats',jsonb_build_object('jobs',(select count(*) from dataset where kind='opportunity'),'events',(select count(*) from dataset where kind='event'),'hackathons',(select count(*) from dataset where kind='event' and corpus ~ 'hackathon|hack day|hackday|buildathon'),'funding',(select count(*) from dataset where kind='funding'),'descriptions',(select count(*) from dataset where kind='opportunity' and attributes->>'description_analyzed'='true'),'asOf',now()),
  'tracks',coalesce((select jsonb_agg(to_jsonb(metrics) order by jobs desc,events desc,key) from metrics),'[]'::jsonb),
  'skills',coalesce((select jsonb_agg(to_jsonb(skills) order by mentions desc,skill) from skills),'[]'::jsonb),
+ 'skillPairs',coalesce((select jsonb_agg(to_jsonb(pairs) order by jobs desc,a,b) from pairs),'[]'::jsonb),
  'library',coalesce((select jsonb_agg(jsonb_build_object('id',id,'kind',kind,'title',title,'summary',summary,'url',source_url,'attributes',attributes) order by title) from dataset where kind in ('workflow','resource')),'[]'::jsonb)
 );
 $$;
