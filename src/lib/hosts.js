@@ -9,7 +9,7 @@ function redirect(origin,path,search){return {kind:"redirect",url:origin+path+se
 export function hostRoute(host,path,search="",method="GET"){
  const h=host.toLowerCase().split(":")[0],safe=method==="GET"||method==="HEAD";
  if(h===portalHost){
-  if(["/api/discover","/api/discover/jobs","/api/discover/events"].includes(path)&&safe)return {kind:"portal"};
+  if(["/api/discover","/api/discover/jobs","/api/discover/events","/api/discover/learning"].includes(path)&&safe)return {kind:"portal"};
   if(path==="/robots.txt")return {kind:"robots"};
   if(path==="/")return safe?redirect(PORTAL_ORIGIN,"/app",search):{kind:"deny"};
   if(memberPage(path)||memberApi(path))return {kind:"portal"};

@@ -1,0 +1,1 @@
+Artwork from https://github.com/lobehub/lobe-icons (see upstream LICENSE). Marks identify tools, not endorsements. Existing assets retain their original attribution.\n
