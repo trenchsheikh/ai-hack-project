@@ -1,1 +1,5 @@
-import {pageMetadata} from "../../../src/lib/metadata";export const metadata=pageMetadata("/app",{portal:true,index:false});import {member} from "../../../src/platform/queries";export const dynamic="force-dynamic";export default async function Page(){const {profile,unavailable}=await member();if(unavailable)return <p className="site-note">Profile service unavailable.</p>;return <><h1>Welcome back, {profile.display_name}.</h1><p className="site-deck">Discover opportunities to apply your capabilities, contribute to research and build with people.</p><div className="site-home-links">{[["Explore opportunities","Find real projects and studies.","/app/explore"],["Discover events","Explore workshops and research experiences.","/app/events"],["Connect your AI agent","Manage your personal agent connections.","/app/connections"],["Research","Explore what we're learning.","/research"]].map(([title,desc,href])=><a className="site-home-link" href={href} key={href}><div><h2>{title}</h2><p>{desc}</p></div></a>)}</div></>}
+import {pageMetadata} from "../../../src/lib/metadata";
+import MemberHome from "../../../src/platform/MemberHome";
+export const metadata=pageMetadata("/app",{portal:true,index:false});
+export const dynamic="force-dynamic";
+export default function Page(){return <MemberHome/>;}
