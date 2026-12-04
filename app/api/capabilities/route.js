@@ -1,0 +1,2 @@
+import {capabilityCall} from "../../../src/mcp/capability-tools";
+export function GET(req){const p=new URL(req.url).searchParams;const workflow=p.get("workflow"),occupation=p.get("occupation"),q=(p.get("q")||"").slice(0,160);const result=workflow?capabilityCall("get_workflow",{id:workflow}):occupation?capabilityCall("get_toolkit",{id:occupation}):q?capabilityCall("assess_task",{objective:q}):capabilityCall("search_occupations",{});return Response.json(result,{status:result.error?404:200,headers:{"Cache-Control":"public, max-age=60","X-Content-Type-Options":"nosniff"}});}
