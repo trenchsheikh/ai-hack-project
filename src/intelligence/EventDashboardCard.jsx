@@ -1,4 +1,5 @@
 "use client";
+import {track} from "../analytics/browser";
 import {useState} from "react";
 import {Globe,Laptop,MapPin,Users,Bookmark,CalendarDays,Database,ScanLine,SquareCheck,ArrowRight,Bell,Share2,Trophy,Clock,Ticket} from "lucide-react";
 import {safeLink,dateOnly} from "./catalogue";
@@ -20,7 +21,7 @@ export default function EventDashboardCard({item:x,onSave,saved=false,publicDeta
  const start=displayDate(x.starts_on),end=displayDate(x.ends_on),captured=displayDate(x.last_seen_at),verified=displayDate(a.last_verified_at);
  const registrationOpen=String(a.registration_status||"").toLowerCase()==="open";
  const [notice,setNotice]=useState("");
- async function share(){try{if(navigator.share){await navigator.share({title:x.title,url:detail});return;}if(navigator.clipboard){await navigator.clipboard.writeText(detail);setNotice("Link copied");return;}setNotice("Share link: "+detail);}catch(e){if(e.name!=="AbortError")setNotice("Share link: "+detail);}}
+ async function share(){track("event_share_requested",{item_id:x.id});try{if(navigator.share){await navigator.share({title:x.title,url:detail});return;}if(navigator.clipboard){await navigator.clipboard.writeText(detail);setNotice("Link copied");return;}setNotice("Share link: "+detail);}catch(e){if(e.name!=="AbortError")setNotice("Share link: "+detail);}}
  const prize=a.prize_pool;let prizeLabel=typeof a.prize_description==="string"?a.prize_description:"";if(prize&&typeof prize.amount==="number"&&Number.isFinite(prize.amount)&&prize.amount>0&&["USD","GBP","EUR","CAD","AUD","INR"].includes(prize.currency))prizeLabel=new Intl.NumberFormat("en-GB",{style:"currency",currency:prize.currency,maximumFractionDigits:0}).format(prize.amount)+(prize.kind==="cash"?" cash prize pool":prize.kind==="advertised prize value"?" advertised prize value":" in advertised prizes");
  return <article className="site-opportunity discovery-card event-card fh-event-card">
   <div className="fh-event-card-content"><div className="fh-event-top"><div className="fh-event-pills"><span className="fh-event-region"><RegionIcon size={16}/>{a.country_name||regionNames[x.region]||"Location not confirmed"}</span><span><FormatIcon size={17}/>{format}</span></div>{onSave&&<button type="button" className="fh-event-bookmark" aria-label={(saved?"Remove saved ":"Save ")+x.title} title={saved?"Remove saved event":"Save event"} aria-pressed={saved} onClick={()=>onSave(x.id)}><Bookmark size={24} strokeWidth={1.8} fill={saved?"currentColor":"none"}/></button>}</div>
@@ -39,6 +40,6 @@ export default function EventDashboardCard({item:x,onSave,saved=false,publicDeta
    {a.source_name&&<div><Database size={19}/><strong>Source</strong><span>{source?<a href={source} target="_blank" rel="noopener noreferrer">{a.source_name}</a>:a.source_name}{a.licence?" · "+a.licence:""}</span></div>}
   </div></div>
   <div className="fh-event-bottom"><div className="fh-event-status"><span><ScanLine size={19}/>{captured?"Captured "+captured:"Capture date unavailable"}</span>{verified&&<span className="fh-event-verified" title={"Source information verified "+verified}><SquareCheck size={17}/> Source checked</span>}</div>
-  <div className="fh-event-actions">{href&&<a className="fh-event-primary" href={href}>View details <ArrowRight size={19}/></a>}<div className="fh-event-icon-actions"><button type="button" title="Add calendar reminder" aria-label={"Add calendar reminder for "+x.title} disabled={!dateOnly(x.starts_on)&&!dateOnly(x.deadline)} onClick={()=>{calendarReminder(x,detail);setNotice("Calendar reminder file created");}}><Bell size={21}/></button><button type="button" title="Share event" aria-label={"Share "+x.title} onClick={share}><Share2 size={21}/></button></div></div>{notice&&<p className="fh-event-notice" role="status">{notice}</p>}</div>
+  <div className="fh-event-actions">{href&&<a className="fh-event-primary" href={href} data-analytics="event_detail_clicked" data-item-id={x.id}>View details <ArrowRight size={19}/></a>}<div className="fh-event-icon-actions"><button type="button" title="Add calendar reminder" aria-label={"Add calendar reminder for "+x.title} disabled={!dateOnly(x.starts_on)&&!dateOnly(x.deadline)} onClick={()=>{calendarReminder(x,detail);track("event_calendar_downloaded",{item_id:x.id});setNotice("Calendar reminder file created");}}><Bell size={21}/></button><button type="button" title="Share event" aria-label={"Share "+x.title} onClick={share}><Share2 size={21}/></button></div></div>{notice&&<p className="fh-event-notice" role="status">{notice}</p>}</div>
  </article>;
 }

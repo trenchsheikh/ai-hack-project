@@ -16,6 +16,6 @@ export default function FundingCard({item:x,onSave,saved=false,publicDetail=true
   <p className="fh-funding-summary">{x.summary||"See the official funding notice for scope and eligibility."}</p>
   <div className="fh-funding-facts"><span><CalendarDays size={17} aria-hidden="true"/>{x.deadline?"Closes "+dateLabel(x.deadline)+(a.deadline_time?" · "+a.deadline_time:""):"Deadline not specified"}</span><span><Coins size={17} aria-hidden="true"/>{a.funding||"Award amount not supplied"}</span></div>
   <div className="fh-funding-location">{[regions[x.region],x.location].filter(Boolean).join(" · ")}{a.eligibility&&a.eligibility!=="Check official notice"?" · "+a.eligibility:""}</div>
-  <div className="site-actions fh-funding-actions">{publicDetail&&<a href={detail} className="fh-funding-details">Details</a>}{url&&<a href={url} target="_blank" rel="noopener noreferrer" className="fh-funding-primary">Funding details <ArrowUpRight size={15} aria-hidden="true"/></a>}</div>
+  <div className="site-actions fh-funding-actions">{publicDetail&&<a href={detail} className="fh-funding-details">Details</a>}{url&&<a href={url} data-analytics="funding_source_clicked" data-item-id={x.id} data-kind="funding" target="_blank" rel="noopener noreferrer" className="fh-funding-primary">Funding details <ArrowUpRight size={15} aria-hidden="true"/></a>}</div>
  </article>;
 }

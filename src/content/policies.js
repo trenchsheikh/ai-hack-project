@@ -21,7 +21,7 @@ export const policies={
       ],
       [
         "Service providers and transfers",
-        "Intended service providers include Clerk (authentication), Supabase (database), Vercel (hosting), Cloudflare Turnstile (form abuse prevention) and a configured external booking provider. We will document their processing terms, retention, locations and international transfer safeguards before launch. Booking links take you to a separate provider, whose notice applies. If we add analytics or marketing tools, we will update this notice and implement any required consent."
+        "Intended service providers include Clerk (authentication), Supabase (database), Vercel (hosting), Cloudflare Turnstile (form abuse prevention) and a configured external booking provider. We will document their processing terms, retention, locations and international transfer safeguards before launch. Booking links take you to a separate provider, whose notice applies. Optional website analytics are provided by PostHog in the EU after you choose to allow analytics; we use page, click, coarse search topic, device, campaign and performance metrics to improve the service. Form contents and session recordings are not intentionally captured. Public MCP service telemetry records tool names, coarse topic labels, structured filters, result counts and timing, not raw prompts or full responses. You can withdraw browser analytics consent using Privacy choices."
       ],
       [
         "Retention and security",
@@ -81,11 +81,11 @@ export const policies={
       ],
       [
         "Optional technologies",
-        "This build does not intentionally enable advertising or behavioural analytics. Before adding non-essential cookies or equivalent storage, we will audit the implementation and obtain consent where required. External booking services may have their own cookie practices."
+        "Optional PostHog analytics use cookies and local storage to measure visits, sessions, clicks and product usage only after you allow analytics. We use a preference cookie to remember your choice. Session recording and advertising tracking are disabled in this implementation. External services may have their own cookie practices."
       ],
       [
         "Managing your preferences",
-        "You can use your browser settings to manage cookies and storage. Blocking essential authentication cookies may prevent sign-in. We will publish a verified cookie inventory and consent controls before enabling optional tracking."
+        "You can use your browser settings to manage cookies and storage. Blocking essential authentication cookies may prevent sign-in. Use Privacy choices on the website to allow or reject optional analytics, or change your choice later. A full cookie inventory and retention review remains pending."
       ]
     ]
   },
