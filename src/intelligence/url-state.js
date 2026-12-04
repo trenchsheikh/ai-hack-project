@@ -1,0 +1,4 @@
+// Keep navigation and filters in the address bar without replacing the dashboard shell.
+export function patchUrl(values,replace=true){if(typeof window==="undefined")return;const u=new URL(window.location.href);for(const [k,v] of Object.entries(values)){if(v===null||v===undefined||v==="")u.searchParams.delete(k);else u.searchParams.set(k,String(v));}if(u.href!==window.location.href)window.history[replace?"replaceState":"pushState"](null,"",u.pathname+u.search+u.hash);}
+export function readFilters(prefix,defaults){if(typeof window==="undefined")return defaults;const p=new URLSearchParams(window.location.search);return Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,p.get(prefix+k)??v]));}
+export function writeFilters(prefix,values,defaults){patchUrl(Object.fromEntries(Object.entries(values).map(([k,v])=>[prefix+k,v===defaults[k]?null:v])));}
