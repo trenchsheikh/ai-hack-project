@@ -66,3 +66,5 @@ export async function searchEventsDashboard(o){return publicCatalogueRequest("rp
 export async function learningIntelligence(){return publicCatalogueRequest("rpc/learning_intelligence",{data:{}});}
 
 export async function archiveFeedChunk(data){return request("rpc/archive_intelligence_feed_chunk",{privileged:true,method:"POST",data});}
+
+export async function searchMcpIntelligence(o){return publicCatalogueRequest("rpc/search_intelligence_mcp",{data:o});}
