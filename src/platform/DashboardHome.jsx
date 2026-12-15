@@ -1,15 +1,15 @@
 "use client";
 import {useRef} from "react";
-import ActionIntake from "./ActionIntake";
+import OpportunityEngine from "./OpportunityEngine";
 import {ArrowRight,X} from "lucide-react";
 import "./dashboard-home.css";
 
 const sections=[
- ["Discover","Explore opportunities across the AI ecosystem.","/app/discover"],
+ ["Discover","Find funding, data, tools and real opportunities.","/app/discover"],
  ["Events","Find hackathons, summits and AI events.","/app/events"],
  ["Build","Discover workflows, tools and resources.","/app/discover?kind=workflow"],
  ["Saved","View and manage your saved items.","/app/discover?view=saved"],
- ["Connect","Use fhilo with your AI agent via MCP.","/app/connections"],
+ ["Connect","Bring ChatGPT, Claude or another MCP client.","/app/connections"],
  ["Settings","Manage your account and preferences.",null]
 ];
 
@@ -54,19 +54,19 @@ export function DashboardHome({demo=false,onNavigate,onSettings,onReset}){
   <section className="fh-home-hero">
    <HomeArtwork/>
    <div className="fh-home-hero-copy">
-    <h1>Everything you need<br className="fh-home-title-break"/> to get ahead <span>in AI.</span></h1>
-    <p>Discover opportunities, tools and intelligence across the AI ecosystem in one place.</p>
+    <h1>Turn your ambition<br className="fh-home-title-break"/> <span>into action.</span></h1>
+    <p>Find the people, technology and opportunities to make what matters to you possible.</p>
     <div className="fh-home-actions">
-     <a className="fh-home-button fh-home-primary" href="#fh-start">Find my next step <ArrowRight size={21} strokeWidth={1.8}/></a>
+     <a className="fh-home-button fh-home-primary" href="#fh-start">Build my opportunity map <ArrowRight size={21} strokeWidth={1.8}/></a>
      <a className="fh-home-button fh-home-secondary" href="#fh-home-inside">See what's inside</a>
     </div>
    </div>
   </section>
-  <ActionIntake/>
+  <OpportunityEngine demo={demo} onConnect={()=>onNavigate?.("Connect")}/>
   <div className="fh-home-content" id="fh-home-inside">
    <section className="fh-home-mission" aria-labelledby="fh-home-mission-title">
-    <div className="fh-home-mission-heading"><span>OUR MISSION</span><h2 id="fh-home-mission-title">To make the AI ecosystem more<br className="fh-home-mission-break"/> open, accessible and actionable.</h2></div>
-    <p>Fhilo brings together opportunities, tools and intelligence in one place helping builders, students, researchers and operators find what’s next in AI and take action.</p>
+    <div className="fh-home-mission-heading"><span>OUR MISSION</span><h2 id="fh-home-mission-title">Make opportunity accessible.<br className="fh-home-mission-break"/> Put human ambition first.</h2></div>
+    <p>Fhilo connects builders and the next generation to resources they can act on. Use the catalogue directly or bring your own AI assistant through MCP.</p>
    </section>
    <nav className="fh-home-cards" aria-label="Explore the fhilo workspace">
     {sections.map(([label,description,href])=><div className="fh-home-card-wrap" key={label}>{navigation(label,href,"fh-home-card",<><span><strong>{label}</strong><small>{description}</small></span><ArrowRight size={25} strokeWidth={1.6}/></>)}</div>)}
