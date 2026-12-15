@@ -1,0 +1,1 @@
+import {pageMetadata} from "../../../../src/lib/metadata";import WorldGame from "../../../../src/platform/WorldGame";export const metadata=pageMetadata("/app/game",{portal:true,index:false});export default function Page(){return <WorldGame/>;}
