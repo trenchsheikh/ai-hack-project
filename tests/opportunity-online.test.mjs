@@ -1,0 +1,8 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {onlineResourcesFor} from "../src/intelligence/opportunity-online.js";
+import {buildOpportunityMap} from "../src/intelligence/opportunity-engine.js";
+test("founder credit options remain available across geography",async()=>{for(const region of ["BT","KE","IN","FR","AQ"]){const r=await buildOpportunityMap({goal:"Build an AI startup for local farmers",region,needs:"funding,technology"},async()=>[],"2026-12-15");const f=r.groups.find(g=>g.id==="funding");assert.ok(f.online.some(x=>x.title.includes("StartupList")));assert.ok(f.online.some(x=>x.title==="AWS Activate"));assert.ok(f.online.every(x=>x.availability==="eligibility_not_confirmed"));assert.ok(r.steps.find(x=>x.need==="funding").onlineAlternative);}});
+test("directory never substitutes for original provider or claims acceptance",()=>{const a=onlineResourcesFor("Build an AI startup","funding");assert.equal(a.find(x=>x.title.includes("StartupList")).evidenceType,"third_party_directory");assert.ok(a.every(x=>x.availability==="eligibility_not_confirmed"));});
+test("nontechnical goals are not spammed with startup offers",()=>{assert.equal(onlineResourcesFor("Learn pottery","funding").length,0);assert.ok(onlineResourcesFor("Find work","work").some(x=>x.title==="UN Online Volunteering"));});
+test("student perks require student intent",()=>{assert.ok(!onlineResourcesFor("Build an AI app","technology").some(x=>x.audience==="student"));assert.ok(onlineResourcesFor("University student building an AI app","technology").some(x=>x.audience==="student"));});

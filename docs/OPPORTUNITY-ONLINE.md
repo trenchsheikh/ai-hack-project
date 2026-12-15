@@ -1,0 +1,3 @@
+# Online opportunity discovery v7
+
+Local discovery remains first; online resources are shown independently of country. Founder credits, student benefits, developer tools, open source, online hackathons, remote work and volunteering have distinct audience and eligibility conditions. StartupList is a third-party discovery index, not a partner or verified eligibility API. Individual perks must be checked against original providers; no scraping, personal-data exchange or automatic applications. Online accessibility is not universal legal or commercial eligibility. Reviewed provider and directory pages on 2026-12-15. No paid model calls. Full production browser and POST testing is still outstanding; app uses snapshots rather than live Atlas runtime.
