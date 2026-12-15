@@ -1,3 +1,4 @@
+import {measurementSummary} from "./opportunity-measurement.js";
 export const ranges=[7,14,30];
 export function period(v){const n=Number(v);return ranges.includes(n)?n:7;}
 export function summarizeCatalogue(data){
@@ -18,6 +19,6 @@ export function summarizeUsage(rows,days,now=new Date()){
  }
  const counts={pageviews:events.$pageview||0,mcp:events.$mcp_tool_call||0,clicks:events.$autocapture||0,plans:events.action_plan_generated||0,joins:events.community_join_clicked||0,sourceClicks:["discovery_source_clicked","job_source_clicked","funding_source_clicked","recommended_hackathon_clicked"].reduce((n,e)=>n+(events[e]||0),0),errors,avgLatency:latencyCount?Math.round(latencySum/latencyCount):null};
  const series=Array.from({length:days},(_,i)=>{const date=new Date(start);date.setUTCDate(start.getUTCDate()+i);const day=date.toISOString().slice(0,10);return {day,web:daily[day]?.web||0,mcp:daily[day]?.mcp||0};});
- return {counts,events,tools,sections,traffic,series};
+ return {counts,events,tools,sections,traffic,series,opportunity:measurementSummary(events)};
 }
 export function parseUsageRows(payload){const data=payload?.results;if(!Array.isArray(data))throw Error("Unexpected PostHog response.");return data.map(r=>{if(!Array.isArray(r)||r.length!==7||!/^\d{4}-\d{2}-\d{2}$/.test(String(r[0])))throw Error("Unexpected analytics endpoint columns.");return {day:String(r[0]),event:String(r[1]),label:String(r[2]),total:Number(r[3]),errors:Number(r[4]),duration_sum:Number(r[5]),duration_count:Number(r[6])};});}

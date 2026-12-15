@@ -1,0 +1,29 @@
+"use client";
+import {useEffect,useState} from "react";
+import {track} from "../analytics/browser";
+import {DIMENSIONS,STAGES,BARRIERS,capabilityEvent,validProjectId} from "../analytics/opportunity-measurement";
+const questions={
+ baseline:[
+ ["An AI tool gives a confident claim about a grant. What should you do?",["Trust its confidence","Check the original funder's rules and dates","Assume all AI outputs are false"],1],
+ ["You want AI to draft a project plan. What is the most useful approach?",["Give the goal, constraints and success criteria, then check and revise","Ask once and publish without checking","Ask it to decide the goal without you"],0],
+ ["An AI agent offers to contact potential collaborators. What should happen first?",["Let it contact everyone","Give it unrestricted access","Review the recipients and message, then explicitly authorise"],2],
+ ["Before building a digital service for a community, what is the best first step?",["Buy tools immediately","Confirm a real need, available resources and a testable outcome","Launch before testing"],1]],
+ followup:[
+ ["An AI-generated source includes an unfamiliar citation. What is your next action?",["Open the original source and verify the claim","Share it because it looks professional","Ignore all sources"],0],
+ ["Your AI prototype produces unreliable answers. How can you improve it?",["Use the same prompt repeatedly without evaluation","Define test cases, inspect errors and iterate","Change the logo"],1],
+ ["An automation asks for permission to spend money. What should you do?",["Always grant permission","Remove all spending limits","Set limits, review the action and approve only if appropriate"],2],
+ ["You are preparing a pilot with real users. What should you establish?",["A measurable outcome, user consent, safety checks and feedback","Only a launch date","Only a marketing claim"],0]]
+};
+const stageLabels={need_validated:"Validated a real need",prototype_built:"Built a prototype or first deliverable",tested_with_users:"Tested with real users or stakeholders",launched:"Launched or delivered the project"};
+const barrierLabels={no_relevant_resources:"No relevant resources",cost:"Cost or funding",eligibility:"Eligibility",skills:"Skills or experience",time:"Time",connectivity:"Connectivity or access",other:"Other"};
+const key="fhilo:progress-checkin:v1";
+export default function OpportunityProgress({projectId}){
+ const [state,setState]=useState({stages:[],phases:[],barriers:[]}),[phase,setPhase]=useState("baseline"),[answers,setAnswers]=useState({}),[notice,setNotice]=useState("");
+ useEffect(()=>{setState({stages:[],phases:[],barriers:[]});setAnswers({});setPhase("baseline");setNotice("");try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x?.projectId===projectId)setState({stages:STAGES.filter(v=>x.stages?.includes(v)),phases:["baseline","followup"].filter(v=>x.phases?.includes(v)),barriers:BARRIERS.filter(v=>x.barriers?.includes(v))});}catch{}},[projectId]);
+ function persist(next){setState(next);try{if(validProjectId(projectId))localStorage.setItem(key,JSON.stringify({projectId,...next}));}catch{}}
+ function capture(name,extra={}){track(name,{...(validProjectId(projectId)?{project_id:projectId}:{}),...extra});}
+ function stage(s){if(state.stages.includes(s))return;persist({...state,stages:[...state.stages,s]});capture("opportunity_stage_"+s,{measurement:"self_reported"});}
+ function barrier(s){if(state.barriers.includes(s))return;persist({...state,barriers:[...state.barriers,s]});capture("opportunity_barrier_"+s);}
+ function finish(){if(state.phases.includes(phase)||DIMENSIONS.some(d=>answers[d]===undefined))return;let score=0;questions[phase].forEach((q,i)=>{const correct=answers[DIMENSIONS[i]]===q[2];if(correct)score++;capture(capabilityEvent(DIMENSIONS[i],phase,correct),{assessment_version:"pilot-v1"});});persist({...state,phases:[...state.phases,phase]});setNotice(score+" of 4 scenario items correct. This is a pilot check-in, not a validated capability score.");setAnswers({});}
+ return <section className="fh-engine-group fh-progress" data-ph-no-autocapture><h3>Turn your plan into progress</h3><p>Report milestones you have actually completed. Progress stays on this device; optional analytics shares only structured activity, not your ambition text.</p><div className="fh-progress-options">{STAGES.map(s=><button key={s} type="button" disabled={state.stages.includes(s)} onClick={()=>stage(s)}>{state.stages.includes(s)?"✓ ":""}{stageLabels[s]}</button>)}</div><h4>What is blocking you?</h4><div className="fh-progress-options">{BARRIERS.map(s=><button key={s} type="button" disabled={state.barriers.includes(s)} onClick={()=>barrier(s)}>{barrierLabels[s]}</button>)}</div><details><summary>Optional AI capability check-in (4 questions)</summary><p>Scenario-based pilot items for AI literacy, fluency, agency and readiness. Not a validated test or proof of improvement.</p><label>Check-in <select value={phase} onChange={e=>{setPhase(e.target.value);setAnswers({});setNotice("");}}><option value="baseline">Before starting</option><option value="followup" disabled={!state.phases.includes("baseline")||!state.stages.includes("tested_with_users")}>After testing your project</option></select></label>{state.phases.includes(phase)?<p>Check-in completed on this device.</p>:<>{questions[phase].map((q,i)=><fieldset key={DIMENSIONS[i]}><legend>{q[0]}</legend>{q[1].map((a,j)=><label key={j} className="fh-progress-answer"><input type="radio" name={"capability-"+DIMENSIONS[i]} checked={answers[DIMENSIONS[i]]===j} onChange={()=>setAnswers(old=>({...old,[DIMENSIONS[i]]:j}))}/>{a}</label>)}</fieldset>)}<button type="button" className="fh-home-button fh-home-secondary" disabled={DIMENSIONS.some(d=>answers[d]===undefined)} onClick={finish}>Submit check-in</button></>}{notice&&<p role="status">{notice}</p>}</details></section>;
+}
