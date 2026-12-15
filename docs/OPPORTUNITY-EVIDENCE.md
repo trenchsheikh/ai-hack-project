@@ -1,0 +1,3 @@
+# Evidence quality gate v6
+
+Evidence reviewed on 2026-12-15 from publisher pages or publisher search index. Records include region, category, claim, action, evidence type, conditions, verification method and advertised deadline when available. Official directory, guidance, programme and live individual listing are distinct. Do not infer current vacancies or awarded funding from programme existence. Expired dated programmes are excluded. Action plans are deterministic and label unsupported steps as research needed. Current source snapshot is not a comprehensive global ingestion system. Direct production POST and browser testing must still be performed using the smoke script; isolated tests are not end-to-end deployment checks.

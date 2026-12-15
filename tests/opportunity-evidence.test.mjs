@@ -1,0 +1,9 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {buildOpportunityMap} from "../src/intelligence/opportunity-engine.js";
+import {evidenceFor} from "../src/intelligence/opportunity-evidence.js";
+const scenarios=[["Start a community pottery workshop in Nairobi","KE","people","ke-culture"],["Create a textile repair cafe in France","FR","funding","fr-ademe"],["Work in polar research in Antarctica","AQ","data","aq-bas-data"],["Build a solar irrigation project in India","IN","funding","in-kusum"]];
+test("reviewed sources are scoped to topic, country, and resource category",async()=>{for(const [goal,region,need,id] of scenarios){const r=await buildOpportunityMap({goal,region,needs:need},async()=>[],"2026-12-15");assert.ok(r.groups[0].evidence.some(x=>x._id==="evidence:"+id),goal);assert.equal(r.steps[0].status,"publisher_evidence");assert.ok(r.steps[0].source.url);}});
+test("expired programme is excluded and no other country receives it",()=>{assert.equal(evidenceFor("Create a textile repair cafe","FR","funding","2027-01-01").length,0);assert.equal(evidenceFor("Create a textile repair cafe","IN","funding","2026-12-15").length,0);});
+test("unknown ambition honestly reports research needed",async()=>{const r=await buildOpportunityMap({goal:"Invent an origami umbrella recycling library in Bhutan",region:"BT",needs:"people,funding,technology"},async()=>[],"2026-12-15");assert.ok(r.steps.every(x=>x.status==="research_needed"));assert.ok(r.groups.every(x=>x.evidence.length===0&&x.items.length===0));});
+test("funding guidance never masquerades as an open award",()=>{const x=evidenceFor("Build a solar irrigation project","IN","funding","2026-12-15")[0];assert.equal(x.availability,"not_confirmed");assert.equal(x.evidenceType,"programme_status_unconfirmed");});
