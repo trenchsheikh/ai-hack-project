@@ -21,7 +21,7 @@ export function opportunityInput(input){
  const ids=typeof input.needs==="string"?input.needs.split(",").map(s=>s.trim()):Array.isArray(input.needs)?input.needs:[];
  const needs=NEEDS.filter(n=>!ids.length||ids.includes(n.id)).map(n=>n.id);
  if(!needs.length)return {error:"Select at least one resource type."};
- const region=["UK","US","GLOBAL"].includes(input.region)?input.region:"";
+ const region=["UK","US","GLOBAL"].includes(input.region)?input.region:/\b(?:London|England|Scotland|Wales|United Kingdom)\b/i.test(goal)&&!/\b(?:Ontario|Canada)\b/i.test(goal)?"UK":"";
  return {goal,terms,needs,region};
 }
 export function externalSources(need,terms){
@@ -55,11 +55,11 @@ export async function buildOpportunityMap(input,search,today){
  const groups=await Promise.all(NEEDS.filter(n=>p.needs.includes(n.id)).map(async n=>{
   const pathways=graph.paths.filter(x=>x.need===n.id);
   const expanded=[...new Set(pathways.flatMap(x=>x.terms))].slice(0,8);
-  const querySets=expanded.length?[p.terms,expanded]:[p.terms];
+  const querySets=expanded.length?[p.terms,...pathways.slice(0,2).map(x=>x.terms.slice(0,5))]:[p.terms];
   const responses=await Promise.allSettled(n.kinds.flatMap(kind=>querySets.map(terms=>search({kind,terms,region:p.region}))));
   const rows=responses.flatMap(r=>r.status==="fulfilled"&&Array.isArray(r.value)?r.value:[]);
   const {items,rejected}=evaluateRows(rows,[...new Set([...p.terms.filter(t=>!expanded.length||t!=="ai"),...expanded])],today);
-  return {id:n.id,title:n.title,description:n.description,items,rejected,pathways,external:externalSources(n.id,expanded.length?expanded.slice(0,3):p.terms),catalogue_status:!n.kinds.length?"external_only":responses.every(r=>r.status==="fulfilled")?"available":responses.some(r=>r.status==="fulfilled")?"partial":"unavailable"};
+  return {id:n.id,title:n.title,description:n.description,items,rejected,pathways,external:[...new Map((pathways.length?pathways.slice(0,2).flatMap(x=>externalSources(n.id,x.terms.slice(0,1))):externalSources(n.id,p.terms)).map(x=>[x.url,x])).values()],catalogue_status:!n.kinds.length?"external_only":responses.every(r=>r.status==="fulfilled")?"available":responses.some(r=>r.status==="fulfilled")?"partial":"unavailable"};
  }));
- return {goal:p.goal,groups,graph:{domains:graph.domains,source:"editorial_snapshot",version:2,sources:graph.sources},method:"Editorial graph expansion plus lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
+ return {goal:p.goal,groups,graph:{domains:graph.domains,source:"editorial_snapshot",version:3,sources:graph.sources},method:"Editorial graph expansion plus lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
 }

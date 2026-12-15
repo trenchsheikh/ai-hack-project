@@ -1,3 +1,3 @@
-# Opportunity knowledge graph v2
+# Opportunity knowledge graph v3
 
-149 nodes, 138 edges, 27 editorial domains, 7 source directory nodes. Resource needs are hypotheses and next actions, not verified offers. Sources are region-filtered directories, not evidence of individual eligibility. Unknown domains fall back to lexical discovery. The application currently reads a snapshot exported from Atlas; live runtime connectivity and comprehensive source ingestion are separate future work. No paid model calls.
+171 nodes and 212 typed edges, 28 ambition domains, 26 source-directory nodes. The application uses a versioned Atlas export; no live MongoDB application connection yet. Direct sources are tied to selected resource needs, filtered by geography and labelled directories, not confirmed individual offers. Unmatched ambitions fall back to existing catalogue retrieval. Source links reviewed against publisher pages or search index; eligibility, availability and licences must be checked at source. No model calls or paid infrastructure. Full app and deployment tests still required.
