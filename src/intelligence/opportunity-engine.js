@@ -11,13 +11,16 @@ export function opportunityInput(input){
  if(!input||typeof input!=="object"||Array.isArray(input))return {error:"Enter an ambition."};
  const goal=text(input.goal,300);
  if(goal.length<8)return {error:"Describe your ambition in at least eight characters."};
- const terms=queryTerms(goal).filter(t=>!ignored.has(t)).slice(0,8);
+ const unicode=goal.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)||[];
+ const terms=[...new Set([...queryTerms(goal),...unicode.filter(t=>/[^\x00-\x7F]/.test(t))])].filter(t=>!ignored.has(t)).slice(0,8);
  if(!terms.length)return {error:"Add a topic or a concrete problem to your ambition."};
  const ids=typeof input.needs==="string"?input.needs.split(",").map(s=>s.trim()):Array.isArray(input.needs)?input.needs:[];
  const needs=NEEDS.filter(n=>!ids.length||ids.includes(n.id)).map(n=>n.id);
  if(!needs.length)return {error:"Select at least one resource type."};
  const inferred=market(goal);
- const region=normalizeRegion(input.region)||inferRegion(goal)||(["UK","US"].includes(inferred)?inferred:"");
+ const explicit=normalizeRegion(input.region);
+ if(input.region&&!explicit)return {error:"Choose a supported ISO country or territory code."};
+ const region=explicit||inferRegion(goal)||(["UK","US"].includes(inferred)?inferred:"");
  return {goal,terms,needs,region};
 }
 export function externalSources(need,terms,region=""){
@@ -38,7 +41,7 @@ export function evaluateRows(rows,terms,today=new Date().toISOString().slice(0,1
  for(const x of Array.isArray(rows)?rows:[]){
   const a=x.attributes||{},url=safeLink(x.source_url),title=text(x.title,180),deadline=dateOnly(x.deadline),eventDate=dateOnly(x.ends_on)||dateOnly(x.starts_on);
   const hay=[title,x.summary,x.description,a.category,a.organiser,a.employer,a.agency,JSON.stringify(a.topics||[]),JSON.stringify(a.skills||[])].filter(Boolean).join(" ").toLowerCase();
-  const normal=v=>" "+String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+" ";
+  const normal=v=>" "+String(v||"").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu," ").trim()+" ";
   const normalized=normal(hay),matches=terms.filter(t=>normalized.includes(normal(t)));
   if(!url||!title||!matches.length||(deadline&&deadline<today)||(x.kind==="event"&&eventDate&&eventDate<today)||a.registration_status==="closed"||["closed","expired","cancelled","canceled"].includes(String(x.status||a.status||"").toLowerCase())||seen.has(url)){rejected++;continue;}
   seen.add(url);
