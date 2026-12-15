@@ -51,7 +51,7 @@ export function evaluateRows(rows,terms,today=new Date().toISOString().slice(0,1
 }
 export async function buildOpportunityMap(input,search,today){
  const p=opportunityInput(input);if(p.error)return p;
- const graph=planOpportunity(p.goal,p.needs);
+ const graph=planOpportunity(p.goal,p.needs,p.region);
  const groups=await Promise.all(NEEDS.filter(n=>p.needs.includes(n.id)).map(async n=>{
   const pathways=graph.paths.filter(x=>x.need===n.id);
   const expanded=[...new Set(pathways.flatMap(x=>x.terms))].slice(0,8);
@@ -61,5 +61,5 @@ export async function buildOpportunityMap(input,search,today){
   const {items,rejected}=evaluateRows(rows,[...new Set([...p.terms.filter(t=>!expanded.length||t!=="ai"),...expanded])],today);
   return {id:n.id,title:n.title,description:n.description,items,rejected,pathways,external:externalSources(n.id,expanded.length?expanded.slice(0,3):p.terms),catalogue_status:!n.kinds.length?"external_only":responses.every(r=>r.status==="fulfilled")?"available":responses.some(r=>r.status==="fulfilled")?"partial":"unavailable"};
  }));
- return {goal:p.goal,groups,graph:{domains:graph.domains,source:"editorial_snapshot",version:1},method:"Editorial graph expansion plus lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
+ return {goal:p.goal,groups,graph:{domains:graph.domains,source:"editorial_snapshot",version:2,sources:graph.sources},method:"Editorial graph expansion plus lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
 }
