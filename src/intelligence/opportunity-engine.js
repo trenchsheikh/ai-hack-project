@@ -1,5 +1,6 @@
 import {safeLink,dateOnly} from "./catalogue.js";
 import {queryTerms} from "../mcp/retrieval.js";
+import {planOpportunity} from "./opportunity-graph.js";
 
 export const NEEDS=[
  {id:"people",title:"People & networks",description:"Find collaborators, researchers and communities.",kinds:[]},
@@ -50,11 +51,15 @@ export function evaluateRows(rows,terms,today=new Date().toISOString().slice(0,1
 }
 export async function buildOpportunityMap(input,search,today){
  const p=opportunityInput(input);if(p.error)return p;
+ const graph=planOpportunity(p.goal,p.needs);
  const groups=await Promise.all(NEEDS.filter(n=>p.needs.includes(n.id)).map(async n=>{
-  const responses=await Promise.allSettled(n.kinds.map(kind=>search({kind,terms:p.terms,region:p.region})));
+  const pathways=graph.paths.filter(x=>x.need===n.id);
+  const expanded=[...new Set(pathways.flatMap(x=>x.terms))].slice(0,8);
+  const querySets=expanded.length?[p.terms,expanded]:[p.terms];
+  const responses=await Promise.allSettled(n.kinds.flatMap(kind=>querySets.map(terms=>search({kind,terms,region:p.region}))));
   const rows=responses.flatMap(r=>r.status==="fulfilled"&&Array.isArray(r.value)?r.value:[]);
-  const {items,rejected}=evaluateRows(rows,p.terms,today);
-  return {id:n.id,title:n.title,description:n.description,items,rejected,external:externalSources(n.id,p.terms),catalogue_status:!n.kinds.length?"external_only":responses.every(r=>r.status==="fulfilled")?"available":responses.some(r=>r.status==="fulfilled")?"partial":"unavailable"};
+  const {items,rejected}=evaluateRows(rows,[...new Set([...p.terms.filter(t=>!expanded.length||t!=="ai"),...expanded])],today);
+  return {id:n.id,title:n.title,description:n.description,items,rejected,pathways,external:externalSources(n.id,expanded.length?expanded.slice(0,3):p.terms),catalogue_status:!n.kinds.length?"external_only":responses.every(r=>r.status==="fulfilled")?"available":responses.some(r=>r.status==="fulfilled")?"partial":"unavailable"};
  }));
- return {goal:p.goal,groups,method:"Lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
+ return {goal:p.goal,groups,graph:{domains:graph.domains,source:"editorial_snapshot",version:1},method:"Editorial graph expansion plus lexical catalogue retrieval with coded source, date, relevance and duplicate checks. External searches are links, not verified people or confirmed offers.",note:"Check eligibility, availability and costs at the original source. No outreach, application or booking is made automatically."};
 }
