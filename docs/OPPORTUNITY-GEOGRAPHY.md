@@ -1,0 +1,3 @@
+# Global geographic discovery v4
+
+249 ISO 3166-1 country and territory options, 22 additional source directory nodes, 2290 new geographic edges. Most are explicit discovery and eligibility-check rules, not verified individual offers. Country-specific directories were selected from official publishers. Regional and global sources have separate coverage. The catalogue remains incomplete outside its original markets; local search links are clearly labelled and do not imply availability. No paid LLM. A versioned snapshot is used by the app; live MongoDB runtime connection and automatic ingestion are not yet configured. Multilingual UI and deep country-by-country data are still future work.
