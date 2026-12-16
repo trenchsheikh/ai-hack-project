@@ -74,3 +74,7 @@ export async function getEventDetails(id){return (await publicCatalogueRequest(q
 export async function getEventDetailsBatch(ids){if(!ids.length)return new Map();const rows=await publicCatalogueRequest(query("event_details",{item_id:"in.("+ids.slice(0,50).join(",")+")",select:"item_id,details,reviewed_at",limit:"50"}));return new Map(rows.map(x=>[x.item_id,x]));}
 
 export async function internalAnalyticsSnapshot(){return request("rpc/fhilo_analytics_snapshot",{privileged:true,method:"POST",data:{}});}
+
+export function saveReadinessRequest(data) {
+ return request("readiness_requests", { privileged:true, method:"POST", data, prefer:"return=minimal" });
+}

@@ -29,7 +29,9 @@ export default function FhiloLanding(){
   <Navbar2/>
   <main>
    <section className="fl-wrap fl-intro">
-    <div className="fl-intro-copy"><h1>Connecting human potential to the future of <span className="fl-hero-ai">AI</span>.</h1></div>
+    <div className="fl-intro-copy"><h1>Connecting human potential to the future of <span className="fl-hero-ai">AI</span>.</h1>
+     <div style={{marginTop:24}}><Action href="/book">Book an AI Readiness call <ChevronRight size={18} aria-hidden="true"/></Action></div>
+    </div>
     <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={17} aria-hidden="true"/></a>)}</div>
    </section>
    <section className="fl-literacy" id="ai-literacy-fluency" aria-labelledby="fl-literacy-heading">
