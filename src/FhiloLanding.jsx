@@ -12,7 +12,7 @@ const links=[
  ["Find opportunities","Join the network shaping emerging technology.","/join"],
  ["Evaluate AI","Explore human feedback and product evaluation.","/research"],
  ["Build with people","Design real-world challenges and research.","/partner"],
- ["Book an AI Readiness call","AI readiness — build confidence with AI through personalised 1:1 guidance.","/book"]
+ ["Book an AI Readiness call","Build confidence with AI through personalised 1:1 guidance.","/book"]
 ];
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 // Logo images retain their proportions; readable text survives a blocked asset.
