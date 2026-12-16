@@ -12,7 +12,7 @@ const links=[
  ["Find opportunities","Join the network shaping emerging technology.","/join"],
  ["Evaluate AI","Explore human feedback and product evaluation.","/research"],
  ["Build with people","Design real-world challenges and research.","/partner"],
- ["Partner with us","Register your organisation's interest.","/partner"]
+ ["Book an AI Readiness call","AI readiness — build confidence with AI through personalised 1:1 guidance.","/book"]
 ];
 function Action({href,children,outline=false}){return <a className={"fl-action"+(outline?" fl-outline":"")} href={href}>{children}</a>}
 // Logo images retain their proportions; readable text survives a blocked asset.
@@ -30,7 +30,6 @@ export default function FhiloLanding(){
   <main>
    <section className="fl-wrap fl-intro">
     <div className="fl-intro-copy"><h1>Connecting human potential to the future of <span className="fl-hero-ai">AI</span>.</h1>
-     <div style={{marginTop:24}}><Action href="/book">Book an AI Readiness call <ChevronRight size={18} aria-hidden="true"/></Action></div>
     </div>
     <div className="fl-intro-links">{links.map(([title,desc,href])=><a href={href} key={title}><div><h2>{title}</h2><p>{desc}</p></div><ChevronRight size={17} aria-hidden="true"/></a>)}</div>
    </section>
