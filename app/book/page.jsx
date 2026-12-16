@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { paidEvent } from "../../src/lib/readiness";
-import Request from "./Request";
 import styles from "./page.module.css";
 
 // Read the configured paid event at request time; never cache the fallback at build time.
@@ -29,7 +28,11 @@ export default function Book() {
      <h2>Choose a time</h2>
      <p>Choose an available time in your time zone, then pay £20 securely through Stripe on Cal.com to confirm your session.</p>
      <a href={event}>Choose a time &amp; book <ArrowUpRight size={18}/></a>
-    </> : <Request/>}
+    </> : <>
+     <h2>Online booking coming soon</h2>
+     <p>The booking calendar is not available yet. No payment is required until you can select a time and confirm your session.</p>
+     <a href="/">Back to Fhilo <ArrowLeft size={18}/></a>
+    </>}
    </section>
   </div>
  </main>;
