@@ -9,6 +9,8 @@ import {
 } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { category, steps, valid, rank } from "./discovery-profile.js";
+import AgentWallet from "./AgentWallet";
+import SandboxAccess from "./SandboxAccess";
 import ProfileQuestions from "./ProfileQuestions";
 import "./questions.css";
 
@@ -183,6 +185,10 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
     setProfile(null);
     show("");
   }
+  const getWalletToken=async()=>{
+    const {data}=await getClient(url,apiKey).auth.getSession();
+    return id && data.session?.user?.id===id ? data.session.access_token : null;
+  };
   const close = () => show("");
   const edit = () => show("questions");
   return (
@@ -195,6 +201,7 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
         toggle,
         edit,
         login: () => show("welcome"),
+        wallet: () => show("wallet"),
         logout,
       }}
     >
@@ -205,7 +212,10 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
           <button onClick={() => note("")}>Dismiss</button>
         </div>
       )}
-      {panel && (
+      {panel==="wallet" && id && <AgentWallet key={id} getToken={getWalletToken} close={close}>
+        <SandboxAccess getToken={getWalletToken}/>
+      </AgentWallet>}
+      {panel && panel!=="wallet" && (
         <Modal close={close}>
           {panel === "questions" ? (
             <ProfileQuestions
@@ -242,3 +252,4 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
     </Account.Provider>
   );
 }
+

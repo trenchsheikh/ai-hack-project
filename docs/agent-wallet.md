@@ -22,3 +22,13 @@ Use a fresh UUID for each new action. Reuse it for retries. A duplicate returns 
 On a restricted deployment set FIRECRAWL_API_KEY, FHILO_X402_PAY_TO (your public Base Sepolia recipient) and FHILO_X402_TESTNET=true. Follow scripts/smoke-agent-x402.mjs to inspect the quote, then optionally sign locally with a dedicated funded test account. The tool uses an external signer and does not draw from promotional credits. Settlement precedes execution. A provider failure may consume 0.005 test USDC. Check receipts before any retry.
 
 Keep both execution flags off on public deployments pending provider spend caps, abuse controls and per-user spending policies. Test tokens have no monetary value while Firecrawl calls can cost real money. Never set a private key on the server.
+
+## Signed-in testing
+
+Sign in at https://sophia.fhilo.io/demo and open the account menu → Agent wallet. My credits shows the separate promotional balance. Sandbox starts at $1 in nonredeemable test units and persists across clients. Run check records a simulated $0.005 charge. Test failure costs zero. Retry last reuses the UUID. Each account is limited to 200 successful and 200 failed simulations.
+
+Under Connect a test agent, create one 24-hour sandbox key and copy the authorization header into a trusted MCP client’s private header settings. Use the Streamable HTTP URL https://www.fhilo.io/api/mcp/wallet. The key only grants access to wallet_sandbox. It cannot read promotional balances, pay for services, or manage other keys. Revoke it from the same panel. Never paste the header into a prompt or put it in a URL.
+
+With the copied header stored locally in FHILO_SANDBOX_KEY, run `node scripts/smoke-wallet-connection.mjs` to check the balance. Add `--simulate` to run and repeat one test. Clients without custom headers can still use the public wallet_demo. OAuth for third-party MCP clients is not implemented.
+
+Run `node scripts/test-wallet-sandbox.mjs` with PGlite in a temporary checkout to verify permissions, quotas and key lifecycle. See scripts/test-x402-local.mjs for an offline SDK signature check with simulated settlement.

@@ -48,12 +48,14 @@ assert.deepEqual(tools.map((t) => t.name).sort(), [
   "verify_opportunity",
   "wallet_demo",
   "wallet_quote",
+  "wallet_sandbox",
   "wallet_status",
 ]);
 const call = (name, args = {}) => rpc("tools/call", { name, arguments: args });
 const quote = (await call("wallet_quote")).structuredContent;
 assert.equal(quote.price_micros, 5000);
 assert.equal((await call("wallet_status")).isError, true);
+assert.equal((await call("wallet_sandbox",{scenario:"status"})).isError,true);
 for (const scenario of ["success", "retry", "failure"]) {
   const r = (await call("wallet_demo", { scenario })).structuredContent;
   assert.equal(r.provider_calls, 1);

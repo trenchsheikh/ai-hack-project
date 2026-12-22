@@ -1,0 +1,6 @@
+.box{border-top:1px solid #e0e5ec;padding:15px 0 4px;font-size:13px;color:#1c2a41;line-height:1.55}
+.box summary{cursor:pointer;font-weight:600}
+.box p{margin:10px 0;color:#485568}
+.box code{display:block;overflow-wrap:anywhere;background:#f2f5fa;border-radius:6px;padding:9px;font-size:12px}
+.box button{border:1px solid #ccd4e4;border-radius:8px;padding:8px 12px;margin:8px 6px 0 0;cursor:pointer;font-weight:500;background:white;color:#244dcc}
+.box button:disabled{opacity:.6;cursor:wait}

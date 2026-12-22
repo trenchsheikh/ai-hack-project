@@ -1,0 +1,49 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(430px, calc(100vw - 32px));
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 22px;
+  border: 1px solid #e5e8ee;
+  border-radius: 18px;
+  background: white;
+  color: #17191d;
+  font: 14px/1.5 Inter, Arial, sans-serif;
+  box-shadow: 0 20px 70px #16213a20;
+  font-variant-numeric: tabular-nums;
+}
+.dialog::backdrop { background: #10182852; backdrop-filter: blur(3px); }
+.top, .history li, .lab a, .top button { display:flex; align-items:center; gap:10px; }
+.top h2, .top h3 { margin:0; font-weight:600; letter-spacing:-.025em; }
+.top h2 { font-size:18px; }
+.top h3 { font-size:14px; }
+.top button {
+  margin-left:auto; width:34px; height:34px; border:none;
+  border-radius:8px; justify-content:center; background:transparent; color:#525969; cursor:pointer;
+}
+.top button:hover { background:#f3f5f9; }
+.top button:disabled { opacity:.5; cursor:wait; }
+.balance {
+  display:grid; gap:6px; padding:20px; margin:18px 0;
+  background:linear-gradient(120deg,#edf2ff,#f7f9ff);
+  color:#495977; border:1px solid #e1e8fc; border-radius:12px; font-size:13px;
+}
+.balance strong { color:#1749e6; font-size:clamp(24px,7vw,36px); font-weight:500; letter-spacing:-.05em; }
+.history { max-height:210px; margin:0; padding:0; list-style:none; overflow:auto; }
+.history li { justify-content:space-between; padding:12px 0; border-bottom:1px solid #eee; }
+.history b { display:block; font-weight:500; overflow-wrap:anywhere; }
+.history small, .dialog p { color:#636c7a; font-size:13px; }
+.dialog p { margin:8px 0 14px; }
+.dialog p[role=alert] { color:#9c301e; }
+.lab { margin-top:18px; padding-top:10px; border-top:1px solid #e5e8ee; }
+.lab a { display:inline-flex; gap:4px; color:#1749e6; text-decoration:none; font-weight:500; }
+.lab a:hover { text-decoration:underline; }
+.tabs, .actions {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;}
+.tabs {background:#f2f4f8;padding:4px;border-radius:10px;}
+.tabs button,.actions button {flex:1;cursor:pointer;font:500 13px Inter,Arial,sans-serif;padding:10px 8px;white-space:nowrap;background:transparent;color:#535c6b;border:none;border-radius:7px;}
+.tabs button[aria-pressed=true] {color:#18223a;background:white;box-shadow:0 1px 5px #10182814;}
+.actions button {border:1px solid #d9dfec;color:#1749e6;}
+.actions button:first-child {background:#1749e6;border-color:#1749e6;color:white;}
+.actions button:disabled {opacity:.5;cursor:default;}
+.actions button:enabled:hover {filter:brightness(.9);}
