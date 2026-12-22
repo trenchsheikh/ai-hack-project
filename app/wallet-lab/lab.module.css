@@ -1,0 +1,26 @@
+.lab{min-height:100vh;padding:0 max(5vw,calc((100vw - 980px)/2)) 64px}
+.lab header,.lab footer,.receipt dl div{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lab header{padding:22px 0;border-bottom:1px solid var(--fl-line);margin-bottom:clamp(36px,6vw,74px);font-size:13px;color:var(--fl-muted)}
+.lab header a{font-size:26px;font-weight:700;letter-spacing:-.065em;color:var(--fl-ink)}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.lab section,.lab footer{border:1px solid var(--fl-line);border-radius:8px;padding:clamp(18px,3vw,30px);min-width:0}
+.lab h2{font-size:18px;font-weight:500;letter-spacing:-.03em;margin:0 0 16px}
+.lab label{display:flex;gap:12px;align-items:baseline;padding:12px 0;cursor:pointer;color:var(--fl-muted);font-size:13px}
+.lab input{accent-color:var(--fl-blue);margin:0}
+.lab b{display:block;color:var(--fl-ink);font-size:14px;font-weight:500;margin-bottom:3px}
+.lab button{font-family:inherit;cursor:pointer;min-height:42px}
+.lab button:disabled{opacity:.6;cursor:progress}
+.grid button{margin-top:14px;width:100%}
+.receipt{background:#f6f8ff;font-variant-numeric:tabular-nums}
+.receipt strong{font-size:46px;color:var(--fl-blue);font-weight:500;letter-spacing:-.055em}
+.receipt dl div{padding:10px 0;border-bottom:1px solid #dde3f4}
+.receipt dd{margin:0;font-weight:500}
+.receipt p,.lab code{font-size:13px;color:#535967;overflow-wrap:anywhere}
+.receipt p[role=alert]{color:#9f2323}
+.receipt summary{cursor:pointer;color:var(--fl-blue)}
+.receipt details div{margin-top:10px;overflow-wrap:anywhere}
+.receipt details b:first-letter{text-transform:uppercase}
+.lab footer{margin-top:24px;flex-wrap:wrap}
+.lab footer div{min-width:0}
+.lab code{user-select:all}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.lab header{font-size:12px}}
