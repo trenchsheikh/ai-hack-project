@@ -12,6 +12,7 @@ import { category, steps, valid, rank } from "./discovery-profile.js";
 import SignInScreen from "./SignInScreen";
 import { lazy, Suspense } from "react";
 const Workspace = lazy(() => import("./Demo"));
+import ApplicationAssistant from "./ApplicationAssistant";
 import AgentWallet from "./AgentWallet";
 import SandboxAccess from "./SandboxAccess";
 import ProfileQuestions from "./ProfileQuestions";
@@ -82,6 +83,7 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     [message, note] = useState(""),
     [busy, wait] = useState(false);
   const [checking, check] = useState(true);
+  const [application,setApplication]=useState(null);
   const user = workspace?.user;
   const id = user?.id;
   useEffect(() => {
@@ -96,6 +98,9 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
       previous;
     const params = new URLSearchParams(location.search);
     const code = params.get("code");
+    const target = params.get("apply") || (code && sessionStorage.getItem("fhilo-entry"));
+    if (target && /^[a-f0-9-]{36}$/i.test(target)) setApplication(target);
+    if(code)sessionStorage.removeItem("fhilo-entry");
     if (code || params.has("error")) {
       history.replaceState(history.state, "", "/demo");
       if (!code) note("Sign-in cancelled. You can try again.");
@@ -203,6 +208,8 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     };
   }, [id, url, apiKey]);
   async function login() {
+    if(application)sessionStorage.setItem("fhilo-entry",application);
+    else sessionStorage.removeItem("fhilo-entry");
     wait(true);
     try {
       const { error } = await getClient(url, apiKey).auth.signInWithOAuth({
@@ -293,6 +300,12 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
           <button onClick={() => note("")}>Dismiss</button>
         </div>
       )}
+      {id && profile && !panel && application && <ApplicationAssistant key={id+application} id={application} profile={profile} getToken={getWalletToken} close={()=>{
+        setApplication(null);
+        const u=new URL(location.href);
+        u.searchParams.delete("apply");
+        history.replaceState(history.state,"",u.pathname+u.search);
+      }}/>}
       {panel === "wallet" && id && (
         <AgentWallet key={id} getToken={getWalletToken} close={close}>
           <SandboxAccess getToken={getWalletToken} />
@@ -312,3 +325,4 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     </Account.Provider>
   );
 }
+

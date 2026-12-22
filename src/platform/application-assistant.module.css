@@ -1,0 +1,125 @@
+.panel {
+  width: min(590px, calc(100vw - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+  border: 1px solid #e1e4eb;
+  border-radius: 20px;
+  background: white;
+  color: #15213a;
+  padding: clamp(18px, 4vw, 32px);
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  box-shadow: 0 16px 80px #15213a24;
+  overflow-wrap: anywhere;
+}
+.panel::backdrop {
+  background: #0b183669;
+  backdrop-filter: blur(4px);
+}
+.panel h2 {
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 14px 0 4px;
+}
+.panel h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.panel p,
+.panel label span {
+  font-size: 13px;
+  color: #59657b;
+  font-weight: 400;
+  margin: 6px 0 12px;
+  display: block;
+}
+.panel p[role="alert"] {
+  color: #a02b26;
+}
+.panel a,
+.top b {
+  color: #204ccc;
+}
+.panel a,
+.panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.panel button {
+  padding: 8px 12px;
+  border: 1px solid #dbe1ec;
+  background: white;
+  color: #2149ae;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.panel .primary {
+  background: #174deb;
+  color: white;
+  width: 100%;
+  min-height: 46px;
+  font-size: 14px;
+}
+.panel textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #cdd6e6;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #172542;
+  background: #fff;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 7px 0;
+}
+.top,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row,
+.panel label,
+.panel details {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 500;
+}
+.row {
+  display: flex;
+}
+.panel summary {
+  cursor: pointer;
+}
+.note {
+  background: #f2f6fd;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.note p:last-child {
+  margin-bottom: 0;
+}
+.answer {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e3e8f0;
+}

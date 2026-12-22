@@ -78,3 +78,5 @@ export async function internalAnalyticsSnapshot(){return request("rpc/fhilo_anal
 export function saveReadinessRequest(data) {
  return request("readiness_requests", { privileged:true, method:"POST", data, prefer:"return=minimal" });
 }
+
+export const reserveSophiaRun=p_user=>request("rpc/reserve_sophia_run",{method:"POST",privileged:true,data:{p_user}});

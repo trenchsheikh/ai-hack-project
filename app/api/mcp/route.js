@@ -1,1 +1,1 @@
-import {handle,methodNotAllowed} from "../../../src/mcp/transport";export const runtime="nodejs";export const dynamic="force-dynamic";export const GET=methodNotAllowed;export const DELETE=methodNotAllowed;export async function POST(req){return handle(req,false);}
+import {handle,methodNotAllowed} from "../../../src/mcp/transport";export const maxDuration=90;export const runtime="nodejs";export const dynamic="force-dynamic";export const GET=methodNotAllowed;export const DELETE=methodNotAllowed;export async function POST(req){return handle(req,false);}
