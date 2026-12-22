@@ -1,0 +1,192 @@
+.fq-dialog {
+  width: min(580px, calc(100vw - 28px));
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(22px, 5vw, 44px);
+  border: 1px solid #e2e6ef;
+  border-radius: 24px;
+  background: white;
+  color: #101421;
+  box-shadow: 0 25px 90px #091d4924;
+  font:
+    500 15px/1.5 Inter,
+    sans-serif;
+  overscroll-behavior: contain;
+}
+.fq-dialog::backdrop {
+  background: #111e394d;
+  backdrop-filter: blur(5px);
+}
+body:has(.fq-dialog[open]) {
+  overflow: hidden;
+}
+.fq-dialog :is(header, footer),
+.fq-switch,
+.fq-dialog button,
+.fq-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fq-dialog header span {
+  font:
+    800 30px/1 Inter,
+    sans-serif;
+  letter-spacing: -0.09em;
+  margin-right: auto;
+}
+.fq-dialog small {
+  color: #606c82;
+  font-size: 12px;
+}
+.fq-dialog progress {
+  width: 100%;
+  height: 4px;
+  border: none;
+  accent-color: #0645f5;
+  margin: 20px 0 0;
+  display: block;
+}
+.fq-dialog progress::-webkit-progress-bar {
+  background: #edf1fc;
+}
+.fq-dialog progress::-webkit-progress-value {
+  background: #0645f5;
+}
+.fq-dialog h2 {
+  font:
+    650 clamp(25px, 4vw, 34px)/1.15 Inter,
+    sans-serif;
+  letter-spacing: -0.05em;
+  margin: 36px 0 10px;
+  color: #101421;
+  outline: none;
+}
+.fq-dialog p {
+  margin: 0 0 24px;
+  color: #586379;
+}
+.fq-dialog [role="alert"] {
+  color: #ad2434;
+  margin: 12px 0;
+}
+.fq-dialog :is(input, textarea) {
+  width: 100%;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 2px solid #ccd6ec;
+  font:
+    500 19px/1.4 Inter,
+    sans-serif;
+  background: white;
+  color: #101421;
+  resize: vertical;
+}
+.fq-dialog :is(input, textarea):focus {
+  outline: none;
+  border-color: #0645f5;
+}
+.fq-dialog button,
+.fq-switch button,
+.fh-top-actions .fq-login,
+.fq-toast button {
+  border: 0;
+  background: transparent;
+  font:
+    600 14px/1.3 Inter,
+    sans-serif;
+  cursor: pointer;
+  color: #384460;
+  border-radius: 12px;
+  padding: 10px 12px;
+  justify-content: center;
+}
+.fq-dialog button:hover,
+.fq-switch button:hover {
+  background: #f3f6ff;
+  color: #0645f5;
+}
+.fq-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.fq-options button,
+.fq-switch button:first-child {
+  border: 1px solid #dbe1ed;
+  padding: 12px 15px;
+}
+.fq-dialog button[aria-pressed="true"],
+.fq-switch button[aria-pressed="true"] {
+  color: #0645f5;
+  background: #eff4ff;
+  border-color: #0645f5;
+}
+.fq-dialog footer {
+  margin: 32px 0 14px;
+}
+.fq-dialog .fq-primary,
+.fh-top-actions .fq-login {
+  margin-left: auto;
+  background: #0645f5;
+  color: white;
+  padding: 14px 20px;
+}
+.fq-dialog .fq-primary:hover,
+.fh-top-actions .fq-login:hover {
+  background: #0336ca;
+  color: white;
+}
+.fq-dialog button:disabled,
+.fq-switch button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.fq-welcome > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.fh-top-actions .fq-login {
+  padding: 10px 13px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.fq-switch {
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.fq-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 12px;
+  border: 1px solid #dbe1ed;
+  border-radius: 15px;
+  z-index: 100;
+  box-shadow: 0 8px 28px #091d4917;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fq-dialog section {
+    animation: fq-enter 0.2s ease-out;
+  }
+  @keyframes fq-enter {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .fh-top-actions:has(.fq-login) > .fh-top-menu-wrap:first-of-type {
+    display: none;
+  }
+  .fq-dialog h2 {
+    margin-top: 24px;
+  }
+  .fq-options button {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
