@@ -12,6 +12,7 @@ import { category, steps, valid, rank } from "./discovery-profile.js";
 import SignInScreen from "./SignInScreen";
 import { lazy, Suspense } from "react";
 const Workspace = lazy(() => import("./Demo"));
+import SophiaConsent from "./SophiaConsent";
 import ApplicationAssistant from "./ApplicationAssistant";
 import AgentWallet from "./AgentWallet";
 import SandboxAccess from "./SandboxAccess";
@@ -83,6 +84,7 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     [message, note] = useState(""),
     [busy, wait] = useState(false);
   const [checking, check] = useState(true);
+  const [oauth,setOAuth]=useState("");
   const [application,setApplication]=useState(null);
   const user = workspace?.user;
   const id = user?.id;
@@ -98,6 +100,9 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
       previous;
     const params = new URLSearchParams(location.search);
     const code = params.get("code");
+    const mode=params.has("connect")?"connect":params.has("access")?"access":code?sessionStorage.getItem("fhilo-oauth"):"";
+    if (["connect","access"].includes(mode)) setOAuth(mode);
+    if (!code) sessionStorage.removeItem("fhilo-oauth");
     const target = params.get("apply") || (code && sessionStorage.getItem("fhilo-entry"));
     if (target && /^[a-f0-9-]{36}$/i.test(target)) setApplication(target);
     if(code)sessionStorage.removeItem("fhilo-entry");
@@ -208,6 +213,8 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     };
   }, [id, url, apiKey]);
   async function login() {
+    if(oauth)sessionStorage.setItem("fhilo-oauth",oauth);
+    else sessionStorage.removeItem("fhilo-oauth");
     if(application)sessionStorage.setItem("fhilo-entry",application);
     else sessionStorage.removeItem("fhilo-entry");
     wait(true);
@@ -273,6 +280,7 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
         configured={Boolean(url && apiKey)}
       />
     );
+  if(oauth)return <SophiaConsent key={id} mode={oauth} account={user.email||user.name||"your signed-in Fhilo account"} getToken={getWalletToken}/>;
   return (
     <Account.Provider
       value={{
@@ -325,4 +333,5 @@ export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
     </Account.Provider>
   );
 }
+
 

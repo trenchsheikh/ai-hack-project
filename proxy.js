@@ -16,7 +16,13 @@ export default async function proxy(req,event){
  const configured=Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY&&process.env.CLERK_SECRET_KEY);
  const result=configured?await middleware(req,event):NextResponse.next();
  const res=result||NextResponse.next();
+ if(route.kind==="portal"&&req.nextUrl.pathname==="/demo"){
+  res.headers.set("Content-Security-Policy","frame-ancestors 'none'");
+  res.headers.set("X-Frame-Options","DENY");
+  res.headers.set("Referrer-Policy","no-referrer");
+ }
  if(route.kind==="portal")for(const [key,value] of Object.entries(privateHeaders))res.headers.set(key,value);
  return res;
 }
 export const config={matcher:["/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|woff2?|ico|txt|xml)).*)","/(api)(.*)","/robots.txt","/sitemap.xml","/llms.txt","/llms-full.txt","/rss.xml"]};
+

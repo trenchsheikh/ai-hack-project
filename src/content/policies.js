@@ -25,7 +25,7 @@ export const policies={
     ],
     [
       "Connected tools and external sites",
-      "When you use Fhilo through an AI assistant or the Model Context Protocol (MCP), we process the request and filters your client sends to return results. Tool logs may include the tool name, broad topic, filters, timings and result counts. If you request application coaching, OpenAI processes public event information. For a private draft, we also send the background and questions you approve. We request no response storage, though provider safety logs may apply. We record daily usage counts to limit abuse. We do not send drafts to organisers. A wallet test may also process a public wallet address, transaction reference and credit usage. Public blockchain records can be permanent. The assistant, wallet, event organiser or other external service has its own privacy practices."
+      "When you use Fhilo through an AI assistant or the Model Context Protocol (MCP), we process the request and filters your client sends to return results. Tool logs may include the tool name, broad topic, filters, timings and result counts. When you link an assistant to Sophia, it can access selected profile preferences, saved tasks and self-reported skills. Saved tasks include the objective and result, which may include draft text. Ask the assistant to delete individual records. Disconnecting in Sophia stops future access but leaves saved records in your account. If you opt into AI advice, OpenAI processes the objective, approved context and relevant public information. If you request application coaching, OpenAI processes public event information. For a private draft, we also send the background and questions you approve. We request no response storage, though provider safety logs may apply. We record daily usage counts to limit abuse. We do not send drafts to organisers. A wallet test may also process a public wallet address, transaction reference and credit usage. Public blockchain records can be permanent. The assistant, wallet, event organiser or other external service has its own privacy practices."
     ],
     [
       "Security, analytics and browser storage",
@@ -190,3 +190,4 @@ export const policies={
     ]
   }
 };
+

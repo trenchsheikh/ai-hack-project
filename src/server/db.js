@@ -80,3 +80,8 @@ export function saveReadinessRequest(data) {
 }
 
 export const reserveSophiaRun=p_user=>request("rpc/reserve_sophia_run",{method:"POST",privileged:true,data:{p_user}});
+
+export const sophiaMemberRpc = (p_user, p_action, p_value) =>
+  request("rpc/sophia_member_action", {
+    privileged: true, method: "POST", data: { p_user, p_action, p_value },
+  });
