@@ -1,4 +1,5 @@
 "use client";
+import SavedTasks from "./SavedTasks";
 import {useEffect,useState} from "react";
 
 export default function SophiaConsent({mode,account,getToken}){
@@ -39,6 +40,7 @@ export default function SophiaConsent({mode,account,getToken}){
       <strong style={{color:"#2453d5"}}>fhilo · Sophia</strong>
       <h1 style={{fontSize:26,lineHeight:1.2,margin:"17px 0"}}>{manage?"Manage assistant access":request?"Connect "+request.client+" to Sophia?":"Checking your connection"}</h1>
       <p style={{overflowWrap:"anywhere"}}>Signed in as {account}</p>
+      {manage&&<SavedTasks getToken={getToken}/>}
       {manage?<p style={{margin:"20px 0"}}>{revoked?"All Sophia assistant connections have been revoked.":"Disconnect every assistant that uses Sophia through OAuth. Saved tasks and evidence remain in Fhilo. Copies already shared with assistants will remain with them."}</p>:
         request&&<>
           <p style={{margin:"20px 0"}}>For up to 30 days, {request.client} can read your Fhilo preferences, see and manage saved tasks and results, and record evidence of your skills. Other assistants you authorise can access shared records.</p>

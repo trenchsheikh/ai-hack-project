@@ -11,9 +11,10 @@ export function hostRoute(host,path,search="",method="GET"){
  const h=host.toLowerCase().split(":")[0],safe=method==="GET"||method==="HEAD";
  if(h===analyticsHost){if(path==="/robots.txt"&&safe)return {kind:"robots"};return safe&&(path==="/"||path==="/internal-analytics")?{kind:"analytics"}:{kind:"deny"};}
  if(under(path,"/internal-analytics"))return {kind:"deny"};
+ if(path==="/api/sophia/tasks"&&h!==portalHost)return {kind:"deny"};
  if(under(path,"/oauth")||under(path,"/.well-known/oauth-protected-resource")||path==="/.well-known/oauth-authorization-server"||path==="/api/mcp/sophia")return h===portalHost?{kind:"portal"}:{kind:"deny"};
  if(h===portalHost){
-  if((path==="/api/sophia/application"||path==="/api/mcp/wallet"||path==="/api/wallet/connection"||path==="/api/action-plan"||path==="/api/opportunity-map")&&method==="POST")return {kind:"portal"};
+  if((path==="/api/sophia/tasks"||path==="/api/sophia/application"||path==="/api/mcp/wallet"||path==="/api/wallet/connection"||path==="/api/action-plan"||path==="/api/opportunity-map")&&method==="POST")return {kind:"portal"};
   if(["/api/discover","/api/discover/jobs","/api/discover/events","/api/discover/learning","/api/discover/models","/api/capabilities"].includes(path)&&safe)return {kind:"portal"};
   if(path==="/robots.txt")return {kind:"robots"};
   if(path==="/")return safe?redirect(PORTAL_ORIGIN,"/app",search):{kind:"deny"};
