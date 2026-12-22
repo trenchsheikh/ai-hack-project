@@ -226,6 +226,7 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
                 Tell us what you’re building. We’ll put relevant hackathons,
                 jobs and funding first.
               </p>
+              <small style={{display:"block",marginTop:12}}>Read the <a href="https://www.fhilo.io/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://www.fhilo.io/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</small>
               {google ? (
                 <button className="fq-primary" disabled={busy} onClick={login}>
                   {busy ? "Connecting…" : "Continue with Google"}

@@ -1,76 +1,104 @@
 export const policies={
   "privacy": {
-    "title": "Privacy notice",
-    "intro": "How fhilo intends to handle personal information when the member network and organisation enquiry service are launched.",
-    "sections": [
-      [
-        "Who is responsible",
-        "fhilo is a project founded by Sami Tahir. Before launch we will confirm the legal controller, registered details, privacy contact, and applicable jurisdictions. The current notice is a draft, not a statement that all launch requirements have been met."
-      ],
-      [
-        "What information we collect",
-        "Account identity and authentication information are handled by Clerk. Our profile service stores a Clerk identifier, display name, education or career stage, self-reported AI experience, selected skills and interests, age eligibility and visibility preferences. Applications record the opportunity, applicant identifier, status and time. Organisation enquiries contain business contact information, organisation, role, service interest, brief, indicative budget and timeline. We do not ask for health, ethnicity, religion or other special-category information; please do not include such information or third-party confidential data in free-text fields."
-      ],
-      [
-        "Why we use it and lawful bases",
-        "The proposed bases are steps requested before a contract and performance of the service for account and application processing; legitimate interests, subject to assessment, for security, fraud prevention and responding to business enquiries; and separate freely given consent for optional candidate discovery and any future marketing or research participation that relies on consent. We will finalise the relevant lawful bases before accepting registrations. Optional discovery is off by default and can be turned off in the profile."
-      ],
-      [
-        "Candidate discovery and AI",
-        "Approved enterprise pilot users may request pseudonymous candidate references, selected skills and self-reported AI experience for a specific skill. We will not make names, email addresses, CVs or contact details available through the MCP endpoint. Pseudonymous information is still personal data. There is no automatic hiring, ranking or rejection. Any introduction must be arranged separately with the person’s permission and human review. Enterprise recipients must not reidentify, resell, discriminate or attempt to bypass access restrictions."
-      ],
-      [
-        "Service providers and transfers",
-        "Intended service providers include Clerk (authentication), Supabase (database), Vercel (hosting), Cloudflare Turnstile (form abuse prevention) and a configured external booking provider. We will document their processing terms, retention, locations and international transfer safeguards before launch. Booking links take you to a separate provider, whose notice applies. Optional website analytics are provided by PostHog in the EU after you choose to allow analytics; we use page, click, coarse search topic, device, campaign and performance metrics to improve the service. Form contents and session recordings are not intentionally captured. Public MCP service telemetry records tool names, coarse topic labels, structured filters, result counts and timing, not raw prompts or full responses. You can withdraw browser analytics consent using Privacy choices."
-      ],
-      [
-        "Retention and security",
-        "Proposed retention: active profiles while the account remains active; application and business enquiry records for up to 12 months after closure unless a justified legal obligation or ongoing relationship requires longer; enterprise access logs for up to 90 days; deletion requests handled promptly, subject to applicable obligations and backup schedules. These periods require operational approval and automated deletion processes before launch. We use access controls and server-only credentials but cannot guarantee absolute security."
-      ],
-      [
-        "Your choices and rights",
-        "Subject to applicable law, you may request access, correction, erasure, restriction, portability or objection, withdraw optional consent, and complain to the Information Commissioner's Office. We will provide a verified privacy contact before collecting data. Changes to profile discovery apply to future queries; information already disclosed may be subject to the recipient's retention obligations."
-      ],
-      [
-        "Age and research",
-        "The initial self-service platform is intended for people aged 18 and over. Prior youth programme participants are not automatically added to the platform. Research studies will have separate information and participation arrangements. We will not publish identifiable participant records or images without the appropriate permissions."
-      ]
+  "title": "Privacy Policy",
+  "intro": "This policy explains how Fhilo uses personal information on fhilo.io, the Sophia dashboard and our connected tools. You can browse public listings without signing in.",
+  "sections": [
+    [
+      "Who handles your information",
+      "Sami Tahir operates Fhilo and is the controller responsible for the processing described here. Use the email below for privacy questions, account closure or requests about your data."
+    ],
+    [
+      "Signing in with Google",
+      "If you choose Google sign-in, Google shares an account identifier, email address and basic profile details such as your name and profile picture with Supabase Auth. We use these details to create or recognise your account, secure your session and prefill your name. Sign-in does not grant Fhilo access to your Gmail, Drive, calendar or contacts. We do not sell Google user data or use it for advertising or training AI models."
+    ],
+    [
+      "Your profile and recommendations",
+      "You can enter a name, location, career stage, interests, skills, preferred opportunities, attendance format and team preferences. A bio and portfolio link are optional. Avoid sensitive information and other people’s private details. Guest answers stay in page memory until you clear them or reload. Saved listings can remain in this browser, including on a shared device. Signed-in profiles are stored in Supabase under your account ID."
+    ],
+    [
+      "How matching works",
+      "Your browser compares preferences with listing details to reorder loaded hackathons, jobs and funding. You can edit preferences or switch off “For you”. Your discovery profile is private. Completing it does not apply for an opportunity, send it to organisers or determine eligibility, hiring or funding."
+    ],
+    [
+      "Applications, enquiries and separate pilots",
+      "If you submit an application or enquiry, we process the details you supply, relevant opportunity, contact details and status to handle it. The separate member pilot uses Clerk for authentication. If you opt into candidate discovery there, approved organisations may see a pseudonymous reference, selected skills and experience. You can turn this off for future searches. Research activities have their own participation arrangements."
+    ],
+    [
+      "Connected tools and external sites",
+      "When you use Fhilo through an AI assistant or the Model Context Protocol (MCP), we process the request and filters your client sends to return results. Tool logs may include the tool name, broad topic, filters, timings and result counts. A wallet test may also process a public wallet address, transaction reference and credit usage. Public blockchain records can be permanent. The assistant, wallet, event organiser or other external service has its own privacy practices."
+    ],
+    [
+      "Security, analytics and browser storage",
+      "Hosting and security services process technical details such as IP addresses, browser information and request times. We use browser storage for authentication, saved items and privacy choices. If you allow analytics, PostHog processes page views, clicks, device and performance information and broad search topics. Session recording is disabled. Use “Privacy choices” to change your decision. The preference cookie lasts up to 180 days."
+    ],
+    [
+      "Why we process this data",
+      "We rely on performing our agreement with you or taking steps you request before entering one for accounts, personalisation and requested services. Our legitimate interests include keeping Fhilo secure, detecting misuse, maintaining reliability and responding to enquiries. We rely on consent for optional browser analytics and optional candidate discovery. We may also process information to meet legal obligations."
+    ],
+    [
+      "Providers and international transfers",
+      "We use providers including Supabase for authentication and storage, Vercel for hosting, Google for sign-in and fonts, Clerk for the member pilot, Cloudflare for abuse prevention where enabled and PostHog for optional analytics. We may disclose information if legally required. Providers may process data outside the UK. Where required, transfers must be covered by an adequacy decision or appropriate safeguards such as approved contractual terms. Contact us for details of applicable safeguards."
+    ],
+    [
+      "Retention and deletion",
+      "We keep account and profile information while you maintain your account. To request deletion, email us from the address associated with it. Revoking Google access stops the connection but does not delete the Fhilo account. We retain enquiry, application and technical records for as long as needed to handle the request, investigate misuse, resolve disputes or meet legal obligations. Deleted data may remain in backups until they rotate. You can clear local data in your browser."
+    ],
+    [
+      "Your rights",
+      "Depending on the circumstances, you can ask for access, correction, deletion, a portable copy or restricted processing, and object to processing based on legitimate interests. You may withdraw consent at any time without affecting earlier lawful processing. We may need to verify your identity. You can complain to the UK Information Commissioner’s Office or your local data protection authority."
+    ],
+    [
+      "Age and updates",
+      "Self-service accounts are intended for people aged 18 or over. Participation in a youth programme does not create an account. Contact us if you believe a child has provided information in error. We will update the date on this page when the policy changes and highlight significant changes through the service."
     ]
-  },
+  ]
+},
   "terms": {
-    "title": "Terms of service",
-    "intro": "Draft terms for using the fhilo website and future member network.",
-    "sections": [
-      [
-        "Scope and eligibility",
-        "The initial member platform is intended for users aged 18 or over. You must provide accurate information, protect your account and use the service lawfully. The legal contracting entity, contact and effective date must be confirmed before registrations open."
-      ],
-      [
-        "What fhilo provides",
-        "fhilo aims to connect individuals and organisations through real-world opportunities and research. A profile, application or enquiry does not guarantee selection, employment, payment or a particular outcome. Each genuine opportunity will state its scope, eligibility, compensation where applicable and relevant conditions. Organisations must agree separate written terms before commissioning work."
-      ],
-      [
-        "Accounts and applications",
-        "You are responsible for your account and the information you submit. Do not impersonate others, misrepresent qualifications or share credentials. We may restrict access where necessary to protect people or the service, with an appropriate process for review. Application decisions should be subject to human oversight and relevant employment and discrimination law."
-      ],
-      [
-        "Content and intellectual property",
-        "You retain rights in your own original work, subject to any separately agreed project terms. You grant only the permission necessary for us to operate the service and display content you have authorised. Do not upload material you lack rights to use. Published articles are protected by applicable copyright; citation and lawful use are permitted, and no blanket training or commercial redistribution licence is granted."
-      ],
-      [
-        "Responsible conduct",
-        "Follow the acceptable-use policy. Do not use the platform to scrape private information, spam people, discriminate, attempt unauthorised access, or distribute illegal or harmful content. Enterprise connector access is separately approved, limited in scope and revocable."
-      ],
-      [
-        "Availability and liability",
-        "The platform may change or become temporarily unavailable. We will use reasonable care, but do not promise uninterrupted availability or guaranteed outcomes. Nothing in these terms removes statutory consumer rights or excludes liability that cannot lawfully be excluded. Any additional liability provisions and governing law must be reviewed with the final legal entity before launch."
-      ],
-      [
-        "Changes and ending access",
-        "We will provide appropriate notice of material changes. You may stop using the service and request account closure. We will explain relevant data retention and deletion arrangements in the privacy notice."
-      ]
+  "title": "Terms of Service",
+  "intro": "These terms govern your use of Fhilo, including fhilo.io, the Sophia dashboard and Fhilo’s connected tools. Fhilo is operated by Sami Tahir. Please read these terms before using the service.",
+  "sections": [
+    [
+      "Using Fhilo",
+      "By using the service you agree to these terms. If you disagree, please stop using it. Public listings can be browsed as a guest. To open a self-service account you must be at least 18. Separate programmes may have their own participation rules."
+    ],
+    [
+      "Your account",
+      "Provide accurate details, use an account you control and keep your credentials and connected tools secure. Let us know if you suspect unauthorised use. You can sign out, stop using Fhilo or email us to close your account. Use the account email when requesting closure."
+    ],
+    [
+      "Opportunities and applications",
+      "Fhilo helps you find hackathons, jobs, funding, AI tools and resources. Recommendations reflect selected preferences and available listings. Check dates, eligibility, costs, prize rules and application requirements with the original provider. Completing onboarding, bookmarking a listing or using a demo does not register you. We cannot guarantee admission, employment, payment, funding or prizes."
+    ],
+    [
+      "External services and AI assistants",
+      "Organisers and other providers control their own websites, decisions and terms. If you connect an assistant, review the permissions you grant and check its output before relying on it. Only authorise actions you understand. Do not submit confidential information or credentials in prompts."
+    ],
+    [
+      "Fees and test credits",
+      "Check any price and payment conditions before choosing a paid feature. These terms alone do not authorise a charge. Promotional test credits and test-network assets have no cash redemption value. Do not send real funds to test features. Separate agreements may apply to commissioned work."
+    ],
+    [
+      "Responsible use",
+      "Do not impersonate people, harass or discriminate, send spam, scrape private information, bypass access controls or usage limits, interfere with systems or use Fhilo unlawfully. Only submit material you have permission to use. Organisations must not try to reidentify pseudonymous candidates, resell their data or use it outside the approved purpose."
+    ],
+    [
+      "Your content and our materials",
+      "You retain ownership of your original content. You give Fhilo permission to store, process and display it only as needed to provide features you request, subject to your sharing choices. Fhilo and third-party materials remain the property of their respective owners. Respect applicable licences and copyright exceptions."
+    ],
+    [
+      "Service changes and suspension",
+      "We may change features or interrupt access for maintenance, security or legal reasons. We may limit access proportionately if misuse creates a risk or you materially breach these terms. Where practical we will explain the reason. Contact us to ask for a review. We will give reasonable notice of significant changes to these terms where possible."
+    ],
+    [
+      "Responsibility and your rights",
+      "We aim to provide the service with reasonable care and skill. Availability and third-party information can change. We remain responsible for foreseeable losses caused by our breach of these terms or failure to use reasonable care. Nothing here limits your statutory consumer rights or excludes liability for fraud, death or personal injury caused by negligence, or any other liability that cannot legally be excluded."
+    ],
+    [
+      "Questions or complaints",
+      "Email us with a description of the issue and the outcome you are seeking. Please leave out passwords, access tokens and payment credentials. You can also use any remedies available under the law that applies to you."
     ]
-  },
+  ]
+},
   "cookies": {
     "title": "Cookie and storage notice",
     "intro": "Information about the technologies used to run fhilo.",
