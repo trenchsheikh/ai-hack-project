@@ -1,3 +1,4 @@
+import {literacy} from "./sophia.js";
 // Editorial seed: Fhilo Sophia research blueprint, 2026-12-04.
 // Candidate mappings, not independently validated rankings or occupational taxonomy ingestion.
 export const capabilities={
@@ -191,4 +192,5 @@ export const workflows=toolkits.flatMap(t=>t.workflows);
 export const getToolkit=id=>toolkits.find(t=>t.id===id);
 export const getWorkflow=id=>workflows.find(w=>w.id===id);
 export function searchWorkflows(query="",occupation=""){const stop=new Set(["how","can","i","we","to","a","an","the","is","what","which","for","of","with","my","our","help","me","do"]);const words=String(query).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(w=>w&&!stop.has(w));return workflows.filter(w=>{const t=getToolkit(w.occupation_id);const hay=[t.title,t.description,w.title,w.question,w.prerequisites,...w.steps,...w.capability_ids.map(c=>capabilities[c]),...w.tool_ids.map(id=>tools[id][0])].join(" ").toLowerCase();return (!occupation||w.occupation_id===occupation)&&words.every(s=>hay.includes(s));});}
-export function agentSkill(w){return {id:"fhilo:skill:"+w.id,workflow_id:w.id,objective:w.question,required_capabilities:w.capability_ids,candidate_tools:w.tool_ids.map(id=>({name:tools[id][0],url:tools[id][2]})),prerequisites:w.prerequisites,instructions:w.steps,expected_output:w.output,human_checkpoint:w.human_checkpoint,stop_conditions:w.stop_conditions,risk:w.risk,autonomy_ceiling:w.autonomy_ceiling,evidence:w.evidence_ids.map(id=>({title:evidence[id][0],url:evidence[id][1],scope:"contextual evidence; not validation of this workflow"})),status:w.status};}
+export function agentSkill(w,options={}){return {pairs:literacy(w,options),id:"fhilo:skill:"+w.id,workflow_id:w.id,objective:w.question,required_capabilities:w.capability_ids,candidate_tools:w.tool_ids.map(id=>({name:tools[id][0],use_for:tools[id][1],url:tools[id][2]})),prerequisites:w.prerequisites,instructions:w.steps,expected_output:w.output,human_checkpoint:w.human_checkpoint,stop_conditions:w.stop_conditions,risk:w.risk,autonomy_ceiling:w.autonomy_ceiling,evidence:w.evidence_ids.map(id=>({title:evidence[id][0],url:evidence[id][1],scope:"contextual evidence; not validation of this workflow"})),status:w.status};}
+
