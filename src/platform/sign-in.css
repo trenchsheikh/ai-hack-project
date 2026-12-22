@@ -1,0 +1,150 @@
+.fh-auth {
+  min-height: 100dvh;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 110%, #dbe6ff, transparent 62%), #f8faff;
+  padding: clamp(20px, 3vw, 44px);
+  box-sizing: border-box;
+  color: #101521;
+  font:
+    500 14px/1.5 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.fh-auth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#9bb2e68f 0.9px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(transparent 2%, #000 96%);
+}
+.fh-auth::after {
+  content: "";
+  height: 24px;
+}
+.fh-auth nav {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fh-auth nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #444f65;
+  text-decoration: none;
+  padding: 6px 0;
+}
+.fh-auth section {
+  box-sizing: border-box;
+  width: min(100%, 444px);
+  margin: 38px auto;
+  padding: clamp(36px, 6vw, 54px) clamp(24px, 5vw, 46px) 38px;
+  text-align: center;
+  border-radius: 26px;
+  background: white;
+  border: 1px solid #e5eaf3;
+  box-shadow:
+    0 24px 70px -22px #254eaa2a,
+    0 3px 9px #18295806;
+}
+.fh-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 42px;
+  letter-spacing: -0.085em;
+  font-weight: 800;
+  line-height: 1;
+  color: #090c12;
+}
+.fh-auth h1 {
+  margin: 34px 0 10px;
+  font:
+    650 clamp(26px, 5vw, 32px)/1.15 Inter,
+    sans-serif;
+  letter-spacing: -0.052em;
+  color: #101521;
+}
+.fh-auth p {
+  font:
+    400 15px/1.55 Inter,
+    sans-serif;
+  color: #56637a;
+  margin: 0;
+}
+.fh-auth button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 12px;
+  min-height: 52px;
+  margin: 30px 0 0;
+  border: 1px solid #c7cfdb;
+  border-radius: 13px;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 2px 4px #162b5509;
+  color: #172031;
+  font:
+    600 15px/1.35 Inter,
+    sans-serif;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+.fh-auth button:hover:enabled {
+  border-color: #7296ef;
+  background: #f6f9ff;
+}
+.fh-auth button:disabled {
+  cursor: wait;
+  color: #546075;
+}
+.fh-auth small {
+  display: block;
+  max-width: 290px;
+  margin: 26px auto 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #626d80;
+  text-wrap: balance;
+}
+.fh-auth small a {
+  color: #34425c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fh-auth a:hover {
+  color: #0645f5;
+}
+.fh-auth :focus-visible {
+  outline: 3px solid #0645f5;
+  outline-offset: 4px;
+}
+.fh-auth p[role="alert"] {
+  margin-top: 14px;
+  color: #ae2a32;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fh-auth-loading {
+    animation: fh-spin 1s linear infinite;
+  }
+  @keyframes fh-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -9,6 +9,9 @@ import {
 } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { category, steps, valid, rank } from "./discovery-profile.js";
+import SignInScreen from "./SignInScreen";
+import { lazy, Suspense } from "react";
+const Workspace = lazy(() => import("./Demo"));
 import AgentWallet from "./AgentWallet";
 import SandboxAccess from "./SandboxAccess";
 import ProfileQuestions from "./ProfileQuestions";
@@ -71,50 +74,109 @@ function Modal({ close, children }) {
     </dialog>
   );
 }
-export default function DiscoveryAccount({ url, apiKey, children }) {
-  const [user, setUser] = useState(null),
+export default function DiscoveryAccount({ url, apiKey, ...navigation }) {
+  const [workspace, setWorkspace] = useState(null),
     [profile, setProfile] = useState(null),
     [panel, show] = useState(""),
     [personal, toggle] = useState(true),
     [message, note] = useState(""),
     [busy, wait] = useState(false);
-  const [google, enable] = useState(false);
+  const [checking, check] = useState(true);
+  const user = workspace?.user;
+  const id = user?.id;
   useEffect(() => {
-    if (!url || !apiKey) return;
+    if (!url || !apiKey) {
+      check(false);
+      note("Sign-in is temporarily unavailable.");
+      return;
+    }
     const db = getClient(url, apiKey);
-    let alive = true;
-    fetch(url + "/auth/v1/settings", { headers: { apikey: apiKey } })
-      .then((r) => r.json())
-      .then((s) => {
-        if (alive) enable(s.external?.google === true);
-      })
-      .catch(() => {});
+    let alive = true,
+      controller,
+      previous;
     const params = new URLSearchParams(location.search);
     const code = params.get("code");
     if (code || params.has("error")) {
       history.replaceState(history.state, "", "/demo");
-      if (code)
-        db.auth.exchangeCodeForSession(code).then(({ error }) => {
-          if (error && alive)
-            note("Google sign-in didn’t finish. Please try again.");
-        });
-      else note("Sign-in cancelled. You can try again.");
+      if (!code) note("Sign-in cancelled. You can try again.");
     }
-    const { data } = db.auth.onAuthStateChange((event, session) => {
+    let exchanging = Boolean(code);
+    function verify(session) {
       if (!alive) return;
-      setUser(session?.user ?? null);
-      if (event === "SIGNED_OUT") {
+      const token = session?.access_token;
+      if (token && previous === token) return;
+      previous = token;
+      controller?.abort();
+      if (!token) {
+        setWorkspace(null);
         setProfile(null);
         show("");
-        note("");
+        check(false);
+        wait(false);
+        return;
       }
+      const request = new AbortController();
+      controller = request;
+      setWorkspace((old) => (old?.user?.id === session.user.id ? old : null));
+      fetch("/demo/session", {
+        headers: { Authorization: "Bearer " + token },
+        cache: "no-store",
+        signal: request.signal,
+      })
+        .then(async (response) => {
+          if (!response.ok) throw Error();
+          const data = await response.json();
+          if (!data.user?.id || data.user.id !== session.user.id) throw Error();
+          if (!alive || request.signal.aborted) return;
+          setWorkspace(data);
+          check(false);
+          wait(false);
+          note("");
+        })
+        .catch(() => {
+          if (!alive || request.signal.aborted) return;
+          previous = null;
+          setWorkspace(null);
+          check(false);
+          wait(false);
+          note("We couldn’t verify your session. Please sign in again.");
+        });
+    }
+    const { data } = db.auth.onAuthStateChange((event, session) => {
+      if (!alive || exchanging) return;
+      if (event === "SIGNED_OUT") note("");
+      verify(session);
     });
+    if (code) {
+      db.auth
+        .exchangeCodeForSession(code)
+        .then(({ data, error }) => {
+          if (!alive) return;
+          exchanging = false;
+          if (error || !data.session) {
+            verify(null);
+            note("Google sign-in didn’t finish. Please try again.");
+          } else verify(data.session);
+        })
+        .catch(() => {
+          if (alive) {
+            exchanging = false;
+            verify(null);
+            note("Google sign-in didn’t finish. Please try again.");
+          }
+        });
+    }
+    const restore = (e) => {
+      if (e.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", restore);
     return () => {
       alive = false;
+      controller?.abort();
       data.subscription.unsubscribe();
+      window.removeEventListener("pageshow", restore);
     };
   }, [url, apiKey]);
-  const id = user?.id;
   useEffect(() => {
     if (!id) return;
     let alive = true;
@@ -155,7 +217,8 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
     }
   }
   async function save(answers) {
-    if (id) {
+    if (!id) throw Error("Sign in required");
+    {
       const { error } = await getClient(url, apiKey)
         .from("discovery_profiles")
         .upsert({ user_id: id, answers });
@@ -185,71 +248,67 @@ export default function DiscoveryAccount({ url, apiKey, children }) {
     setProfile(null);
     show("");
   }
-  const getWalletToken=async()=>{
-    const {data}=await getClient(url,apiKey).auth.getSession();
-    return id && data.session?.user?.id===id ? data.session.access_token : null;
+  const getWalletToken = async () => {
+    const { data } = await getClient(url, apiKey).auth.getSession();
+    return id && data.session?.user?.id === id
+      ? data.session.access_token
+      : null;
   };
   const close = () => show("");
   const edit = () => show("questions");
+  if (!user)
+    return (
+      <SignInScreen
+        busy={busy}
+        checking={checking}
+        error={message}
+        login={login}
+        configured={Boolean(url && apiKey)}
+      />
+    );
   return (
     <Account.Provider
       value={{
         user,
         profile,
-        google,
+
         personal,
         toggle,
         edit,
-        login: () => show("welcome"),
+
         wallet: () => show("wallet"),
         logout,
       }}
     >
-      {children}
+      <Suspense fallback={<SignInScreen checking />}>
+        <Workspace
+          key={id}
+          {...navigation}
+          initialData={workspace.initialData}
+        />
+      </Suspense>
       {message && (
         <div role="alert" className="fq-toast">
           {message}
           <button onClick={() => note("")}>Dismiss</button>
         </div>
       )}
-      {panel==="wallet" && id && <AgentWallet key={id} getToken={getWalletToken} close={close}>
-        <SandboxAccess getToken={getWalletToken}/>
-      </AgentWallet>}
-      {panel && panel!=="wallet" && (
+      {panel === "wallet" && id && (
+        <AgentWallet key={id} getToken={getWalletToken} close={close}>
+          <SandboxAccess getToken={getWalletToken} />
+        </AgentWallet>
+      )}
+      {panel === "questions" && (
         <Modal close={close}>
-          {panel === "questions" ? (
-            <ProfileQuestions
-              key={id || "guest"}
-              user={user || {}}
-              profile={profile}
-              save={save}
-              close={close}
-            />
-          ) : (
-            <div className="fq-welcome">
-              <header>
-                <span>fhilo</span>
-                <button onClick={close}>Close</button>
-              </header>
-              <h2>Find your next opportunity</h2>
-              <p>
-                Tell us what you’re building. We’ll put relevant hackathons,
-                jobs and funding first.
-              </p>
-              <small style={{display:"block",marginTop:12}}>Read the <a href="https://www.fhilo.io/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://www.fhilo.io/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</small>
-              {google ? (
-                <button className="fq-primary" disabled={busy} onClick={login}>
-                  {busy ? "Connecting…" : "Continue with Google"}
-                </button>
-              ) : (
-                <p>Google sign-in is currently unavailable.</p>
-              )}
-              <button onClick={edit}>Personalise as a guest</button>
-            </div>
-          )}
+          <ProfileQuestions
+            key={id}
+            user={user}
+            profile={profile}
+            save={save}
+            close={close}
+          />
         </Modal>
       )}
     </Account.Provider>
   );
 }
-

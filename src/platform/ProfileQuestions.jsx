@@ -168,9 +168,7 @@ export default function ProfileQuestions({ profile, user, save, close }) {
         </button>
       </footer>
       <small>
-        {user.id
-          ? "Private to you. Nothing is submitted to organisers."
-          : "Guest session · Answers clear when you reload."}
+        Private to you. Nothing is submitted to organisers.
       </small>
       <small style={{display:"block",marginTop:12}}>Read the <a href="https://www.fhilo.io/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://www.fhilo.io/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</small>
     </form>

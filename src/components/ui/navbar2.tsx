@@ -61,7 +61,7 @@ const nav=Object.keys(menus) as MenuKey[];
 const transition={duration:.3,ease:[.22,1,.36,1] as [number,number,number,number]};
 
 function Actions({close}:{close:()=>void}){
- return <div className="fn-actions"><a className="fl-action fl-outline" href="/demo" onClick={close}>Open App</a>
+ return <div className="fn-actions"><a className="fl-action fl-outline" href="/demo" onClick={close}>Sign in</a>
   <a className="fl-action" href="/partner" onClick={close}>Get in touch</a>
  </div>;
 }

@@ -13,7 +13,7 @@ export const policies={
     ],
     [
       "Your profile and recommendations",
-      "You can enter a name, location, career stage, interests, skills, preferred opportunities, attendance format and team preferences. A bio and portfolio link are optional. Avoid sensitive information and other people’s private details. Guest answers stay in page memory until you clear them or reload. Saved listings can remain in this browser, including on a shared device. Signed-in profiles are stored in Supabase under your account ID."
+      "You can enter a name, location, career stage, interests, skills, preferred opportunities, attendance format and team preferences. A bio and portfolio link are optional. Avoid sensitive information and other people’s private details. The Sophia dashboard requires sign-in. Saved listings can remain in this browser, including on a shared device. Signed-in profiles are stored in Supabase under your account ID."
     ],
     [
       "How matching works",

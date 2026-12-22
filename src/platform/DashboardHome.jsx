@@ -45,7 +45,7 @@ function HomeArtwork(){return <div className="fh-home-art" aria-hidden="true">
 
 export function DashboardHome({demo=false,onNavigate,onSettings,onReset}){
  const dialog=useRef(null);
- function settings(){if(demo)dialog.current?.showModal();else onSettings?.();}
+ function settings(){if(onSettings)return onSettings();if(demo)dialog.current?.showModal();else onSettings?.();}
  function navigation(label,href,className,children){
   if(demo||!href)return <button type="button" className={className} onClick={()=>href?onNavigate?.(label):settings()}>{children}</button>;
   return <a className={className} href={href}>{children}</a>;
@@ -72,6 +72,6 @@ export function DashboardHome({demo=false,onNavigate,onSettings,onReset}){
     {sections.map(([label,description,href])=><div className="fh-home-card-wrap" key={label}>{navigation(label,href,"fh-home-card",<><span><strong>{label}</strong><small>{description}</small></span><ArrowRight size={25} strokeWidth={1.6}/></>)}</div>)}
    </nav>
   </div>
-  {demo&&<dialog ref={dialog} className="fh-home-dialog" aria-labelledby="fh-home-settings-title"><button className="fh-home-dialog-close" type="button" aria-label="Close settings" onClick={()=>dialog.current?.close()}><X size={22}/></button><h2 id="fh-home-settings-title">Settings</h2><p>You are exploring the demo. Sign in to manage your account, or reset the simulated member activity on this device.</p><div className="fh-home-dialog-actions"><a className="fh-home-button fh-home-primary" href="https://sophia.fhilo.io/app">Member sign-in <ArrowRight size={18}/></a><button className="fh-home-button fh-home-secondary" type="button" onClick={()=>{dialog.current?.close();onReset?.();}}>Reset demo</button></div></dialog>}
+  {demo&&!onSettings&&<dialog ref={dialog} className="fh-home-dialog" aria-labelledby="fh-home-settings-title"><button className="fh-home-dialog-close" type="button" aria-label="Close settings" onClick={()=>dialog.current?.close()}><X size={22}/></button><h2 id="fh-home-settings-title">Settings</h2><p>You are exploring the demo. Sign in to manage your account, or reset the simulated member activity on this device.</p><div className="fh-home-dialog-actions"><a className="fh-home-button fh-home-primary" href="https://sophia.fhilo.io/app">Member sign-in <ArrowRight size={18}/></a><button className="fh-home-button fh-home-secondary" type="button" onClick={()=>{dialog.current?.close();onReset?.();}}>Reset demo</button></div></dialog>}
  </div>;
 }

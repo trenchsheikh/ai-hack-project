@@ -59,8 +59,8 @@ export const PAGE_COPY={
     "Create a profile around your skills, ambitions and AI experience. You decide what to share and which opportunities to explore."
   ],
   "/demo": [
-    "Sophia interactive demo",
-    "Explore the Sophia member experience, try profile editing and discover how your AI agent could help you find new opportunities."
+    "Fhilo | Sign in",
+    "Sign in to access your personalised hackathons, jobs and funding."
   ],
   "/app": [
     "Sophia member workspace",
