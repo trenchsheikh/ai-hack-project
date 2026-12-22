@@ -359,6 +359,8 @@ export function hasTaskWords(text) {
   return terms(text).size > 0;
 }
 export function taskMatches(query, rows) {
+  const named = rows.find(w => w.title.toLowerCase() === query.trim().toLowerCase());
+  if (named) return [named];
   const words = terms(query);
   if (!words.size) return [];
   return rows

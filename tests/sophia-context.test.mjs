@@ -109,3 +109,6 @@ test("MCP validates typed context and preserves the legacy ID call", async () =>
     /help.openai.com/,
   );
 });
+test("all 100 workflow names resolve before overlapping task terms",()=>{
+ for(const w of workflows) assert.equal(call("assess_task",{objective:w.title}).items[0]?.workflow_id,w.id);
+});
